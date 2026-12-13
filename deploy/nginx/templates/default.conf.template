@@ -1,0 +1,47 @@
+# Abraxas MEDX web front-end. One origin: clinician /, patient /patient/, console /console/, API /api/.
+# Environment (nginx image envsubst): MEDX_API_UPSTREAM (e.g. http://medx-api:8000), MEDX_MEDIA_ORIGIN (e.g. wss://media.medx.abraxas-eu.com)
+
+map $request_uri $medx_cache {
+    ~^/(patient/|console/)?assets/  "public, max-age=31536000, immutable";
+    default                          "no-store";
+}
+
+server {
+    listen 8080;
+    server_name _;
+    root /usr/share/nginx/html;
+    server_tokens off;
+    client_max_body_size 20m;
+
+    # Security headers (also on errors). Telehealth needs camera and microphone on this origin only.
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' ${MEDX_MEDIA_ORIGIN}; media-src 'self' blob:; worker-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'; upgrade-insecure-requests" always;
+    add_header Content-Security-Policy-Report-Only "require-trusted-types-for 'script'" always;
+    add_header Strict-Transport-Security "max-age=63072000; includeSubDomains" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "DENY" always;
+    add_header Referrer-Policy "no-referrer" always;
+    add_header Permissions-Policy "camera=(self), microphone=(self), geolocation=(), payment=(), usb=(), interest-cohort=()" always;
+    add_header Cross-Origin-Opener-Policy "same-origin" always;
+    add_header Cross-Origin-Resource-Policy "same-origin" always;
+    add_header X-Robots-Tag "noindex, nofollow" always;
+    add_header Cache-Control $medx_cache always;
+
+    location = /healthz { access_log off; default_type text/plain; return 200 "ok\n"; }
+
+    location /api/ {
+        proxy_pass ${MEDX_API_UPSTREAM};
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection $http_connection;
+        proxy_read_timeout 120s;
+        proxy_hide_header X-Powered-By;
+        proxy_hide_header Server;
+    }
+
+    location /patient/ { try_files $uri $uri/ /patient/index.html; }
+    location /console/ { try_files $uri $uri/ /console/index.html; }
+    location / { try_files $uri $uri/ /index.html; }
+}

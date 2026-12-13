@@ -1,0 +1,32 @@
+# Synthetic demo stack on the Hetzner MEDX host: web + API + tunnel.
+# The API image comes from S3M-Core (deployment profile synthetic_demo). LiveKit media runs separately
+# on media.medx.abraxas-eu.com with UDP ports open, because WebRTC media can't go through the tunnel.
+services:
+  medx-web:
+    image: ghcr.io/abraxas-s3m/medx-frontend:${MEDX_WEB_TAG:-main}
+    restart: unless-stopped
+    environment:
+      MEDX_API_UPSTREAM: http://medx-api:8000
+      MEDX_MEDIA_ORIGIN: wss://media.medx.abraxas-eu.com
+    read_only: true
+    tmpfs: [/tmp, /var/cache/nginx, /etc/nginx/conf.d]
+    networks: [medx]
+
+  medx-api:
+    image: ${MEDX_API_IMAGE:?set MEDX_API_IMAGE to the S3M-Core MEDX API image}
+    restart: unless-stopped
+    environment:
+      S3M_MEDX_DEPLOYMENT_PROFILE: synthetic_demo
+      S3M_MEDX_KNOWLEDGE_LIVE: "0"
+    networks: [medx]
+
+  cloudflared:
+    image: cloudflare/cloudflared:2025.4.0
+    restart: unless-stopped
+    command: tunnel --no-autoupdate --config /etc/cloudflared/config.yml run
+    volumes:
+      - /etc/cloudflared:/etc/cloudflared:ro
+    networks: [medx]
+
+networks:
+  medx: {}
