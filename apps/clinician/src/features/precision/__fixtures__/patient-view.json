@@ -1,0 +1,16 @@
+{
+  "case_id": "syn-precision-001",
+  "locale": "en",
+  "clinician_approved": false,
+  "draft_notice": "DRAFT — clinician review required",
+  "explanation": {
+    "headline": "Your care team is comparing cholesterol medicine options",
+    "proven": ["Lower doses of some statins can still lower LDL in many people."],
+    "unproven": ["This demo does not predict your individual response."],
+    "unsafe": ["High-dose simvastatin is marked unsafe for this synthetic signature."],
+    "options_plain": [
+      { "route_id": "route-low-dose-rosuva", "title": "Lower dose with closer labs", "status": "proven_with_monitoring" }
+    ],
+    "approval_required_notice": "A clinician must approve this summary before you can view it in the patient portal."
+  }
+}

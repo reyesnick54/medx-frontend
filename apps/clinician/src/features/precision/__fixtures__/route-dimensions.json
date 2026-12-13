@@ -1,0 +1,25 @@
+{
+  "route_id": "route-low-dose-rosuva",
+  "name": "Rosuvastatin 5 mg + enhanced monitoring",
+  "role_label": "Conditional first-line",
+  "score": 0.74,
+  "gate": null,
+  "dimension_breakdown": [
+    {
+      "dimension": "efficacy",
+      "weight": 0.35,
+      "score": 0.8,
+      "citations": [{ "id": "cit-1", "label": "Synthetic LABEL excerpt — rosuvastatin LDL lowering" }]
+    },
+    {
+      "dimension": "safety",
+      "weight": 0.4,
+      "score": 0.62,
+      "citations": [{ "id": "cit-2", "label": "ClinPGx fixture — SLCO1B1 statin transport" }]
+    }
+  ],
+  "score_sensitivity": [
+    { "factor": "Confirmed normal CK trend", "direction": "increase", "magnitude": "moderate" },
+    { "factor": "Concurrent gemfibrozil", "direction": "decrease", "magnitude": "large" }
+  ]
+}
