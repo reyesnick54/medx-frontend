@@ -1,0 +1,17 @@
+{
+  "gene": "CYP2C19",
+  "phenotype": "intermediate_metabolizer",
+  "drug": "Metformin",
+  "recommendation_text": "No CPIC dose change required for metformin; document CYP2C19 status for prodrug pairs.",
+  "strength": "moderate",
+  "guideline_version": "CPIC synthetic 2026",
+  "citation": "CPIC synthetic fixture",
+  "draft_notice": "DRAFT — clinician review required",
+  "basis": {
+    "inputs_used": ["CYP2C19 intermediate_metabolizer", "Metformin"],
+    "sources": ["CPIC synthetic 2026"],
+    "logic_version": "PGx recommend v1",
+    "uncertainty": "",
+    "limitations": []
+  }
+}

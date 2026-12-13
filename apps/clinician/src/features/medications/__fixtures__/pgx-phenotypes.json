@@ -1,0 +1,8 @@
+{
+  "patient_ref": "syn-patient-001",
+  "phenotypes": {
+    "CYP2C19": "intermediate_metabolizer",
+    "SLCO1B1": "decreased_function"
+  },
+  "draft_notice": "DRAFT — clinician review required"
+}
