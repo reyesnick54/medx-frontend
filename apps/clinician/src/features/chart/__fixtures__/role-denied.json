@@ -1,0 +1,5 @@
+{
+  "error": "role_denied",
+  "role": "guest",
+  "allowed_roles": ["clinician", "researcher", "auditor", "medx_demo"]
+}

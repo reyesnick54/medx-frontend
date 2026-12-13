@@ -1,0 +1,18 @@
+{
+  "patient_id": "synthetic-73475cb40a56",
+  "synthetic": true,
+  "care_plans": [
+    {
+      "care_plan_id": "cp-demo-1",
+      "patient_id": "synthetic-73475cb40a56",
+      "template_key": "t2d_followup",
+      "template_version": 1,
+      "template_approver": "synthetic",
+      "status": "active",
+      "condition_label": "Type 2 diabetes — synthetic plan",
+      "created_at": "2024-01-01T00:00:00Z",
+      "goals": [],
+      "tasks": []
+    }
+  ]
+}

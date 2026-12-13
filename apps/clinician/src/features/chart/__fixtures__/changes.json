@@ -1,0 +1,17 @@
+{
+  "patient_id": "synthetic-73475cb40a56",
+  "groups": [
+    {
+      "event_seq": 3,
+      "committed_at": "2024-01-12T10:00:00Z",
+      "impacts": [{ "impact_id": "i1", "finding_summary": "Supporting evidence updated for HbA1c interpretation", "restricted": false }]
+    },
+    {
+      "event_seq": 1,
+      "committed_at": "2024-01-08T08:00:00Z",
+      "impacts": [{ "impact_id": "i0", "finding_summary": "Initial synthetic revision ingested", "restricted": false }]
+    }
+  ],
+  "read_checkpoint": { "event_seq": 1 },
+  "unread_event_count": 1
+}
