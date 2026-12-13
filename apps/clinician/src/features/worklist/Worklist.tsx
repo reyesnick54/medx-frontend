@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { DemoBanner, HeaderControls } from '@medx/app-kit';
 import { useTranslation } from '@medx/i18n';
 import { Avatar, Badge, Card, IconButton, LinkButton, PageHeader, QuickActions, RailSection, SearchField, StatTiles, Tabs } from '@medx/ui';
-import { demoApprovals, demoClinician, demoCritical, demoWorklist } from '../demo';
+import { demoApprovals, demoClinician, demoCritical, demoWorklist } from './demo';
 
 type Filter = 'all' | 'clinic' | 'telehealth' | 'flagged';
 

@@ -7,7 +7,8 @@ import { extname, join, normalize } from 'node:path';
 const root = join(process.cwd(), 'dist');
 const port = Number(process.env.PORT ?? 4173);
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.woff': 'font/woff', '.map': 'application/json' };
-const appFor = (p) => (p.startsWith('/patient') ? 'patient/' : p.startsWith('/console') ? 'console/' : '');
+const under = (p, base) => p === base || p.startsWith(base + '/');
+const appFor = (p) => (under(p, '/patient') ? 'patient/' : under(p, '/console') ? 'console/' : '');
 
 createServer(async (req, res) => {
   const url = new URL(req.url ?? '/', 'http://x');

@@ -11,7 +11,6 @@
   "product.patient": "المريض",
   "product.clinician": "الطبيب",
   "product.console": "التشغيل",
-
   "pnav.home": "الرئيسية",
   "pnav.visits": "المواعيد",
   "pnav.messages": "الرسائل",
@@ -21,7 +20,6 @@
   "pnav.readings": "قراءاتي",
   "pnav.support": "الدعم",
   "pnav.settings": "الإعدادات",
-
   "patient.greeting": "صباح الخير، {{name}}",
   "patient.nextVisit": "موعدك القادم",
   "patient.joinVisit": "انضم إلى الزيارة",
@@ -43,7 +41,6 @@
   "patient.readings": "قراءاتي",
   "patient.prev": "السابق",
   "patient.next": "التالي",
-
   "qa.medications": "الأدوية",
   "qa.logReading": "تسجيل قراءة",
   "qa.bookVisit": "حجز موعد",
@@ -51,7 +48,6 @@
   "qa.messages": "الرسائل",
   "qa.more": "المزيد",
   "qa.label": "إجراءات سريعة",
-
   "cnav.worklist": "قائمة العمل",
   "cnav.patients": "المرضى",
   "cnav.approvals": "الموافقات",
@@ -61,7 +57,6 @@
   "cnav.messages": "الرسائل",
   "cnav.followups": "المتابعات",
   "cnav.settings": "الإعدادات",
-
   "clin.greeting": "صباح الخير، {{name}}",
   "clin.newEncounter": "زيارة جديدة",
   "clin.patientsToday": "مرضى اليوم",
@@ -82,7 +77,6 @@
   "clin.review": "مراجعة",
   "clin.nextTelehealth": "الزيارة التالية عن بُعد",
   "clin.start": "ابدأ",
-
   "conav.overview": "نظرة عامة",
   "conav.identity": "الهوية والصلاحيات",
   "conav.breakGlass": "الوصول الطارئ",
@@ -92,12 +86,17 @@
   "conav.evidence": "حزم الأدلة",
   "conav.readiness": "الجاهزية",
   "conav.settings": "الإعدادات",
-
   "console.title": "نظرة عامة على النظام",
   "console.gates": "ضوابط السلامة",
   "console.breakGlass": "طلبات الوصول الطارئ للمراجعة",
   "console.models": "مراقبة النماذج",
-
   "draft": "مسودة — تتطلب مراجعة الطبيب",
-  "notFound": "هذه الصفحة غير متوفرة بعد. ستُبنى في مرحلة لاحقة."
+  "notFound": "هذه الصفحة غير متوفرة بعد. ستُبنى في مرحلة لاحقة.",
+  "state.loading": "جارٍ التحميل",
+  "state.error": "تعذّر التحميل",
+  "state.forbidden": "لا تملك صلاحية الوصول",
+  "state.notFound": "غير موجود",
+  "state.retry": "أعد المحاولة",
+  "state.empty": "لا يوجد شيء بعد",
+  "feature.planned": "يُبنى في المرحلة F1."
 }

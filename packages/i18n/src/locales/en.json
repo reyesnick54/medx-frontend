@@ -11,7 +11,6 @@
   "product.patient": "Patient",
   "product.clinician": "Clinician",
   "product.console": "Operations",
-
   "pnav.home": "Home",
   "pnav.visits": "Visits",
   "pnav.messages": "Messages",
@@ -21,7 +20,6 @@
   "pnav.readings": "My readings",
   "pnav.support": "Support",
   "pnav.settings": "Settings",
-
   "patient.greeting": "Good morning, {{name}}",
   "patient.nextVisit": "Your next visit",
   "patient.joinVisit": "Join visit",
@@ -43,7 +41,6 @@
   "patient.readings": "My readings",
   "patient.prev": "Previous",
   "patient.next": "Next",
-
   "qa.medications": "Medications",
   "qa.logReading": "Log reading",
   "qa.bookVisit": "Book visit",
@@ -51,7 +48,6 @@
   "qa.messages": "Messages",
   "qa.more": "More",
   "qa.label": "Quick actions",
-
   "cnav.worklist": "Worklist",
   "cnav.patients": "Patients",
   "cnav.approvals": "Approvals",
@@ -61,7 +57,6 @@
   "cnav.messages": "Messages",
   "cnav.followups": "Follow-ups",
   "cnav.settings": "Settings",
-
   "clin.greeting": "Good morning, {{name}}",
   "clin.newEncounter": "New encounter",
   "clin.patientsToday": "Patients today",
@@ -82,7 +77,6 @@
   "clin.review": "Review",
   "clin.nextTelehealth": "Next telehealth",
   "clin.start": "Start",
-
   "conav.overview": "Overview",
   "conav.identity": "Identity and access",
   "conav.breakGlass": "Break-glass",
@@ -92,12 +86,17 @@
   "conav.evidence": "Evidence packs",
   "conav.readiness": "Readiness",
   "conav.settings": "Settings",
-
   "console.title": "System overview",
   "console.gates": "Safety gates",
   "console.breakGlass": "Break-glass access to review",
   "console.models": "Model monitoring",
-
   "draft": "DRAFT — clinician review required",
-  "notFound": "This page doesn't exist yet. It's planned for a later build wave."
+  "notFound": "This page doesn't exist yet. It's planned for a later build wave.",
+  "state.loading": "Loading",
+  "state.error": "Couldn't load this",
+  "state.forbidden": "You don't have access to this",
+  "state.notFound": "Not found",
+  "state.retry": "Try again",
+  "state.empty": "Nothing here yet",
+  "feature.planned": "Built in Wave F1."
 }
