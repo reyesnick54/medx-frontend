@@ -1,0 +1,44 @@
+{
+  "name": "medx-frontend",
+  "private": true,
+  "license": "UNLICENSED",
+  "description": "Abraxas MEDX web front-end: clinician workspace, patient app and operations console.",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @medx/clinician dev",
+    "dev:patient": "pnpm --filter @medx/patient dev",
+    "dev:console": "pnpm --filter @medx/console dev",
+    "tokens": "pnpm --filter @medx/tokens build",
+    "api:types": "pnpm --filter @medx/api-client generate",
+    "api:check": "pnpm --filter @medx/api-client check",
+    "typecheck": "pnpm -r --parallel typecheck",
+    "test": "vitest run",
+    "build": "pnpm tokens && pnpm -r --filter \"./apps/*\" build && node scripts/assemble-dist.mjs",
+    "e2e": "playwright test",
+    "check": "pnpm tokens && pnpm api:check && pnpm typecheck && pnpm test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@playwright/test": "^1.55.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "@types/node": "^22.15.0",
+    "@types/react": "^18.3.20",
+    "@types/react-dom": "^18.3.6",
+    "@vitejs/plugin-react": "^4.4.1",
+    "jsdom": "^26.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "~5.9.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.2.4"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}

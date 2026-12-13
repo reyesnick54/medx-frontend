@@ -1,0 +1,19 @@
+{
+  "name": "@medx/api-client",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": {
+    "generate": "openapi-typescript ../../openapi/medx-openapi.json -o src/schema.d.ts",
+    "check": "openapi-typescript ../../openapi/medx-openapi.json -o /tmp/medx-schema.check.d.ts && diff -q src/schema.d.ts /tmp/medx-schema.check.d.ts && echo 'api types in sync with openapi/medx-openapi.json'",
+    "filter": "node scripts/filter-openapi.mjs",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "openapi-fetch": "^0.13.8"
+  },
+  "devDependencies": {
+    "openapi-typescript": "^7.8.0"
+  }
+}
