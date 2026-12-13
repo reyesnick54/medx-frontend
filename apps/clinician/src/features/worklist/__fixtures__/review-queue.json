@@ -1,0 +1,55 @@
+{
+  "tenant_id": "tenant-synthetic",
+  "synthetic_only": true,
+  "human_review_required": true,
+  "queue": [
+    {
+      "item_id": "rq-route-1",
+      "kind": "route_decision",
+      "title": "Treatment routes",
+      "summary": "GLP-1 vs SGLT2 — Precision Engine proposal for Sara Al-Mutairi",
+      "patient": { "id": "p1", "display_name": "Sara Al-Mutairi" },
+      "queued_at": "2026-12-13T07:45:00+03:00",
+      "draft_meta": "R3 Treatment Route Score · not visible to patient",
+      "route_decision_id": "route-decision-synthetic-1",
+      "expected_evidence_revision_id": "ev-rev-2026-12-13-a",
+      "expected_candidate_id": "cand-glp1",
+      "expected_candidate_revision": 1,
+      "basis": {
+        "inputs": "HbA1c 7.8%, BMI 31.2, eGFR 74, on metformin",
+        "logic": "Guideline step 2 for T2D with obesity; weighted scoring across routes",
+        "uncertainty": "Range 0.76–0.87 across evidence weights",
+        "regulatory": "Clinical decision support with reviewable inputs and sources",
+        "model_path": "MEDX gateway · deterministic scoring",
+        "evidence": [
+          { "id": "ada", "tier": 1, "title": "ADA Standards of Care 2026 §9" },
+          { "id": "sustain6", "tier": 1, "title": "SUSTAIN-6 (NEJM 2016)" }
+        ]
+      },
+      "body": "Recommended route: Add GLP-1 receptor agonist (semaglutide weekly)."
+    },
+    {
+      "item_id": "rq-finding-1",
+      "kind": "finding",
+      "title": "Ambient visit summary",
+      "summary": "Draft note for Sara Al-Mutairi · ambient documentation",
+      "patient": { "id": "p1", "display_name": "Sara Al-Mutairi" },
+      "queued_at": "2026-12-13T08:05:00+03:00",
+      "draft_meta": "Ambient scribe · clinician attestation required",
+      "finding_id": "finding-ambient-p1",
+      "expected_revision_id": "find-rev-88a1c2d4",
+      "body": "46-year-old woman with T2D returns for follow-up. HbA1c remains above target; discussed intensification options."
+    },
+    {
+      "item_id": "rq-task-1",
+      "kind": "task",
+      "title": "Patient message reply",
+      "summary": "Draft reply for Noura Rahman",
+      "patient": { "id": "p3", "display_name": "Noura Rahman" },
+      "queued_at": "2026-12-13T08:20:00+03:00",
+      "task_id": "task-msg-p3",
+      "task_revision_id": "task-rev-3f9b",
+      "body": "Thank you for logging your glucose readings. Please continue the current plan until we speak on video at 09:10."
+    }
+  ]
+}
