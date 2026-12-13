@@ -9,6 +9,7 @@ import '@medx/tokens/tokens.css';
 import '@medx/ui/styles.css';
 
 export { default as logoSrc } from '@medx/ui/assets/medx-logo.png';
+export { ApiError, QueryState, unwrap } from './data';
 
 interface AppContextValue {
   locale: Locale;

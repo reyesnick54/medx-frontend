@@ -2,14 +2,14 @@ import { createBrowserRouter, NavLink, Outlet, RouterProvider, useLocation } fro
 import { logoSrc, NotFound } from '@medx/app-kit';
 import { useTranslation } from '@medx/i18n';
 import { AppShell, type NavEntry } from '@medx/ui';
-import { demoClinician } from './demo';
-import { Precision } from './screens/Precision';
-import { Worklist, WorklistRail } from './screens/Worklist';
+import { demoClinician } from './features/worklist/demo';
+import { features } from './features/registry';
+import type { NavId } from './features/types';
 
 function Layout() {
   const { t } = useTranslation();
   const { pathname } = useLocation();
-  const nav: NavEntry[] = [
+  const nav: (NavEntry & { id: NavId })[] = [
     { id: 'worklist', label: t('cnav.worklist'), icon: 'grid', href: '/' },
     { id: 'patients', label: t('cnav.patients'), icon: 'users', href: '/patients' },
     { id: 'approvals', label: t('cnav.approvals'), icon: 'inbox', href: '/approvals', count: 5 },
@@ -20,7 +20,8 @@ function Layout() {
     { id: 'followups', label: t('cnav.followups'), icon: 'clock', href: '/follow-ups', count: 4 },
     { id: 'settings', label: t('cnav.settings'), icon: 'settings', href: '/settings' },
   ];
-  const active = nav.find((n) => n.href !== '/' && pathname.startsWith(n.href))?.id ?? 'worklist';
+  const active: NavId = nav.find((n) => n.href !== '/' && pathname.startsWith(n.href))?.id ?? 'worklist';
+  const rail = features.map((f) => f.rails?.[active]).find(Boolean);
   return (
     <AppShell
       product={t('product.clinician')}
@@ -33,7 +34,7 @@ function Layout() {
           {children}
         </NavLink>
       )}
-      rail={active === 'worklist' ? <WorklistRail /> : undefined}
+      rail={rail}
       railLabel={t('rail')}
       skipLabel={t('skip')}
       navLabel={t('nav.main')}
@@ -49,8 +50,7 @@ const router = createBrowserRouter(
       path: '/',
       element: <Layout />,
       children: [
-        { index: true, element: <Worklist /> },
-        { path: 'precision', element: <Precision /> },
+        ...features.flatMap((f) => f.routes),
         { path: '*', element: <NotFound /> },
       ],
     },

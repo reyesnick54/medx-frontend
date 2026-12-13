@@ -36,3 +36,20 @@ describe('loadDomain', () => {
     await expect(loadDomain('telehealth', 'ar', failing)).resolves.toBe(false);
   });
 });
+
+import i18next from 'i18next';
+import { initI18n, missingArabicKeys, registerStrings } from '../index';
+
+describe('registerStrings', () => {
+  it('registers a feature namespace, even before i18n starts', async () => {
+    registerStrings('demo-feature', { en: { hello: 'Hello' }, ar: { hello: 'مرحباً' } });
+    await initI18n('ar');
+    expect(i18next.getFixedT('ar', 'demo-feature')('hello')).toBe('مرحباً');
+  });
+  it('reports Arabic keys that are missing or empty', () => {
+    expect(missingArabicKeys({ en: { a: 'A', b: 'B' }, ar: { a: 'أ', b: ' ' } })).toEqual(['b']);
+  });
+  it('rejects unsafe namespace names', () => {
+    expect(() => registerStrings('../x', { en: {}, ar: {} })).toThrow();
+  });
+});

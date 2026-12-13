@@ -8,6 +8,7 @@ export const LOCALES: Locale[] = ['en', 'ar'];
 export const dirFor = (l: Locale) => (l === 'ar' ? 'rtl' : 'ltr');
 
 const KEY = 'medx.locale';
+const pending: Array<[string, { en: Record<string, string>; ar: Record<string, string> }]> = [];
 
 export function initialLocale(): Locale {
   try {
@@ -39,6 +40,7 @@ export async function initI18n(locale: Locale = initialLocale()): Promise<i18n> 
       interpolation: { escapeValue: false },
       returnNull: false,
     });
+    for (const [ns, b] of pending.splice(0)) for (const l of LOCALES) i18next.addResourceBundle(l, ns, b[l], true, true);
   }
   return i18next;
 }
@@ -75,3 +77,21 @@ export function formatNumber(n: number, locale: Locale, opts?: Intl.NumberFormat
 }
 
 export { useTranslation, Trans } from 'react-i18next';
+
+/**
+ * Registers a feature's own strings under its own namespace, so parallel features never edit the shared
+ * shell catalogs. Call at module load in the feature's strings.ts; use with useTranslation(ns).
+ */
+export function registerStrings(ns: string, bundles: { en: Record<string, string>; ar: Record<string, string> }): void {
+  if (!/^[a-z][a-z0-9-]*$/.test(ns)) throw new Error(`invalid namespace: ${ns}`);
+  if (i18next.isInitialized) {
+    for (const l of LOCALES) i18next.addResourceBundle(l, ns, bundles[l], true, true);
+  } else {
+    pending.push([ns, bundles]);
+  }
+}
+
+/** Missing-key check for tests: Arabic must have every English key of a feature. */
+export function missingArabicKeys(bundles: { en: Record<string, string>; ar: Record<string, string> }): string[] {
+  return Object.keys(bundles.en).filter((k) => !(k in bundles.ar) || !String(bundles.ar[k]).trim());
+}
