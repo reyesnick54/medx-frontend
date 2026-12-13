@@ -1,0 +1,49 @@
+{
+  "case_id": "syn-precision-001",
+  "draft_notice": "DRAFT — clinician review required · R3 Treatment Route Score",
+  "signature": {
+    "title": "Synthetic pharmacogenomic signature — SLCO1B1 · CYP2C19",
+    "summary": "DRAFT — clinician review required. Mechanism-linked transport and metabolism variants suggest elevated statin exposure risk.",
+    "markers": [
+      { "gene": "SLCO1B1", "variant": "rs4149056", "effect": "reduced_hepatic_uptake" },
+      { "gene": "CYP2C19", "variant": "rs4244285", "effect": "poor_metabolizer" }
+    ]
+  },
+  "differential": [
+    { "hypothesis_id": "h1", "label": "Statin-associated myopathy", "probability": 0.41 },
+    { "hypothesis_id": "h2", "label": "Alternative cause myalgia", "probability": 0.34 }
+  ],
+  "remainder_probability": 0.25,
+  "next_best_test": {
+    "name": "Repeat CK + SLCO1B1 phenotype assay (synthetic)",
+    "rationale": "Separates transport-limited statin exposure from unrelated myalgia."
+  },
+  "ceiling_score": 0.88,
+  "routes": [
+    {
+      "route_id": "route-low-dose-rosuva",
+      "name": "Rosuvastatin 5 mg + enhanced monitoring",
+      "role_label": "Conditional first-line",
+      "score": 0.74,
+      "gate": null,
+      "dimension_breakdown": [
+        {
+          "dimension": "efficacy",
+          "weight": 0.35,
+          "score": 0.8,
+          "citations": [{ "id": "cit-1", "label": "Synthetic LABEL excerpt — rosuvastatin LDL lowering" }]
+        }
+      ],
+      "score_sensitivity": [{ "factor": "Confirmed normal CK trend", "direction": "increase", "magnitude": "moderate" }]
+    },
+    {
+      "route_id": "route-simvastatin-high",
+      "name": "Simvastatin 80 mg",
+      "role_label": "Not recommended",
+      "score": null,
+      "gate": "DO NOT USE",
+      "dimension_breakdown": [],
+      "score_sensitivity": []
+    }
+  ]
+}
