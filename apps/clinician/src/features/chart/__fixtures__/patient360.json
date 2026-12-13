@@ -1,0 +1,62 @@
+{
+  "synthetic_label": "SYNTHETIC — NOT REAL PATIENT DATA",
+  "seed": 42,
+  "patient_id": "synthetic-73475cb40a56",
+  "demographics": {
+    "display_name": "Sam Demo42",
+    "gender": "female",
+    "birth_date": "1988-03-14"
+  },
+  "medical_history": {
+    "conditions": [{ "display": "Type 2 diabetes mellitus" }],
+    "encounters": [{ "period": { "start": "2024-01-10" } }]
+  },
+  "patient_timeline": [
+    {
+      "occurred_at": "2024-01-10",
+      "type": "laboratory",
+      "label": "Hemoglobin A1c: 6.8%",
+      "reference": "Observation/obs-synthetic"
+    },
+    {
+      "occurred_at": "2024-01-10",
+      "type": "encounter",
+      "label": "Ambulatory encounter (synthetic)",
+      "reference": "Encounter/enc-synthetic"
+    }
+  ],
+  "laboratory_results": [
+    {
+      "code": "4548-4",
+      "display": "Hemoglobin A1c",
+      "value": 6.8,
+      "unit": "%",
+      "effective": "2024-01-10"
+    },
+    {
+      "code": "2160-0",
+      "display": "Creatinine",
+      "value": 0.92,
+      "unit": "mg/dL",
+      "effective": "2024-01-08"
+    }
+  ],
+  "allergies": [{ "display": "Penicillin" }],
+  "medications": [],
+  "radiology_summary": { "conclusion": "Synthetic chest x-ray" },
+  "clinical_evidence": {},
+  "ai_insights": {
+    "human_review_required": true,
+    "review_status": "pending_clinician",
+    "insights": ["Synthetic HbA1c 6.8% — trend review suggested; not a treatment directive."],
+    "citations": [{ "type": "synthetic_fixture", "reference": "seed=42" }],
+    "model_provenance": { "engine": "deterministic_baseline_v1", "execution_performed": false }
+  },
+  "provenance": {
+    "source": "medx_synthetic_generator",
+    "model_version": "deterministic_baseline_v1",
+    "inference_executed": false
+  },
+  "fhir_backend": {},
+  "integration_snapshot": {}
+}

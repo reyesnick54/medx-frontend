@@ -1,0 +1,16 @@
+{
+  "patient_id": "synthetic-73475cb40a56",
+  "measurement_code": "2160-0",
+  "status": "ok",
+  "chart": {
+    "display": "Creatinine",
+    "unit": "mg/dL",
+    "baseline_median": 0.9,
+    "points": [
+      { "effective_at": "2023-11-01", "value": 0.88 },
+      { "effective_at": "2024-01-08", "value": 0.92 }
+    ]
+  },
+  "change_explanation": { "drift_flag": false },
+  "synthetic_label": "SYNTHETIC — NOT REAL PATIENT DATA"
+}

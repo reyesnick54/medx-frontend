@@ -1,0 +1,19 @@
+{
+  "patient_id": "synthetic-73475cb40a56",
+  "measurement_code": "4548-4",
+  "status": "ok",
+  "chart": {
+    "display": "Hemoglobin A1c",
+    "unit": "%",
+    "baseline_median": 6.2,
+    "accessible_summary": "Median 6.2 (n=4, IQR 5.9–6.5).",
+    "points": [
+      { "effective_at": "2023-10-01", "value": 6.0 },
+      { "effective_at": "2023-12-01", "value": 6.2 },
+      { "effective_at": "2024-01-01", "value": 6.5 },
+      { "effective_at": "2024-01-10", "value": 6.8 }
+    ]
+  },
+  "change_explanation": { "drift_flag": true, "summary": "Latest value above personal median." },
+  "synthetic_label": "SYNTHETIC — NOT REAL PATIENT DATA"
+}
