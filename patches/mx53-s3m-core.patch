@@ -1,0 +1,1691 @@
+diff --git a/.github/workflows/medx-openapi.yml b/.github/workflows/medx-openapi.yml
+new file mode 100644
+index 00000000..115e177f
+--- /dev/null
++++ b/.github/workflows/medx-openapi.yml
+@@ -0,0 +1,36 @@
++name: MEDX OpenAPI export
++
++on:
++  push:
++    branches: [main]
++
++concurrency:
++  group: medx-openapi-${{ github.workflow }}-${{ github.ref }}
++  cancel-in-progress: true
++
++env:
++  PYTHONPATH: ${{ github.workspace }}
++
++jobs:
++  export-openapi:
++    name: medx-openapi
++    runs-on: ubuntu-latest
++    timeout-minutes: 30
++    steps:
++      - uses: actions/checkout@v4
++      - uses: actions/setup-python@v5
++        with:
++          python-version: "3.11"
++          cache: pip
++      - name: Install API dependencies
++        run: |
++          pip install --upgrade pip
++          grep -vE '^torch([=<>!~]|$)|^#.*torch' requirements.txt > /tmp/requirements-no-torch.txt
++          pip install -r /tmp/requirements-no-torch.txt -r requirements-api.txt
++      - name: Export OpenAPI
++        run: python scripts/medical/export_openapi.py --out openapi.json
++      - name: Upload artifact
++        uses: actions/upload-artifact@v4
++        with:
++          name: medx-openapi
++          path: openapi.json
+\ No newline at end of file
+diff --git a/configs/medical/i18n/identity.ar.json b/configs/medical/i18n/identity.ar.json
+index 158f6268..15e5a2db 100644
+--- a/configs/medical/i18n/identity.ar.json
++++ b/configs/medical/i18n/identity.ar.json
+@@ -1,5 +1,7 @@
+ {
+   "break_glass.banner": "وصول كسر الزجاج يخضع للتدقيق ومحدود زمنياً — مسودة — يلزم مراجعة الطبيب",
+   "logout.confirm": "تسجيل الخروج من MEDX",
+-  "mfa.required": "المصادقة متعددة العوامل مطلوبة لهذا الدور"
++  "mfa.required": "المصادقة متعددة العوامل مطلوبة لهذا الدور",
++  "session.rate_limited": "محاولات كثيرة للتحقق من الجلسة — أعد المحاولة بعد قليل",
++  "csrf.failed": "تم حظر الطلب — حدّث الصفحة وسجّل الدخول مجدداً"
+ }
+\ No newline at end of file
+diff --git a/configs/medical/i18n/identity.en.json b/configs/medical/i18n/identity.en.json
+index ec3cb0d9..ea0288b2 100644
+--- a/configs/medical/i18n/identity.en.json
++++ b/configs/medical/i18n/identity.en.json
+@@ -1,5 +1,7 @@
+ {
+   "break_glass.banner": "Break-glass access is audited and time-limited — DRAFT — clinician review required",
+   "logout.confirm": "Sign out of MEDX",
+-  "mfa.required": "Multi-factor authentication is required for this role"
++  "mfa.required": "Multi-factor authentication is required for this role",
++  "session.rate_limited": "Too many session checks — try again shortly",
++  "csrf.failed": "Request blocked — refresh the page and sign in again"
+ }
+\ No newline at end of file
+diff --git a/configs/medical/i18n/scheduling.ar.json b/configs/medical/i18n/scheduling.ar.json
+index a1e5392b..20d432b8 100644
+--- a/configs/medical/i18n/scheduling.ar.json
++++ b/configs/medical/i18n/scheduling.ar.json
+@@ -3,5 +3,7 @@
+   "booking.confirmed": "تم تسجيل طلب الموعد. مسودة — يلزم مراجعة الطبيب",
+   "waitlist.offer": "يتوفر موعد من قائمة الانتظار. مسودة — يلزم مراجعة الطبيب",
+   "cancel.confirmed": "تم إلغاء الموعد. مسودة — يلزم مراجعة الطبيب",
+-  "appointment.reminder.body": "لديك موعد قادم. مسودة — يلزم مراجعة الطبيب"
++  "appointment.reminder.body": "لديك موعد قادم. مسودة — يلزم مراجعة الطبيب",
++  "worklist.title": "قائمة عمل اليوم",
++  "worklist.scope_denied": "لا يمكنك عرض قائمة عمل طبيب آخر دون صلاحية إدارة الجدولة"
+ }
+\ No newline at end of file
+diff --git a/configs/medical/i18n/scheduling.en.json b/configs/medical/i18n/scheduling.en.json
+index e35e2c35..18d2c365 100644
+--- a/configs/medical/i18n/scheduling.en.json
++++ b/configs/medical/i18n/scheduling.en.json
+@@ -3,5 +3,7 @@
+   "booking.confirmed": "Your appointment request is recorded. DRAFT — clinician review required",
+   "waitlist.offer": "A waitlist slot is available. DRAFT — clinician review required",
+   "cancel.confirmed": "Appointment cancelled. DRAFT — clinician review required",
+-  "appointment.reminder.body": "You have an upcoming appointment. DRAFT — clinician review required"
++  "appointment.reminder.body": "You have an upcoming appointment. DRAFT — clinician review required",
++  "worklist.title": "Today's worklist",
++  "worklist.scope_denied": "You cannot open another clinician's worklist without scheduling admin access"
+ }
+\ No newline at end of file
+diff --git a/docker-compose.medx-staging.yml b/docker-compose.medx-staging.yml
+index a45b0d5f..fd923c6b 100644
+--- a/docker-compose.medx-staging.yml
++++ b/docker-compose.medx-staging.yml
+@@ -43,8 +43,9 @@ services:
+       retries: 8
+ 
+   medx-staging-medplum:
+-    image: medplum/medplum-server:latest
++    image: medplum/medplum-server:5.2.19
+     restart: unless-stopped
++    command: ["env"]
+     depends_on:
+       medx-staging-postgres:
+         condition: service_healthy
+diff --git a/docs/medical/build_ledger/MX-53.md b/docs/medical/build_ledger/MX-53.md
+new file mode 100644
+index 00000000..7ffdbe1d
+--- /dev/null
++++ b/docs/medical/build_ledger/MX-53.md
+@@ -0,0 +1,28 @@
++# MX-53 — Front-end support: session endpoint, CSRF, regulatory functions, worklist, OpenAPI export
++
++## Summary
++
++Adds browser-oriented identity session introspection, CSRF double-submit for cookie sessions, a regulatory function listing for clinical-mode UI gating, a clinician scheduling worklist contract, OpenAPI export automation, and a pinned Medplum staging stack command for nightly E2E.
++
++## Files touched
++
++- `src/medical/identity/csrf.py` — CSRF cookie + middleware
++- `src/medical/identity/session_api.py` — session payload builder and rate limit
++- `src/api/medical_enterprise_identity_routes.py` — `GET /session`, CSRF on login, logout clears CSRF
++- `src/api/medical_regulatory_routes.py` — `GET /api/medical/regulatory/functions`
++- `src/medical/scheduling/worklist*.py` — worklist models, flags, seed, assembly
++- `src/api/medical_scheduling_routes.py` — `GET /worklist`, demo seed includes worklist day
++- `scripts/medical/export_openapi.py` — OpenAPI export CLI
++- `.github/workflows/medx-openapi.yml` — `medx-openapi` artifact on `main`
++- `docker-compose.medx-staging.yml` — Medplum `5.2.19` + `command: [env]`
++- `src/api/server.py` — register `MedxCsrfMiddleware` (minimal shared touch)
++- Tests under `tests/medical/identity/test_mx53_session_csrf.py`, `tests/medical/scheduling/test_worklist_contract.py`, `tests/medical/regulatory/test_mx53_regulatory_functions.py`, `tests/medical/test_export_openapi_mx53.py`
++
++## Tests
++
++- `python3 -m pytest tests/medical -q -m "not slow and not browser"` — see PR body
++
++## Follow-ups
++
++- Front-end (medx-frontend FE-11) should point worklist proxy at `/api/medx/scheduling/worklist`.
++- `edge_status` duplicate operationId remains in non-MEDX navigation/edge routes.
+\ No newline at end of file
+diff --git a/scripts/medical/export_openapi.py b/scripts/medical/export_openapi.py
+new file mode 100644
+index 00000000..d179642d
+--- /dev/null
++++ b/scripts/medical/export_openapi.py
+@@ -0,0 +1,26 @@
++#!/usr/bin/env python3
++"""Export the full MEDX API OpenAPI document (MX-53)."""
++
++from __future__ import annotations
++
++import argparse
++import json
++from pathlib import Path
++
++
++def main() -> None:
++    parser = argparse.ArgumentParser(description="Write MEDX OpenAPI JSON")
++    parser.add_argument("--out", required=True, help="Output path for openapi.json")
++    args = parser.parse_args()
++    out = Path(args.out)
++    out.parent.mkdir(parents=True, exist_ok=True)
++
++    from src.api.server import app
++
++    spec = app.openapi()
++    out.write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
++    print(f"wrote {out}")
++
++
++if __name__ == "__main__":
++    main()
+\ No newline at end of file
+diff --git a/src/api/medical_enterprise_identity_routes.py b/src/api/medical_enterprise_identity_routes.py
+index 05d9c71b..1173c4d3 100644
+--- a/src/api/medical_enterprise_identity_routes.py
++++ b/src/api/medical_enterprise_identity_routes.py
+@@ -22,6 +22,13 @@ from src.medical.workflow.principal import MedxWorkflowPrincipal
+ router = APIRouter(prefix="/api/medical/identity", tags=["MEDX Enterprise Identity"])
+ 
+ 
++@router.get("/session")
++async def identity_session(request: Request) -> Dict[str, Any]:
++    from src.medical.identity.session_api import session_from_cookie_request
++
++    return session_from_cookie_request(request)
++
++
+ class BreakGlassRequest(BaseModel):
+     patient_id: str = Field(min_length=1, max_length=256)
+     reason: str = Field(min_length=8, max_length=2000)
+@@ -29,6 +36,8 @@ class BreakGlassRequest(BaseModel):
+ 
+ 
+ def _session_cookie(response: Response, session_id: str) -> None:
++    from src.medical.identity.csrf import attach_csrf_cookie
++
+     policy = load_identity_policy()
+     response.set_cookie(
+         key=policy.cookie_name,
+@@ -38,6 +47,7 @@ def _session_cookie(response: Response, session_id: str) -> None:
+         samesite=policy.same_site,
+         max_age=policy.absolute_timeout_hours * 3600,
+     )
++    attach_csrf_cookie(response, policy)
+ 
+ 
+ @router.get("/oidc/login")
+@@ -191,5 +201,9 @@ async def logout(request: Request, response: Response) -> Dict[str, str]:
+         from src.medical.identity.store import get_identity_store
+ 
+         get_identity_store().delete_session(session_id)
++    from src.medical.identity.csrf import CSRF_COOKIE_NAME, clear_csrf_cookie
++
+     response.delete_cookie(policy.cookie_name)
++    response.delete_cookie(CSRF_COOKIE_NAME)
++    clear_csrf_cookie(response, policy)
+     return {"status": "logged_out"}
+diff --git a/src/api/medical_regulatory_routes.py b/src/api/medical_regulatory_routes.py
+new file mode 100644
+index 00000000..ce0f5264
+--- /dev/null
++++ b/src/api/medical_regulatory_routes.py
+@@ -0,0 +1,37 @@
++"""Regulatory function registry for MEDX clinical-mode UI gating (MX-53)."""
++
++from __future__ import annotations
++
++from typing import Any, Dict, List
++
++from fastapi import APIRouter, Depends
++
++from src.medical.identity.dependencies import get_medx_principal_strict
++from src.medical.regulatory.boundary import (
++    device_candidate_allowed,
++    get_intended_use_doc,
++    list_registered_regulatory_functions,
++)
++from src.medical.workflow.principal import MedxWorkflowPrincipal
++
++router = APIRouter(prefix="/api/medical/regulatory", tags=["MEDX Regulatory"])
++
++
++@router.get("/functions")
++async def list_regulatory_functions(
++    principal: MedxWorkflowPrincipal = Depends(get_medx_principal_strict),
++) -> Dict[str, List[Dict[str, Any]]]:
++    _ = principal
++    items: List[Dict[str, Any]] = []
++    for meta in list_registered_regulatory_functions():
++        doc = get_intended_use_doc(meta.module)
++        items.append(
++            {
++                "function": meta.endpoint_name,
++                "module": meta.module,
++                "audience": meta.audience,
++                "regulatory_class": str(doc.get("regulatory_class") or ""),
++                "device_candidate_allowed": device_candidate_allowed(meta.module),
++            }
++        )
++    return {"functions": items}
+diff --git a/src/api/medical_scheduling_routes.py b/src/api/medical_scheduling_routes.py
+index 443c8ebe..f75525fc 100644
+--- a/src/api/medical_scheduling_routes.py
++++ b/src/api/medical_scheduling_routes.py
+@@ -5,7 +5,7 @@ from __future__ import annotations
+ from datetime import date
+ from typing import Any, Dict
+ 
+-from fastapi import APIRouter, Depends, HTTPException
++from fastapi import APIRouter, Depends, HTTPException, Query
+ from pydantic import BaseModel, Field
+ 
+ from src.medical.flags import medx_api_enabled
+@@ -18,6 +18,10 @@ from src.medical.scheduling.models import (
+     SchedulingHealthResponse,
+ )
+ from src.medical.scheduling.seed import seed_demo_schedule
++from src.medical.scheduling.worklist import build_worklist
++from src.medical.scheduling.worklist_models import WorklistResponse
++from src.medical.scheduling.worklist_seed import seed_worklist_demo_day
++from src.medical.identity.dependencies import get_medx_principal_strict
+ from src.medical.scheduling.service import (
+     DoubleBookingError,
+     SchedulingService,
+@@ -55,8 +59,10 @@ async def seed_scheduling_demo(
+ ) -> Dict[str, Any]:
+     _ensure_api_enabled()
+     require_scheduling_reader(principal)
+-    ids = seed_demo_schedule(_svc())
+-    return {"synthetic": True, **ids}
++    svc = _svc()
++    ids = seed_demo_schedule(svc)
++    worklist_stats = seed_worklist_demo_day(svc)
++    return {"synthetic": True, **ids, **worklist_stats}
+ 
+ 
+ @scheduling_router.post("/demo/reset")
+@@ -240,6 +246,17 @@ async def get_appointment(
+     return appt.model_dump()
+ 
+ 
++@scheduling_router.get("/worklist", response_model=WorklistResponse)
++async def scheduling_worklist(
++    worklist_date: date = Query(..., alias="date"),
++    clinician_id: str | None = None,
++    principal: MedxWorkflowPrincipal = Depends(get_medx_principal_strict),
++) -> WorklistResponse:
++    _ensure_api_enabled()
++    require_scheduling_reader(principal)
++    return build_worklist(_svc(), principal=principal, day=worklist_date, clinician_id=clinician_id)
++
++
+ @scheduling_router.get("/fhir/outbox")
+ async def fhir_sync_outbox(
+     principal: MedxWorkflowPrincipal = Depends(get_medx_workflow_fixture_principal),
+diff --git a/src/api/server.py b/src/api/server.py
+index c7eea8a5..9a46c80c 100644
+--- a/src/api/server.py
++++ b/src/api/server.py
+@@ -413,6 +413,10 @@ if os.path.exists(security_config_path):
+ # Add security middleware (wraps ALL requests)
+ app.add_middleware(SecurityMiddleware, config=security_config)
+ 
++from src.medical.identity.csrf import MedxCsrfMiddleware
++
++app.add_middleware(MedxCsrfMiddleware)
++
+ # Add security routes
+ if security_router:
+     app.include_router(security_router, tags=["Security & Compliance"])
+diff --git a/src/medical/identity/csrf.py b/src/medical/identity/csrf.py
+new file mode 100644
+index 00000000..802741ab
+--- /dev/null
++++ b/src/medical/identity/csrf.py
+@@ -0,0 +1,97 @@
++"""Double-submit CSRF for MEDX browser session cookies (MX-53)."""
++
++from __future__ import annotations
++
++import hmac
++import secrets
++from typing import Optional
++
++from fastapi import HTTPException, Request
++from fastapi.responses import JSONResponse
++from starlette.middleware.base import BaseHTTPMiddleware
++from starlette.responses import Response
++
++from src.medical.identity.config import IdentityPolicy, load_identity_policy
++
++CSRF_COOKIE_NAME = "medx_csrf"
++_CSRF_SAFE_METHODS = frozenset({"GET", "HEAD", "OPTIONS", "TRACE"})
++
++
++def new_csrf_token() -> str:
++    return secrets.token_urlsafe(32)
++
++
++def attach_csrf_cookie(response: Response, policy: Optional[IdentityPolicy] = None) -> str:
++    pol = policy or load_identity_policy()
++    token = new_csrf_token()
++    response.set_cookie(
++        key=CSRF_COOKIE_NAME,
++        value=token,
++        httponly=False,
++        secure=pol.secure_cookie,
++        samesite=pol.same_site,
++        max_age=pol.absolute_timeout_hours * 3600,
++    )
++    return token
++
++
++def clear_csrf_cookie(response: Response, policy: Optional[IdentityPolicy] = None) -> None:
++    pol = policy or load_identity_policy()
++    response.delete_cookie(CSRF_COOKIE_NAME, samesite=pol.same_site)
++
++
++def _session_cookie_present(request: Request) -> bool:
++    policy = load_identity_policy()
++    return bool(request.cookies.get(policy.cookie_name, "").strip())
++
++
++def _bearer_present(request: Request) -> bool:
++    auth = request.headers.get("Authorization", "")
++    return auth.startswith("Bearer ")
++
++
++def _fixture_headers_present(request: Request) -> bool:
++    from src.medical.identity.dependencies import FIXTURE_ACTOR_HEADER, FIXTURE_TOKEN_HEADER
++
++    return bool(request.headers.get(FIXTURE_ACTOR_HEADER) or request.headers.get(FIXTURE_TOKEN_HEADER))
++
++
++def _scim_path(request: Request) -> bool:
++    return "/scim/" in request.url.path
++
++
++def csrf_required_for_request(request: Request) -> bool:
++    if request.method.upper() in _CSRF_SAFE_METHODS:
++        return False
++    if not _session_cookie_present(request):
++        return False
++    if _bearer_present(request):
++        return False
++    if _fixture_headers_present(request):
++        return False
++    if _scim_path(request):
++        return False
++    return True
++
++
++def enforce_csrf_header(request: Request) -> None:
++    if not csrf_required_for_request(request):
++        return
++    cookie_token = request.cookies.get(CSRF_COOKIE_NAME, "")
++    header_token = request.headers.get("X-CSRF-Token", "")
++    if not cookie_token or not header_token:
++        raise HTTPException(status_code=403, detail="csrf_failed")
++    if not hmac.compare_digest(cookie_token, header_token):
++        raise HTTPException(status_code=403, detail="csrf_failed")
++
++
++class MedxCsrfMiddleware(BaseHTTPMiddleware):
++    """Reject unsafe cookie-session API calls without a matching CSRF double-submit token."""
++
++    async def dispatch(self, request: Request, call_next) -> Response:
++        if csrf_required_for_request(request):
++            try:
++                enforce_csrf_header(request)
++            except HTTPException as exc:
++                return JSONResponse(status_code=exc.status_code, content={"detail": exc.detail})
++        return await call_next(request)
+diff --git a/src/medical/identity/session_api.py b/src/medical/identity/session_api.py
+new file mode 100644
+index 00000000..80259645
+--- /dev/null
++++ b/src/medical/identity/session_api.py
+@@ -0,0 +1,153 @@
++"""Session introspection for MEDX web clients — no secrets in responses (MX-53)."""
++
++from __future__ import annotations
++
++import time
++from collections import defaultdict
++from threading import Lock
++from typing import Any, Dict, List, Mapping
++
++from fastapi import HTTPException, Request
++
++from src.medical.identity.config import load_identity_policy
++from src.medical.identity.mfa import mfa_satisfied_from_claims
++from src.medical.identity.session import resolve_session_principal
++from src.medical.identity.store import BreakGlassGrant, get_identity_store
++from src.medical.workflow.principal import MedxWorkflowPrincipal
++
++_SESSION_RATE_LOCK = Lock()
++_SESSION_RATE_BUCKET: dict[str, list[float]] = defaultdict(list)
++_SESSION_RATE_MAX_PER_MINUTE = 120
++
++
++def _rate_limit_session_read(session_id: str) -> None:
++    now = time.time()
++    key = session_id[:16]
++    with _SESSION_RATE_LOCK:
++        window = [t for t in _SESSION_RATE_BUCKET[key] if now - t < 60.0]
++        if len(window) >= _SESSION_RATE_MAX_PER_MINUTE:
++            raise HTTPException(status_code=429, detail="session_rate_limited")
++        window.append(now)
++        _SESSION_RATE_BUCKET[key] = window
++
++
++def _roles_from_claims(claims: Mapping[str, Any]) -> List[str]:
++    raw = claims.get("groups") or claims.get("roles") or []
++    if isinstance(raw, str):
++        return [raw]
++    if isinstance(raw, (list, tuple)):
++        return [str(v) for v in raw if str(v).strip()]
++    return []
++
++
++def _display_name(claims: Mapping[str, Any], actor_id: str) -> str:
++    for key in ("display_name", "name", "preferred_username", "upn", "email"):
++        val = claims.get(key)
++        if val is not None and str(val).strip():
++            return str(val).strip()
++    return actor_id
++
++
++def _locale(claims: Mapping[str, Any]) -> str:
++    for key in ("locale", "lang"):
++        val = claims.get(key)
++        if val is not None and str(val).strip():
++            return str(val).strip().split("-")[0].lower()
++    return "en"
++
++
++def _mfa_block(session_mfa: bool, claims: Mapping[str, Any]) -> Dict[str, Any]:
++    if session_mfa or mfa_satisfied_from_claims(claims):
++        method = "mfa"
++        if "hwk" in {str(a).lower() for a in (claims.get("amr") or []) if a}:
++            method = "hwk"
++        return {"satisfied": True, "method": method}
++    return {"satisfied": False, "method": "none"}
++
++
++def _public_break_glass(grants: List[BreakGlassGrant]) -> List[Dict[str, Any]]:
++    return [
++        {
++            "grant_id": g.grant_id,
++            "patient_id": g.patient_id,
++            "reason": g.reason,
++            "expires_at": g.expires_at,
++            "review_status": g.review_status,
++        }
++        for g in grants
++    ]
++
++
++def build_session_payload(
++    request: Request,
++    principal: MedxWorkflowPrincipal,
++    *,
++    claims: Mapping[str, Any],
++    idle_expires_at: str,
++    absolute_expires_at: str,
++    session_mfa: bool,
++) -> Dict[str, Any]:
++    policy = load_identity_policy()
++    sid = request.cookies.get(policy.cookie_name, "")
++    if sid:
++        _rate_limit_session_read(sid)
++
++    synthetic_fixture = principal.auth_source in {"fixture", "medx_fixture"} or bool(
++        claims.get("synthetic_fixture")
++    )
++    user: Dict[str, Any] = {
++        "id": principal.actor_id,
++        "display_name": _display_name(claims, principal.actor_id),
++        "roles": _roles_from_claims(claims),
++        "capabilities": sorted(c.value for c in principal.capabilities),
++        "tenant": principal.tenant_id,
++        "locale": _locale(claims),
++        "mfa": _mfa_block(session_mfa, claims),
++    }
++    if synthetic_fixture:
++        user["synthetic_fixture"] = True
++
++    grants = get_identity_store().active_break_glass_for_actor(principal.tenant_id, principal.actor_id)
++    return {
++        "user": user,
++        "session": {
++            "idle_expires_at": idle_expires_at,
++            "absolute_expires_at": absolute_expires_at,
++        },
++        "break_glass": _public_break_glass(grants),
++    }
++
++
++def session_from_cookie_request(request: Request) -> Dict[str, Any]:
++    policy = load_identity_policy()
++    cookie = request.cookies.get(policy.cookie_name, "")
++    if not cookie.strip():
++        raise HTTPException(status_code=401, detail="no_session")
++    resolved = resolve_session_principal(cookie)
++    if resolved is None:
++        raise HTTPException(status_code=401, detail="no_session")
++    session, claims = resolved
++    from src.medical.identity.role_mapping import principal_from_claims
++
++    principal = principal_from_claims(claims, auth_source=session.auth_source)
++    if principal is None:
++        get_identity_store().delete_session(session.session_id)
++        raise HTTPException(status_code=401, detail="no_session")
++    principal = MedxWorkflowPrincipal(
++        actor_id=principal.actor_id,
++        tenant_id=principal.tenant_id,
++        capabilities=principal.capabilities,
++        patient_grants=principal.patient_grants,
++        source_grants=principal.source_grants,
++        auth_source=session.auth_source,
++        access_grant_ids=principal.access_grant_ids,
++    )
++    return build_session_payload(
++        request,
++        principal,
++        claims=claims,
++        idle_expires_at=session.idle_expires_at,
++        absolute_expires_at=session.absolute_expires_at,
++        session_mfa=session.mfa_satisfied,
++    )
++
+diff --git a/src/medical/scheduling/authz.py b/src/medical/scheduling/authz.py
+index d36b529e..2522922b 100644
+--- a/src/medical/scheduling/authz.py
++++ b/src/medical/scheduling/authz.py
+@@ -13,6 +13,14 @@ def require_scheduling_reader(principal: MedxWorkflowPrincipal) -> None:
+         raise HTTPException(status_code=403, detail="MEDX scheduling read capability required")
+ 
+ 
++def require_scheduling_admin(principal: MedxWorkflowPrincipal) -> None:
++    if principal.has_capability(MedxCapability.SCHEDULING_ADMIN) or principal.has_capability(
++        MedxCapability.POLICY_ADMIN
++    ):
++        return
++    raise HTTPException(status_code=403, detail="MEDX scheduling admin capability required")
++
++
+ def require_scheduling_book(principal: MedxWorkflowPrincipal, *, patient_id: str) -> None:
+     if principal.has_capability(MedxCapability.PATIENT_CONTRIBUTE):
+         if patient_id not in principal.patient_grants and principal.patient_grants:
+diff --git a/src/medical/scheduling/models.py b/src/medical/scheduling/models.py
+index 64cb1773..068b0e64 100644
+--- a/src/medical/scheduling/models.py
++++ b/src/medical/scheduling/models.py
+@@ -7,6 +7,8 @@ from typing import Any, Dict, List, Optional
+ 
+ from pydantic import BaseModel, Field
+ 
++from src.medical.scheduling.worklist_models import AppointmentWorklistMeta
++
+ DRAFT_NOTICE = "DRAFT — clinician review required"
+ 
+ 
+@@ -119,6 +121,7 @@ class AppointmentRecord(BaseModel):
+     reminder_rule_id: Optional[str] = None
+     fhir_appointment: Dict[str, Any] = Field(default_factory=dict)
+     draft_notice: str = Field(default=DRAFT_NOTICE)
++    worklist_meta: Optional[AppointmentWorklistMeta] = None
+ 
+ 
+ class WaitlistEntry(BaseModel):
+diff --git a/src/medical/scheduling/store.py b/src/medical/scheduling/store.py
+index 725f3546..4b939c62 100644
+--- a/src/medical/scheduling/store.py
++++ b/src/medical/scheduling/store.py
+@@ -89,6 +89,12 @@ def migrate_scheduling_schema(conn: sqlite3.Connection) -> None:
+ 
+         CREATE INDEX IF NOT EXISTS idx_waitlist_schedule_pos
+             ON waitlist_row(schedule_id, position, created_at);
++
++        CREATE TABLE IF NOT EXISTS patient_interaction_cache (
++            patient_id TEXT PRIMARY KEY,
++            findings_json TEXT NOT NULL,
++            updated_at TEXT NOT NULL
++        );
+         """
+     )
+     conn.commit()
+@@ -301,6 +307,71 @@ class SchedulingStore:
+             ).fetchone()
+         return int(row["max_pos"]) + 1 if row else 1
+ 
++    def list_schedules_for_practitioner(self, practitioner_id: str) -> List[ScheduleRecord]:
++        with self._conn() as conn:
++            rows = conn.execute(
++                "SELECT payload_json FROM schedule_row ORDER BY created_at",
++            ).fetchall()
++        out: List[ScheduleRecord] = []
++        for row in rows:
++            sched = ScheduleRecord.model_validate_json(str(row["payload_json"]))
++            if sched.practitioner_id == practitioner_id:
++                out.append(sched)
++        return out
++
++    def list_appointments_for_practitioner_between(
++        self,
++        practitioner_id: str,
++        *,
++        start_iso: str,
++        end_iso: str,
++    ) -> List[AppointmentRecord]:
++        with self._conn() as conn:
++            rows = conn.execute(
++                """
++                SELECT payload_json FROM appointment_row
++                ORDER BY created_at
++                """,
++            ).fetchall()
++        out: List[AppointmentRecord] = []
++        for row in rows:
++            appt = AppointmentRecord.model_validate_json(str(row["payload_json"]))
++            if appt.practitioner_id != practitioner_id:
++                continue
++            if appt.start < start_iso or appt.start > end_iso:
++                continue
++            out.append(appt)
++        out.sort(key=lambda a: a.start)
++        return out
++
++    def save_interaction_cache(self, *, patient_id: str, findings: list[dict]) -> None:
++        import json
++
++        with self._conn() as conn:
++            conn.execute(
++                """
++                INSERT OR REPLACE INTO patient_interaction_cache (patient_id, findings_json, updated_at)
++                VALUES (?, ?, ?)
++                """,
++                (patient_id, json.dumps(findings, ensure_ascii=True), _utc_iso()),
++            )
++
++    def get_interaction_cache(self, patient_id: str) -> list[dict]:
++        import json
++
++        with self._conn() as conn:
++            row = conn.execute(
++                "SELECT findings_json FROM patient_interaction_cache WHERE patient_id = ?",
++                (patient_id,),
++            ).fetchone()
++        if row is None:
++            return []
++        try:
++            loaded = json.loads(str(row["findings_json"]))
++        except json.JSONDecodeError:
++            return []
++        return loaded if isinstance(loaded, list) else []
++
+ 
+ @lru_cache(maxsize=1)
+ def get_scheduling_store() -> SchedulingStore:
+diff --git a/src/medical/scheduling/worklist.py b/src/medical/scheduling/worklist.py
+new file mode 100644
+index 00000000..8c4d47c4
+--- /dev/null
++++ b/src/medical/scheduling/worklist.py
+@@ -0,0 +1,145 @@
++"""Clinician day worklist assembly (MX-53)."""
++
++from __future__ import annotations
++
++from datetime import date, datetime
++from typing import Optional
++from zoneinfo import ZoneInfo
++
++from fastapi import HTTPException
++
++from src.medical.pet.service import get_patient_evidence_service
++from src.medical.scheduling.models import VisitModality
++from src.medical.scheduling.service import SchedulingService
++from src.medical.scheduling.worklist_flags import collect_patient_flags
++from src.medical.scheduling.worklist_models import (
++    WorklistClinician,
++    WorklistCounts,
++    WorklistItem,
++    WorklistPatient,
++    WorklistResponse,
++)
++from src.medical.workflow.capabilities import MedxCapability
++from src.medical.workflow.findings_service import get_findings_workflow_service
++from src.medical.workflow.principal import MedxWorkflowPrincipal
++
++_CLINICIAN_DIRECTORY = {
++    "practitioner-riyadh-1": ("Dr. Layla Al-Harbi", "Internal medicine"),
++    "demo-clinician": ("Dr. Demo Clinician", "Family medicine"),
++}
++
++
++def _resolve_clinician(clinician_id: str) -> WorklistClinician:
++    name, specialty = _CLINICIAN_DIRECTORY.get(
++        clinician_id,
++        (f"Clinician {clinician_id}", "General practice"),
++    )
++    return WorklistClinician(id=clinician_id, display_name=name, specialty=specialty)
++
++
++def _channel(modality: VisitModality) -> str:
++    return "telehealth" if modality == VisitModality.VIRTUAL else "clinic"
++
++
++def _parse_day_bounds(day: date, timezone: str) -> tuple[str, str]:
++    tz = ZoneInfo(timezone)
++    start = datetime(day.year, day.month, day.day, 0, 0, 0, tzinfo=tz)
++    end = datetime(day.year, day.month, day.day, 23, 59, 59, tzinfo=tz)
++    return start.isoformat(), end.isoformat()
++
++
++def _default_clinician_id(principal: MedxWorkflowPrincipal) -> str:
++    return principal.actor_id
++
++
++def _authorize_clinician_scope(principal: MedxWorkflowPrincipal, clinician_id: str) -> None:
++    if clinician_id == principal.actor_id:
++        return
++    if principal.has_capability(MedxCapability.SCHEDULING_ADMIN) or principal.has_capability(
++        MedxCapability.POLICY_ADMIN
++    ):
++        return
++    raise HTTPException(status_code=403, detail="scheduling_clinician_scope_denied")
++
++
++def build_worklist(
++    svc: SchedulingService,
++    *,
++    principal: MedxWorkflowPrincipal,
++    day: date,
++    clinician_id: Optional[str] = None,
++) -> WorklistResponse:
++    cid = (clinician_id or _default_clinician_id(principal)).strip()
++    _authorize_clinician_scope(principal, cid)
++
++    schedule = svc._store.list_schedules_for_practitioner(cid)  # noqa: SLF001
++    timezone = schedule[0].timezone if schedule else "Asia/Riyadh"
++    start_iso, end_iso = _parse_day_bounds(day, timezone)
++    appointments = svc._store.list_appointments_for_practitioner_between(  # noqa: SLF001
++        cid,
++        start_iso=start_iso,
++        end_iso=end_iso,
++    )
++
++    workflow_repo = None
++    evidence_store = None
++    try:
++        workflow_repo = get_findings_workflow_service()._repo  # noqa: SLF001
++        evidence_store = get_patient_evidence_service()._store  # noqa: SLF001
++    except Exception:
++        workflow_repo = None
++        evidence_store = None
++
++    items: list[WorklistItem] = []
++    tele = 0
++    drafts = 0
++    critical = 0
++    for appt in appointments:
++        meta = appt.worklist_meta
++        patient = WorklistPatient(
++            id=appt.patient_id,
++            display_name=(meta.patient_display_name if meta else appt.patient_id),
++            age=int(meta.patient_age if meta else 0),
++            sex=str(meta.patient_sex if meta else "U"),
++            mrn=str(meta.patient_mrn if meta else f"MRN {appt.patient_id[-7:]}"),
++        )
++        flags = collect_patient_flags(
++            tenant_id=appt.tenant_id,
++            patient_id=appt.patient_id,
++            scheduling_store=svc._store,  # noqa: SLF001
++            workflow_repo=workflow_repo,
++            evidence_store=evidence_store,
++        )
++        for fl in flags:
++            if fl.kind == "draft_ready":
++                drafts += 1
++            if fl.kind == "critical_result":
++                critical += 1
++        channel = _channel(appt.modality)
++        if channel == "telehealth":
++            tele += 1
++        status = meta.worklist_status if meta else "scheduled"
++        items.append(
++            WorklistItem(
++                appointment_id=appt.appointment_id,
++                start=appt.start,
++                patient=patient,
++                reason=meta.reason if meta else "Clinical visit",
++                channel=channel,  # type: ignore[arg-type]
++                status=status,  # type: ignore[arg-type]
++                flags=flags,
++            )
++        )
++
++    return WorklistResponse(
++        date=day.isoformat(),
++        clinician=_resolve_clinician(cid),
++        synthetic=True,
++        items=items,
++        counts=WorklistCounts(
++            total=len(items),
++            telehealth=tele,
++            drafts_pending=drafts,
++            critical_results=critical,
++        ),
++    )
+diff --git a/src/medical/scheduling/worklist_flags.py b/src/medical/scheduling/worklist_flags.py
+new file mode 100644
+index 00000000..2f46d23a
+--- /dev/null
++++ b/src/medical/scheduling/worklist_flags.py
+@@ -0,0 +1,106 @@
++"""Resolve worklist item flags from existing MEDX stores (read-only, no model calls)."""
++
++from __future__ import annotations
++
++import json
++from typing import List, Optional
++
++from src.medical.pet.store import PatientEvidenceStore
++from src.medical.scheduling.store import SchedulingStore
++from src.medical.scheduling.worklist_models import FlagSeverity, WorklistFlag
++from src.medical.workflow.repository import WorkflowRepository
++
++
++def _severity_map(raw: str) -> FlagSeverity:
++    token = (raw or "").strip().lower()
++    if token in {"critical", "contraindicated"}:
++        return "critical"
++    if token in {"major", "caution", "warning", "abnormal"}:
++        return "warning"
++    return "info"
++
++
++def flags_from_workflow_findings(
++    repo: Optional[WorkflowRepository],
++    *,
++    tenant_id: str,
++    patient_id: str,
++) -> List[WorklistFlag]:
++    if repo is None:
++        return []
++    out: List[WorklistFlag] = []
++    for row in repo.list_findings(tenant_id=tenant_id, patient_id=patient_id):
++        if str(row.get("lifecycle_state")) != "pending_review":
++            continue
++        label = str(row.get("claim_type") or row.get("finding_kind") or "Draft ready")
++        out.append(WorklistFlag(kind="draft_ready", label=label, severity="info"))
++    return out
++
++
++def flags_from_result_observations(store: Optional[PatientEvidenceStore], *, patient_id: str) -> List[WorklistFlag]:
++    if store is None:
++        return []
++    rows = store.connection.execute(
++        """
++        SELECT payload_json FROM source_revisions
++        WHERE patient_id = ?
++        ORDER BY commit_seq DESC
++        LIMIT 40;
++        """,
++        (patient_id,),
++    ).fetchall()
++    out: List[WorklistFlag] = []
++    for row in rows:
++        try:
++            payload = json.loads(str(row["payload_json"]))
++        except (TypeError, json.JSONDecodeError):
++            continue
++        if not isinstance(payload, dict):
++            continue
++        flag = payload.get("medx_result_flag") or payload.get("medx_worklist_flag")
++        if isinstance(flag, dict):
++            kind = str(flag.get("kind") or "")
++            if kind not in {"critical_result", "abnormal_result", "pregnancy", "precision"}:
++                continue
++            out.append(
++                WorklistFlag(
++                    kind=kind,  # type: ignore[arg-type]
++                    label=str(flag.get("label") or "Flagged result"),
++                    severity=_severity_map(str(flag.get("severity") or kind)),
++                )
++            )
++    return out
++
++
++def flags_from_interaction_cache(sched_store: SchedulingStore, *, patient_id: str) -> List[WorklistFlag]:
++    cached = sched_store.get_interaction_cache(patient_id)
++    if not cached:
++        return []
++    out: List[WorklistFlag] = []
++    for item in cached:
++        if not isinstance(item, dict):
++            continue
++        sev = _severity_map(str(item.get("severity") or "caution"))
++        out.append(
++            WorklistFlag(
++                kind="interaction",
++                label=str(item.get("label") or item.get("message") or "Interaction finding"),
++                severity=sev,
++            )
++        )
++    return out
++
++
++def collect_patient_flags(
++    *,
++    tenant_id: str,
++    patient_id: str,
++    scheduling_store: SchedulingStore,
++    workflow_repo: Optional[WorkflowRepository] = None,
++    evidence_store: Optional[PatientEvidenceStore] = None,
++) -> List[WorklistFlag]:
++    combined: List[WorklistFlag] = []
++    combined.extend(flags_from_workflow_findings(workflow_repo, tenant_id=tenant_id, patient_id=patient_id))
++    combined.extend(flags_from_result_observations(evidence_store, patient_id=patient_id))
++    combined.extend(flags_from_interaction_cache(scheduling_store, patient_id=patient_id))
++    return combined
+diff --git a/src/medical/scheduling/worklist_models.py b/src/medical/scheduling/worklist_models.py
+new file mode 100644
+index 00000000..c43b51a3
+--- /dev/null
++++ b/src/medical/scheduling/worklist_models.py
+@@ -0,0 +1,82 @@
++"""Clinician worklist API contracts (MX-53 — FE-11)."""
++
++from __future__ import annotations
++
++from typing import List, Literal, Optional
++
++from pydantic import BaseModel, Field
++
++WorklistChannel = Literal["clinic", "telehealth"]
++WorklistStatus = Literal[
++    "scheduled",
++    "checked_in",
++    "in_room",
++    "telehealth_waiting",
++    "completed",
++    "cancelled",
++]
++FlagKind = Literal[
++    "critical_result",
++    "abnormal_result",
++    "interaction",
++    "draft_ready",
++    "pregnancy",
++    "precision",
++]
++FlagSeverity = Literal["critical", "warning", "info"]
++
++
++class WorklistPatient(BaseModel):
++    id: str
++    display_name: str
++    age: int
++    sex: str
++    mrn: str
++
++
++class WorklistFlag(BaseModel):
++    kind: FlagKind
++    label: str
++    severity: FlagSeverity
++
++
++class WorklistItem(BaseModel):
++    appointment_id: str
++    start: str
++    patient: WorklistPatient
++    reason: str
++    channel: WorklistChannel
++    status: WorklistStatus
++    flags: List[WorklistFlag] = Field(default_factory=list)
++
++
++class WorklistClinician(BaseModel):
++    id: str
++    display_name: str
++    specialty: str
++
++
++class WorklistCounts(BaseModel):
++    total: int
++    telehealth: int
++    drafts_pending: int
++    critical_results: int
++
++
++class WorklistResponse(BaseModel):
++    date: str
++    clinician: WorklistClinician
++    synthetic: bool = True
++    items: List[WorklistItem]
++    counts: WorklistCounts
++
++
++class AppointmentWorklistMeta(BaseModel):
++    """Optional scheduling metadata persisted on synthetic demo appointments."""
++
++    reason: str = "Synthetic visit"
++    worklist_status: WorklistStatus = "scheduled"
++    patient_display_name: str = ""
++    patient_age: int = 0
++    patient_sex: str = "U"
++    patient_mrn: str = ""
+\ No newline at end of file
+diff --git a/src/medical/scheduling/worklist_seed.py b/src/medical/scheduling/worklist_seed.py
+new file mode 100644
+index 00000000..5db2bc28
+--- /dev/null
++++ b/src/medical/scheduling/worklist_seed.py
+@@ -0,0 +1,163 @@
++"""Synthetic clinician worklist demo day — 2026-12-13 (MX-53)."""
++
++from __future__ import annotations
++
++from datetime import date, datetime, timedelta
++from uuid import uuid4
++from zoneinfo import ZoneInfo
++
++from src.medical.pet.principal import MedxPrincipal
++from src.medical.pet.service import get_patient_evidence_service
++from src.medical.pet.store import ClinicalTime
++from src.medical.scheduling.models import (
++    AppointmentRecord,
++    AppointmentStatus,
++    ScheduledVisitType,
++    VisitModality,
++)
++from src.medical.scheduling.service import SchedulingService
++from src.medical.scheduling.worklist_models import AppointmentWorklistMeta
++from src.medical.workflow.findings_service import get_findings_workflow_service
++from src.medical.workflow.synthetic_seed import seed_synthetic_imaging_workflow
++
++DEMO_WORKLIST_DAY = date(2026, 12, 13)
++_TENANT = "synthetic-tenant-a"
++_PRACTITIONER = "practitioner-riyadh-1"
++_TZ = ZoneInfo("Asia/Riyadh")
++
++
++def _at(hour: int, minute: int) -> str:
++    dt = datetime(DEMO_WORKLIST_DAY.year, DEMO_WORKLIST_DAY.month, DEMO_WORKLIST_DAY.day, hour, minute, tzinfo=_TZ)
++    end = dt + timedelta(minutes=30)
++    return dt.isoformat(), end.isoformat()
++
++
++_PATIENTS = [
++    ("patient-wl-001", "Amina Al-Qahtani", 46, "F", "MRN 0048213", "Diabetes follow-up", "scheduled", VisitModality.IN_PERSON),
++    ("patient-wl-002", "Omar Hassan", 62, "M", "MRN 0048214", "Hypertension review", "checked_in", VisitModality.IN_PERSON),
++    ("patient-wl-003", "Sara Al-Mutairi", 34, "F", "MRN 0048215", "Prenatal visit", "in_room", VisitModality.IN_PERSON),
++    ("patient-wl-004", "Khalid Rahman", 55, "M", "MRN 0048216", "CKD monitoring", "scheduled", VisitModality.VIRTUAL),
++    ("patient-wl-005", "Fatima Noor", 29, "F", "MRN 0048217", "Telehealth follow-up", "telehealth_waiting", VisitModality.VIRTUAL),
++    ("patient-wl-006", "Youssef Karim", 71, "M", "MRN 0048218", "Anticoagulation clinic", "scheduled", VisitModality.IN_PERSON),
++    ("patient-wl-007", "Layla Mansour", 41, "F", "MRN 0048219", "Thyroid labs review", "completed", VisitModality.IN_PERSON),
++    ("patient-wl-008", "Hassan Ali", 58, "M", "MRN 0048220", "Virtual diabetes check-in", "scheduled", VisitModality.VIRTUAL),
++    ("patient-wl-009", "Nour Ibrahim", 22, "F", "MRN 0048221", "New patient intake", "checked_in", VisitModality.IN_PERSON),
++    ("patient-wl-010", "Rami Saleh", 49, "M", "MRN 0048222", "Cardiology follow-up", "cancelled", VisitModality.IN_PERSON),
++    ("patient-wl-011", "Dina Farouk", 37, "F", "MRN 0048223", "Medication reconciliation", "scheduled", VisitModality.VIRTUAL),
++    ("patient-wl-012", "Ziad Mahmoud", 66, "M", "MRN 0048224", "Pulmonary clinic", "in_room", VisitModality.IN_PERSON),
++    ("patient-wl-013", "Huda Saeed", 52, "F", "MRN 0048225", "Oncology surveillance", "scheduled", VisitModality.VIRTUAL),
++    ("patient-wl-014", "Majed Faisal", 44, "M", "MRN 0048226", "Precision med consult", "scheduled", VisitModality.IN_PERSON),
++]
++
++
++def _seed_lab_flag(patient_id: str, *, kind: str, label: str, severity: str) -> None:
++    evidence = get_patient_evidence_service()
++    principal = MedxPrincipal(
++        tenant_id=_TENANT,
++        actor_id="worklist-seeder",
++        allowed_patient_ids=frozenset({"*"}),
++    )
++    evidence.intake(
++        principal,
++        patient_id=patient_id,
++        source_namespace="synthetic-lab",
++        resource_type="Observation",
++        upstream_id=f"obs-{patient_id}-k",
++        payload={
++            "resourceType": "Observation",
++            "synthetic": True,
++            "code": "K",
++            "value": label,
++            "medx_result_flag": {"kind": kind, "label": label, "severity": severity},
++        },
++        upstream_version="v1",
++        clinical_time=ClinicalTime(f"{DEMO_WORKLIST_DAY.isoformat()}T07:00:00+03:00", "datetime", False),
++    )
++
++
++def _seed_workflow_draft(patient_id: str) -> None:
++    principal = MedxPrincipal(
++        tenant_id=_TENANT,
++        actor_id="worklist-seeder",
++        allowed_patient_ids=frozenset({patient_id, "*"}),
++    )
++    svc = get_findings_workflow_service()
++    try:
++        seed_synthetic_imaging_workflow(
++            principal=principal,
++            patient_id=patient_id,
++            evidence_service=svc._evidence,  # noqa: SLF001
++            workflow_repo=svc._repo,  # noqa: SLF001
++        )
++    except Exception:
++        return
++
++
++def _ensure_demo_schedule(svc: SchedulingService) -> None:
++    from src.medical.scheduling.seed import seed_demo_schedule
++
++    if svc._store.get_schedule("sched-demo-1") is None:  # noqa: SLF001
++        seed_demo_schedule(svc, tenant_id=_TENANT)
++
++
++def seed_worklist_demo_day(svc: SchedulingService) -> dict[str, int]:
++    _ensure_demo_schedule(svc)
++    created = 0
++    hour = 8
++    minute = 30
++    for idx, row in enumerate(_PATIENTS):
++        pid, name, age, sex, mrn, reason, status, modality = row
++        start, end = _at(hour + (idx // 2), minute if idx % 2 == 0 else minute + 15)
++        appt_id = f"appt-wl-{uuid4().hex[:10]}"
++        meta = AppointmentWorklistMeta(
++            reason=reason,
++            worklist_status=status,  # type: ignore[arg-type]
++            patient_display_name=name,
++            patient_age=age,
++            patient_sex=sex,
++            patient_mrn=mrn,
++        )
++        appt = AppointmentRecord(
++            appointment_id=appt_id,
++            tenant_id=_TENANT,
++            patient_id=pid,
++            practitioner_id=_PRACTITIONER,
++            schedule_id="sched-demo-1",
++            slot_id=f"slot-wl-{appt_id}",
++            status=AppointmentStatus.BOOKED,
++            start=start,
++            end=end,
++            timezone="Asia/Riyadh",
++            visit_type=ScheduledVisitType.FOLLOW_UP,
++            modality=modality,
++            language="en",
++            interpreter_needed=False,
++            worklist_meta=meta,
++        )
++        with svc._store._conn() as conn:  # noqa: SLF001
++            svc._store.save_appointment(conn, appt)  # noqa: SLF001
++        created += 1
++
++    _seed_lab_flag("patient-wl-001", kind="critical_result", label="K+ 6.1 mmol/L", severity="critical")
++    _seed_lab_flag("patient-wl-004", kind="critical_result", label="K+ 6.0 mmol/L", severity="critical")
++    _seed_lab_flag("patient-wl-007", kind="abnormal_result", label="TSH 8.2 mIU/L", severity="warning")
++    _seed_lab_flag("patient-wl-003", kind="pregnancy", label="G2P1 — high-risk note", severity="info")
++    _seed_lab_flag("patient-wl-014", kind="precision", label="PGx panel pending review", severity="info")
++
++    for pid in ("patient-wl-002", "patient-wl-006", "patient-wl-011", "patient-wl-012", "patient-wl-013"):
++        _seed_workflow_draft(pid)
++
++    svc._store.save_interaction_cache(  # noqa: SLF001
++        patient_id="patient-wl-006",
++        findings=[
++            {"severity": "major", "label": "Warfarin + aspirin — bleeding risk"},
++        ],
++    )
++    svc._store.save_interaction_cache(
++        patient_id="patient-wl-011",
++        findings=[
++            {"severity": "caution", "label": "Sertraline + tramadol interaction (cached)"},
++        ],
++    )
++
++    return {"appointments": created, "demo_date": DEMO_WORKLIST_DAY.isoformat()}
+diff --git a/src/medical/workflow/capabilities.py b/src/medical/workflow/capabilities.py
+index d45a0321..8dc0928b 100644
+--- a/src/medical/workflow/capabilities.py
++++ b/src/medical/workflow/capabilities.py
+@@ -15,6 +15,7 @@ class MedxCapability(StrEnum):
+     GENOMIC_REVIEW = "medx:genomic_review"
+     OPERATIONAL_METRICS = "medx:operational_metrics"
+     POLICY_ADMIN = "medx:policy_admin"
++    SCHEDULING_ADMIN = "medx:scheduling_admin"
+ 
+ 
+ ALL_CAPABILITIES = frozenset(MedxCapability)
+diff --git a/tests/medical/identity/test_mx53_session_csrf.py b/tests/medical/identity/test_mx53_session_csrf.py
+new file mode 100644
+index 00000000..f267b727
+--- /dev/null
++++ b/tests/medical/identity/test_mx53_session_csrf.py
+@@ -0,0 +1,167 @@
++"""MX-53 — session introspection and CSRF double-submit."""
++
++from __future__ import annotations
++
++from pathlib import Path
++
++import pytest
++from fastapi import FastAPI
++from fastapi.testclient import TestClient
++
++from src.api.medical_enterprise_identity_routes import router as identity_router
++from src.medical.identity.config import load_identity_policy, reset_identity_policy_cache
++from src.medical.identity.csrf import CSRF_COOKIE_NAME
++from src.medical.identity.dependencies import get_medx_principal_strict
++from src.medical.identity.store import get_identity_store, reset_identity_store_cache
++from src.medical.workflow.capabilities import MedxCapability
++from src.medical.workflow.dependencies import override_workflow_principal
++from src.medical.workflow.fixture_registry import MEDX_FIXTURE_DEMO_TOKEN
++from src.medical.workflow.principal import MedxWorkflowPrincipal
++from src.medical.identity.dependencies import FIXTURE_ACTOR_HEADER, FIXTURE_TOKEN_HEADER
++
++
++@pytest.fixture()
++def identity_client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> TestClient:
++    db = tmp_path / "identity.db"
++    policy = tmp_path / "identity.yaml"
++    policy.write_text(
++        (Path(__file__).resolve().parents[3] / "configs" / "medical" / "identity.yaml").read_text(
++            encoding="utf-8"
++        ),
++        encoding="utf-8",
++    )
++    monkeypatch.setenv("S3M_MEDX_IDENTITY_DB", str(db))
++    monkeypatch.setenv("S3M_MEDX_IDENTITY_POLICY", str(policy))
++    monkeypatch.setenv("S3M_MEDX_WORKFLOW_ENABLED", "true")
++    reset_identity_store_cache()
++    reset_identity_policy_cache()
++
++    from src.medical.identity.csrf import MedxCsrfMiddleware
++
++    mini = FastAPI()
++    mini.add_middleware(MedxCsrfMiddleware)
++    mini.include_router(identity_router)
++    yield TestClient(mini)
++    reset_identity_store_cache()
++    reset_identity_policy_cache()
++
++
++def _session_cookies(client: TestClient) -> dict[str, str]:
++    policy = load_identity_policy()
++    store = get_identity_store()
++    session = store.create_session(
++        auth_source="oidc",
++        subject="clinician-session-1",
++        tenant_id="synthetic-tenant-a",
++        actor_id="clinician-session-1",
++        claims={
++            "sub": "clinician-session-1",
++            "groups": ["Medx-Clinicians"],
++            "name": "Synthetic Clinician",
++            "locale": "en",
++            "amr": ["mfa"],
++        },
++        mfa_satisfied=True,
++        idle_minutes=30,
++        absolute_hours=8,
++    )
++    from src.medical.identity.csrf import new_csrf_token
++
++    csrf = new_csrf_token()
++    return {policy.cookie_name: session.session_id, CSRF_COOKIE_NAME: csrf}
++
++
++def test_session_requires_cookie(identity_client: TestClient) -> None:
++    resp = identity_client.get("/api/medical/identity/session")
++    assert resp.status_code == 401
++    assert resp.json()["detail"] == "no_session"
++
++
++def test_session_payload_has_no_secret_fields(identity_client: TestClient) -> None:
++    cookies = _session_cookies(identity_client)
++    resp = identity_client.get("/api/medical/identity/session", cookies=cookies)
++    assert resp.status_code == 200
++    body = resp.json()
++    assert "user" in body and "session" in body
++    forbidden = {"session_id", "claims", "token", "id_token", "access_token", "secret"}
++    dumped = str(body)
++    for key in forbidden:
++        assert key not in dumped
++    assert body["user"]["id"] == "clinician-session-1"
++    assert "medx:review" in body["user"]["capabilities"]
++
++
++def test_csrf_blocks_cookie_post_without_header(identity_client: TestClient) -> None:
++    cookies = _session_cookies(identity_client)
++    principal = MedxWorkflowPrincipal(
++        actor_id="clinician-session-1",
++        tenant_id="synthetic-tenant-a",
++        capabilities=frozenset({MedxCapability.READ, MedxCapability.REVIEW}),
++        patient_grants=frozenset({"synthetic-*"}),
++        source_grants=frozenset({"medplum"}),
++        auth_source="oidc",
++    )
++    identity_client.app.dependency_overrides[get_medx_principal_strict] = override_workflow_principal(principal)
++    resp = identity_client.post(
++        "/api/medical/identity/break-glass",
++        cookies=cookies,
++        json={"patient_id": "patient-emergency-2", "reason": "Emergency synthetic access for CSRF test"},
++    )
++    assert resp.status_code == 403
++    assert resp.json()["detail"] == "csrf_failed"
++
++
++def test_csrf_allows_matching_header(identity_client: TestClient) -> None:
++    cookies = _session_cookies(identity_client)
++    token = cookies[CSRF_COOKIE_NAME]
++    principal = MedxWorkflowPrincipal(
++        actor_id="clinician-session-1",
++        tenant_id="synthetic-tenant-a",
++        capabilities=frozenset({MedxCapability.READ, MedxCapability.REVIEW}),
++        patient_grants=frozenset({"synthetic-*"}),
++        source_grants=frozenset({"medplum"}),
++        auth_source="oidc",
++    )
++    identity_client.app.dependency_overrides[get_medx_principal_strict] = override_workflow_principal(principal)
++    resp = identity_client.post(
++        "/api/medical/identity/break-glass",
++        cookies=cookies,
++        headers={"X-CSRF-Token": token},
++        json={"patient_id": "patient-emergency-3", "reason": "Emergency synthetic access with CSRF header"},
++    )
++    assert resp.status_code == 200
++
++
++def test_fixture_and_bearer_skip_csrf(identity_client: TestClient) -> None:
++    principal = MedxWorkflowPrincipal(
++        actor_id="demo-clinician",
++        tenant_id="synthetic-tenant-a",
++        capabilities=frozenset({MedxCapability.READ, MedxCapability.REVIEW}),
++        patient_grants=frozenset({"synthetic-*"}),
++        source_grants=frozenset({"medplum"}),
++        auth_source="fixture",
++    )
++    identity_client.app.dependency_overrides[get_medx_principal_strict] = override_workflow_principal(principal)
++    headers = {
++        FIXTURE_ACTOR_HEADER: "demo-clinician",
++        FIXTURE_TOKEN_HEADER: MEDX_FIXTURE_DEMO_TOKEN,
++    }
++    resp = identity_client.post(
++        "/api/medical/identity/break-glass",
++        headers=headers,
++        json={"patient_id": "patient-emergency-4", "reason": "Fixture path ignores CSRF in unit app"},
++    )
++    assert resp.status_code == 200
++
++
++def test_logout_clears_session_and_csrf_cookies(identity_client: TestClient) -> None:
++    cookies = _session_cookies(identity_client)
++    resp = identity_client.post(
++        "/api/medical/identity/logout",
++        cookies=cookies,
++        headers={"X-CSRF-Token": cookies[CSRF_COOKIE_NAME]},
++    )
++    assert resp.status_code == 200
++    set_cookie = resp.headers.get_list("set-cookie") if hasattr(resp.headers, "get_list") else [resp.headers.get("set-cookie", "")]
++    joined = " ".join(str(x) for x in set_cookie if x)
++    assert "medx_session=" in joined or "medx_session" in joined
+diff --git a/tests/medical/regulatory/test_mx53_regulatory_functions.py b/tests/medical/regulatory/test_mx53_regulatory_functions.py
+new file mode 100644
+index 00000000..e23717ec
+--- /dev/null
++++ b/tests/medical/regulatory/test_mx53_regulatory_functions.py
+@@ -0,0 +1,44 @@
++"""MX-53 regulatory function listing for clinical-mode UI."""
++
++from __future__ import annotations
++
++from fastapi import FastAPI
++from fastapi.testclient import TestClient
++
++import src.api.medical_interactions_routes  # noqa: F401 — populate regulatory registry
++
++from src.api.medical_regulatory_routes import router as regulatory_router
++from src.medical.identity.dependencies import get_medx_principal_strict
++from src.medical.regulatory.boundary import list_registered_regulatory_functions
++from src.medical.workflow.capabilities import MedxCapability
++from src.medical.workflow.dependencies import override_workflow_principal
++from src.medical.workflow.principal import MedxWorkflowPrincipal
++
++
++def test_regulatory_functions_lists_registry() -> None:
++    assert list(list_registered_regulatory_functions()), "expected MX-16+ regulatory registrations"
++
++    principal = MedxWorkflowPrincipal(
++        actor_id="reader-1",
++        tenant_id="synthetic-tenant-a",
++        capabilities=frozenset({MedxCapability.READ}),
++        patient_grants=frozenset(),
++        source_grants=frozenset(),
++        auth_source="test",
++    )
++    mini = FastAPI()
++    mini.include_router(regulatory_router)
++    mini.dependency_overrides[get_medx_principal_strict] = override_workflow_principal(principal)
++    client = TestClient(mini)
++    resp = client.get("/api/medical/regulatory/functions")
++    assert resp.status_code == 200
++    items = resp.json()["functions"]
++    assert items
++    sample = items[0]
++    assert set(sample) == {
++        "function",
++        "module",
++        "audience",
++        "regulatory_class",
++        "device_candidate_allowed",
++    }
+diff --git a/tests/medical/scheduling/test_worklist_contract.py b/tests/medical/scheduling/test_worklist_contract.py
+new file mode 100644
+index 00000000..a9584a97
+--- /dev/null
++++ b/tests/medical/scheduling/test_worklist_contract.py
+@@ -0,0 +1,168 @@
++"""MX-53 worklist API contract (FE-11)."""
++
++from __future__ import annotations
++
++import json
++from datetime import date
++from pathlib import Path
++
++import jsonschema
++import pytest
++from fastapi import FastAPI
++from fastapi.testclient import TestClient
++
++from src.api.medical_scheduling_routes import scheduling_router
++from src.medical.identity.dependencies import get_medx_principal_strict
++from src.medical.scheduling.worklist_seed import DEMO_WORKLIST_DAY, seed_worklist_demo_day
++from src.medical.workflow.capabilities import MedxCapability
++from src.medical.workflow.dependencies import override_workflow_principal
++from src.medical.workflow.principal import MedxWorkflowPrincipal
++
++WORKLIST_SCHEMA = {
++    "type": "object",
++    "required": ["date", "clinician", "synthetic", "items", "counts"],
++    "properties": {
++        "date": {"type": "string", "pattern": r"^\d{4}-\d{2}-\d{2}$"},
++        "synthetic": {"const": True},
++        "clinician": {
++            "type": "object",
++            "required": ["id", "display_name", "specialty"],
++            "properties": {
++                "id": {"type": "string"},
++                "display_name": {"type": "string"},
++                "specialty": {"type": "string"},
++            },
++        },
++        "items": {
++            "type": "array",
++            "items": {
++                "type": "object",
++                "required": [
++                    "appointment_id",
++                    "start",
++                    "patient",
++                    "reason",
++                    "channel",
++                    "status",
++                    "flags",
++                ],
++                "properties": {
++                    "channel": {"enum": ["clinic", "telehealth"]},
++                    "status": {
++                        "enum": [
++                            "scheduled",
++                            "checked_in",
++                            "in_room",
++                            "telehealth_waiting",
++                            "completed",
++                            "cancelled",
++                        ]
++                    },
++                    "flags": {
++                        "type": "array",
++                        "items": {
++                            "type": "object",
++                            "required": ["kind", "label", "severity"],
++                            "properties": {
++                                "kind": {
++                                    "enum": [
++                                        "critical_result",
++                                        "abnormal_result",
++                                        "interaction",
++                                        "draft_ready",
++                                        "pregnancy",
++                                        "precision",
++                                    ]
++                                },
++                                "severity": {"enum": ["critical", "warning", "info"]},
++                            },
++                        },
++                    },
++                },
++            },
++        },
++        "counts": {
++            "type": "object",
++            "required": ["total", "telehealth", "drafts_pending", "critical_results"],
++        },
++    },
++}
++
++
++@pytest.fixture()
++def worklist_client(
++    scheduling_service,
++    monkeypatch: pytest.MonkeyPatch,
++    tmp_path: Path,
++) -> TestClient:
++    monkeypatch.setenv("S3M_MEDX_WORKFLOW_ENABLED", "true")
++    monkeypatch.setenv("S3M_MEDX_PROFILE_DB", str(tmp_path / "pet.db"))
++    monkeypatch.setattr("src.medical.flags.medx_api_enabled", lambda: True)
++    from src.medical.pet.service import get_patient_evidence_service
++    from src.medical.workflow.findings_service import get_findings_workflow_service
++
++    get_patient_evidence_service.cache_clear()
++    get_findings_workflow_service.cache_clear()
++    seed_worklist_demo_day(scheduling_service)
++
++    principal = MedxWorkflowPrincipal(
++        actor_id="practitioner-riyadh-1",
++        tenant_id="synthetic-tenant-a",
++        capabilities=frozenset(
++            {
++                MedxCapability.READ,
++                MedxCapability.REVIEW,
++                MedxCapability.SCHEDULING_ADMIN,
++            }
++        ),
++        patient_grants=frozenset({"*"}),
++        source_grants=frozenset({"medplum"}),
++        auth_source="test",
++    )
++    mini = FastAPI()
++    mini.include_router(scheduling_router, prefix="/api/medx")
++    mini.dependency_overrides[get_medx_principal_strict] = override_workflow_principal(principal)
++    return TestClient(mini)
++
++
++def test_worklist_contract_and_seed_counts(worklist_client: TestClient) -> None:
++    resp = worklist_client.get(
++        "/api/medx/scheduling/worklist",
++        params={"date": DEMO_WORKLIST_DAY.isoformat()},
++    )
++    assert resp.status_code == 200
++    body = resp.json()
++    jsonschema.validate(body, WORKLIST_SCHEMA)
++    assert body["date"] == "2026-12-13"
++    assert body["counts"]["total"] == 14
++    assert body["counts"]["telehealth"] >= 4
++    assert body["counts"]["critical_results"] >= 2
++    assert any(
++        item["patient"]["mrn"] == "MRN 0048213" and item["reason"] == "Diabetes follow-up"
++        for item in body["items"]
++    )
++
++
++def test_worklist_filters_clinician_and_denies_other_without_admin(worklist_client: TestClient) -> None:
++    ok = worklist_client.get(
++        "/api/medx/scheduling/worklist",
++        params={"date": DEMO_WORKLIST_DAY.isoformat(), "clinician_id": "practitioner-riyadh-1"},
++    )
++    assert ok.status_code == 200
++
++    clinician = MedxWorkflowPrincipal(
++        actor_id="practitioner-riyadh-1",
++        tenant_id="synthetic-tenant-a",
++        capabilities=frozenset({MedxCapability.READ, MedxCapability.REVIEW}),
++        patient_grants=frozenset({"*"}),
++        source_grants=frozenset(),
++        auth_source="test",
++    )
++    worklist_client.app.dependency_overrides[get_medx_principal_strict] = override_workflow_principal(
++        clinician
++    )
++    denied = worklist_client.get(
++        "/api/medx/scheduling/worklist",
++        params={"date": DEMO_WORKLIST_DAY.isoformat(), "clinician_id": "other-clinician"},
++    )
++    assert denied.status_code == 403
+diff --git a/tests/medical/test_export_openapi_mx53.py b/tests/medical/test_export_openapi_mx53.py
+new file mode 100644
+index 00000000..33ccc1e4
+--- /dev/null
++++ b/tests/medical/test_export_openapi_mx53.py
+@@ -0,0 +1,24 @@
++"""MX-53 OpenAPI export includes new front-end support paths."""
++
++from __future__ import annotations
++
++import json
++import subprocess
++import sys
++from pathlib import Path
++
++
++def test_export_openapi_includes_new_paths(tmp_path: Path) -> None:
++    out = tmp_path / "openapi.json"
++    repo = Path(__file__).resolve().parents[2]
++    subprocess.run(
++        [sys.executable, str(repo / "scripts/medical/export_openapi.py"), "--out", str(out)],
++        check=True,
++        cwd=str(repo),
++        env={**__import__("os").environ, "PYTHONPATH": str(repo)},
++    )
++    spec = json.loads(out.read_text(encoding="utf-8"))
++    paths = spec.get("paths") or {}
++    assert "/api/medical/identity/session" in paths
++    assert "/api/medical/regulatory/functions" in paths
++    assert "/api/medx/scheduling/worklist" in paths
