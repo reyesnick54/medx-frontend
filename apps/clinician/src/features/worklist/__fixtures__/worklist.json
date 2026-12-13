@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-13",
+  "clinician": {
+    "id": "clin-lh-001",
+    "display_name": "Dr. Layla Haddad",
+    "specialty": "Endocrinology"
+  },
+  "synthetic": true,
+  "items": [
+    {
+      "appointment_id": "appt-1",
+      "start": "2026-12-13T08:30:00+03:00",
+      "patient": { "id": "p1", "display_name": "Sara Al-Mutairi", "age": 46, "sex": "F", "mrn": "MRN 0048213" },
+      "reason": "Diabetes follow-up",
+      "channel": "clinic",
+      "status": "checked_in",
+      "flags": [
+        { "kind": "abnormal_result", "label": "HbA1c 7.8%", "severity": "warning" },
+        { "kind": "draft_ready", "label": "Draft ready", "severity": "info" }
+      ]
+    },
+    {
+      "appointment_id": "appt-2",
+      "start": "2026-12-13T08:50:00+03:00",
+      "patient": { "id": "p2", "display_name": "Omar Khalil", "age": 61, "sex": "M", "mrn": "MRN 0051177" },
+      "reason": "Thyroid nodule review",
+      "channel": "clinic",
+      "status": "in_room",
+      "flags": [{ "kind": "critical_result", "label": "Critical K⁺ 6.1", "severity": "critical" }]
+    },
+    {
+      "appointment_id": "appt-3",
+      "start": "2026-12-13T09:10:00+03:00",
+      "patient": { "id": "p3", "display_name": "Noura Rahman", "age": 34, "sex": "F", "mrn": "MRN 0039920" },
+      "reason": "Gestational diabetes",
+      "channel": "telehealth",
+      "status": "telehealth_waiting",
+      "flags": [{ "kind": "pregnancy", "label": "Pregnancy", "severity": "info" }]
+    },
+    {
+      "appointment_id": "appt-4",
+      "start": "2026-12-13T09:30:00+03:00",
+      "patient": { "id": "p4", "display_name": "James Morgan", "age": 58, "sex": "M", "mrn": "MRN 0060431" },
+      "reason": "Insulin titration",
+      "channel": "clinic",
+      "status": "scheduled",
+      "flags": [{ "kind": "interaction", "label": "Interaction to review", "severity": "warning" }]
+    },
+    {
+      "appointment_id": "appt-5",
+      "start": "2026-12-13T09:50:00+03:00",
+      "patient": { "id": "p5", "display_name": "Huda Al-Sayed", "age": 72, "sex": "F", "mrn": "MRN 0027716" },
+      "reason": "Osteoporosis, CKD 3",
+      "channel": "clinic",
+      "status": "scheduled",
+      "flags": [{ "kind": "abnormal_result", "label": "eGFR 41", "severity": "warning" }]
+    },
+    {
+      "appointment_id": "appt-6",
+      "start": "2026-12-13T10:10:00+03:00",
+      "patient": { "id": "p6", "display_name": "Faisal Tamimi", "age": 29, "sex": "M", "mrn": "MRN 0071184" },
+      "reason": "New T1D, CGM review",
+      "channel": "telehealth",
+      "status": "telehealth_waiting",
+      "flags": [{ "kind": "precision", "label": "Precision", "severity": "info" }]
+    }
+  ],
+  "counts": { "total": 14, "telehealth": 6, "drafts_pending": 5, "critical_results": 2 }
+}
