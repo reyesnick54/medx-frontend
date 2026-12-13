@@ -1,0 +1,19 @@
+{
+  "patient_ref": "syn-patient-001",
+  "draft_notice": "DRAFT — clinician review required",
+  "phenotypes": [
+    { "gene": "CYP2C19", "diplotype": "*1/*2", "phenotype": "intermediate_metabolizer" },
+    { "gene": "SLCO1B1", "diplotype": "*1/*5", "phenotype": "decreased_function" }
+  ],
+  "review_tasks": [
+    {
+      "task_id": "pgx-task-1",
+      "patient_ref": "syn-patient-001",
+      "gene": "CYP2C19",
+      "lab_phenotype": "normal_metabolizer",
+      "pharmcat_phenotype": "intermediate_metabolizer",
+      "status": "open",
+      "draft_notice": "DRAFT — clinician review required"
+    }
+  ]
+}

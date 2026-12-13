@@ -1,0 +1,22 @@
+{
+  "draft_notice": "DRAFT — clinician review required",
+  "assessments": [
+    {
+      "intervention_id": "berberine",
+      "domain": "botanical",
+      "evidence_grade": "low",
+      "evidence_reasons": ["small trials"],
+      "quality_screen": "pass",
+      "quality_reasons": [],
+      "safety_screen": {
+        "status": "screened",
+        "refs": ["metformin:monitor glycaemia"],
+        "notes": ["May potentiate hypoglycaemia with metformin"]
+      },
+      "knowledge_tiers": ["T4"],
+      "source_refs": ["integrative:berberine-seed", "traditional:berberine-tcm"],
+      "overall_recommendation": "review",
+      "draft_notice": "DRAFT — clinician review required"
+    }
+  ]
+}

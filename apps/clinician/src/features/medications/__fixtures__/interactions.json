@@ -1,0 +1,22 @@
+{
+  "max_severity": "major",
+  "draft_notice": "DRAFT — clinician review required",
+  "findings": [
+    {
+      "severity": "major",
+      "mechanism": "pd:bleeding",
+      "items": ["metformin", "berberine"],
+      "message": "Additive bleeding risk — monitor INR and counsel patient",
+      "source_id": "interaction_engine",
+      "source_version": "synthetic-1",
+      "evidence_pointer": "mechanism:pd:bleeding"
+    }
+  ],
+  "basis": {
+    "inputs_used": ["metformin", "lisinopril", "berberine"],
+    "sources": ["interaction_engine:synthetic-1"],
+    "logic_version": "R2 unified screen",
+    "uncertainty": "Synthetic demo knowledge",
+    "limitations": []
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "patient_id": "syn-patient-001",
+  "draft_notice": "DRAFT — clinician review required",
+  "interaction_screen_items": ["metformin", "lisinopril", "berberine"],
+  "canonical_medications": [
+    {
+      "entry_id": "canon-001",
+      "patient_id": "syn-patient-001",
+      "display_name": "Metformin",
+      "rxcui": "6809",
+      "is_supplement": false,
+      "dose_text": "500 mg twice daily",
+      "sources": ["ehr_statement", "pharmacy_dispense"],
+      "clinician_approved_at": "2026-11-01T09:00:00Z",
+      "clinician_display_name": "Dr. Layla Haddad",
+      "draft_notice": "DRAFT — clinician review required"
+    },
+    {
+      "entry_id": "canon-002",
+      "patient_id": "syn-patient-001",
+      "display_name": "Lisinopril",
+      "rxcui": "29046",
+      "is_supplement": false,
+      "dose_text": "10 mg daily",
+      "sources": ["ehr_statement"],
+      "clinician_approved_at": "2026-10-15T09:00:00Z",
+      "clinician_display_name": "Dr. Layla Haddad",
+      "draft_notice": "DRAFT — clinician review required"
+    }
+  ],
+  "proposed_medications": [
+    {
+      "proposal_id": "prop-berb",
+      "display_name": "Berberine",
+      "sources": ["patient_supplement", "pharmacy_dispense"],
+      "dose_texts": ["500 mg TID", "500 mg three times daily"],
+      "contributing_lines": [
+        { "source": "patient_supplement", "display_name": "Berberine", "dose_text": "500 mg TID" },
+        { "source": "pharmacy_dispense", "display_name": "Berberine HCl", "dose_text": "500 mg three times daily" }
+      ]
+    }
+  ],
+  "discrepancies": [
+    {
+      "discrepancy_id": "disc-001",
+      "kind": "dose_mismatch",
+      "proposal_id": "prop-berb",
+      "message": "Dose text differs across sources for the same therapy.",
+      "details": { "dose_texts": ["500 mg TID", "500 mg three times daily"], "sources": ["patient_supplement", "pharmacy_dispense"] }
+    }
+  ],
+  "merge_events": []
+}
