@@ -1,6 +1,6 @@
 # MEDX front-end
 
-The web front-end for Abraxas MEDX: the clinician workspace, the patient app and the operations console. Private repository: it carries Abraxas product design. The MEDX backend lives in [S3M-Core](https://github.com/Abraxas-S3M/S3M-Core).
+The web front-end for Abraxas MEDX: the clinician workspace, the patient app and the operations console. The MEDX backend lives in [S3M-Core](https://github.com/Abraxas-S3M/S3M-Core).
 
 > **Synthetic data only.** Every screen in this repository uses synthetic demo data. No real patient data, credentials or API keys may ever be committed.
 

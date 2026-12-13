@@ -3,7 +3,7 @@
 # on media.medx.abraxas-eu.com with UDP ports open, because WebRTC media can't go through the tunnel.
 services:
   medx-web:
-    image: ghcr.io/abraxas-s3m/medx-frontend:${MEDX_WEB_TAG:-main}
+    image: ghcr.io/reyesnick54/medx-frontend:${MEDX_WEB_TAG:-main}
     restart: unless-stopped
     environment:
       MEDX_API_UPSTREAM: http://medx-api:8000
