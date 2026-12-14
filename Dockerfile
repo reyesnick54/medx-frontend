@@ -13,6 +13,7 @@ COPY packages/clinical/package.json packages/clinical/
 COPY packages/api-client/package.json packages/api-client/
 COPY packages/i18n/package.json packages/i18n/
 COPY packages/app-kit/package.json packages/app-kit/
+COPY packages/video/package.json packages/video/
 RUN pnpm install --frozen-lockfile
 COPY . .
 ARG MEDX_DEMO=true
