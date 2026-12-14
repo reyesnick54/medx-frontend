@@ -10,6 +10,7 @@ import '@medx/ui/styles.css';
 
 export { default as logoSrc } from '@medx/ui/assets/medx-logo.png';
 export { ApiError, QueryState, unwrap } from './data';
+export { useHasCapability, useRegulatoryClass, useRegulatoryFunctions, useSession, type RegulatoryFunction, type SessionInfo, type SessionUser } from './session';
 
 interface AppContextValue {
   locale: Locale;

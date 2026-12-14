@@ -4,6 +4,7 @@ import { chartFeature } from './chart';
 import { followupsFeature } from './followups';
 import { medicationsFeature } from './medications';
 import { precisionFeature } from './precision';
+import { telehealthFeature } from './telehealth';
 import { worklistFeature } from './worklist';
 
-export const features: ClinicianFeature[] = [worklistFeature, chartFeature, precisionFeature, medicationsFeature, followupsFeature];
+export const features: ClinicianFeature[] = [worklistFeature, chartFeature, precisionFeature, medicationsFeature, followupsFeature, telehealthFeature];

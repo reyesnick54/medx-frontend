@@ -14,7 +14,7 @@ test.describe('clinician shell', () => {
   });
 
   test('unknown routes show the not-built message, not a crash', async ({ page }) => {
-    await page.goto('/telehealth');
+    await page.goto('/orders');
     await expect(page.getByText(/doesn't exist yet/)).toBeVisible();
   });
 });

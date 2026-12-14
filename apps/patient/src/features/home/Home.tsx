@@ -2,7 +2,7 @@ import { DemoBanner, HeaderControls, useApp } from '@medx/app-kit';
 import { EvidenceChip } from '@medx/clinical';
 import { formatDate, useTranslation } from '@medx/i18n';
 import { Badge, Card, HeroCard, IconButton, KeyValue, LinkButton, PageHeader, QuickActions, RailSection, SearchField, StatTiles, TileGrid, Timeline } from '@medx/ui';
-import { demoEducation, demoHistory, demoPatient, demoReadings, demoSpecialties, demoToday, demoVisit } from '../demo';
+import { demoEducation, demoHistory, demoPatient, demoReadings, demoSpecialties, demoToday, demoVisit } from './demo';
 
 export function PatientHome() {
   const { t } = useTranslation();

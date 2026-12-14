@@ -1,15 +1,17 @@
 import { createBrowserRouter, NavLink, Outlet, RouterProvider, useLocation } from 'react-router-dom';
-import { logoSrc, NotFound, useApp } from '@medx/app-kit';
+import { logoSrc, NotFound, useApp, useSession } from '@medx/app-kit';
 import { useTranslation } from '@medx/i18n';
 import { AppShell, type NavEntry } from '@medx/ui';
-import { demoPatient } from './demo';
-import { PatientHome, PatientRail } from './screens/Home';
+import { demoPatient } from './features/home/demo';
+import { features } from './features/registry';
+import type { NavId } from './features/types';
 
 function Layout() {
   const { t } = useTranslation();
   const { locale } = useApp();
   const { pathname } = useLocation();
-  const nav: NavEntry[] = [
+  const session = useSession();
+  const nav: (NavEntry & { id: NavId })[] = [
     { id: 'home', label: t('pnav.home'), icon: 'grid', href: '/' },
     { id: 'visits', label: t('pnav.visits'), icon: 'calendar', href: '/visits' },
     { id: 'messages', label: t('pnav.messages'), icon: 'message', href: '/messages', count: 2 },
@@ -20,20 +22,27 @@ function Layout() {
     { id: 'support', label: t('pnav.support'), icon: 'help', href: '/support' },
     { id: 'settings', label: t('pnav.settings'), icon: 'settings', href: '/settings' },
   ];
-  const active = nav.find((n) => n.href !== '/' && pathname.startsWith(n.href))?.id ?? 'home';
+  const active: NavId = nav.find((n) => n.href !== '/' && pathname.startsWith(n.href))?.id ?? 'home';
+  const rail = features.map((f) => f.rails?.[active]).find(Boolean);
+  const signedIn = session.data?.user;
+  const initials = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
   return (
     <AppShell
       product={t('product.patient')}
       logoSrc={logoSrc}
       nav={nav}
       activeId={active}
-      user={{ name: demoPatient.fullName[locale], initials: demoPatient.initials[locale], role: demoPatient.role[locale], tone: 'accent' }}
+      user={
+        signedIn
+          ? { name: signedIn.display_name, initials: initials(signedIn.display_name), role: t('product.patient'), tone: 'accent' }
+          : { name: demoPatient.fullName[locale], initials: demoPatient.initials[locale], role: demoPatient.role[locale], tone: 'accent' }
+      }
       renderLink={(entry, children, props) => (
         <NavLink to={entry.href} end={entry.href === '/'} className={props.className}>
           {children}
         </NavLink>
       )}
-      rail={active === 'home' ? <PatientRail /> : undefined}
+      rail={rail}
       railLabel={t('rail')}
       skipLabel={t('skip')}
       navLabel={t('nav.main')}
@@ -44,7 +53,7 @@ function Layout() {
 }
 
 const router = createBrowserRouter(
-  [{ path: '/', element: <Layout />, children: [{ index: true, element: <PatientHome /> }, { path: '*', element: <NotFound /> }] }],
+  [{ path: '/', element: <Layout />, children: [...features.flatMap((f) => f.routes), { path: '*', element: <NotFound /> }] }],
   { basename: import.meta.env.BASE_URL.replace(/\/$/, '') || '/' },
 );
 

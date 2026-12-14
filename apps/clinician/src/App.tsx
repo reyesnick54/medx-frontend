@@ -1,5 +1,5 @@
 import { createBrowserRouter, NavLink, Outlet, RouterProvider, useLocation } from 'react-router-dom';
-import { logoSrc, NotFound } from '@medx/app-kit';
+import { logoSrc, NotFound, useSession } from '@medx/app-kit';
 import { useTranslation } from '@medx/i18n';
 import { AppShell, type NavEntry } from '@medx/ui';
 import { demoClinician } from './features/worklist/demo';
@@ -9,6 +9,9 @@ import type { NavId } from './features/types';
 function Layout() {
   const { t } = useTranslation();
   const { pathname } = useLocation();
+  const session = useSession();
+  const signedIn = session.data?.user;
+  const initials = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
   const nav: (NavEntry & { id: NavId })[] = [
     { id: 'worklist', label: t('cnav.worklist'), icon: 'grid', href: '/' },
     { id: 'patients', label: t('cnav.patients'), icon: 'users', href: '/patients' },
@@ -28,7 +31,7 @@ function Layout() {
       logoSrc={logoSrc}
       nav={nav}
       activeId={active}
-      user={{ name: demoClinician.name, initials: demoClinician.initials, role: demoClinician.role }}
+      user={signedIn ? { name: signedIn.display_name, initials: initials(signedIn.display_name), role: signedIn.roles[0] ?? t('product.clinician') } : { name: demoClinician.name, initials: demoClinician.initials, role: demoClinician.role }}
       renderLink={(entry, children, props) => (
         <NavLink to={entry.href} end={entry.href === '/'} className={props.className}>
           {children}

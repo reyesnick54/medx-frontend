@@ -91,3 +91,14 @@ describe('RegulatoryGate', () => {
     expect(screen.getByText('feature')).toBeInTheDocument();
   });
 });
+
+describe('RegulatoryGate research-only', () => {
+  it('hides research-only functions in clinical mode', () => {
+    render(
+      <RegulatoryGate regulatoryClass="research_only" mode="clinical">
+        <span>research feature</span>
+      </RegulatoryGate>,
+    );
+    expect(screen.queryByText('research feature')).toBeNull();
+  });
+});

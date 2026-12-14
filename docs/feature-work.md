@@ -1,6 +1,7 @@
 # Building a feature (rules for every build agent)
 
-The clinician app is split into feature folders so several agents can build in parallel without conflicts.
+All three apps are split into feature folders so several agents can build in parallel without conflicts.
+Each app has `src/features/registry.ts` (do not edit), `src/features/types.ts` (do not edit) and one folder per feature.
 
 ## Ownership
 
@@ -11,8 +12,14 @@ The clinician app is split into feature folders so several agents can build in p
 | `apps/clinician/src/features/precision/` | Precision agent | `/precision`, `/precision/:caseId` |
 | `apps/clinician/src/features/medications/` | Medications agent | `MedicationsTab` in the chart |
 | `apps/clinician/src/features/followups/` | Follow-ups agent | `/follow-ups`, `FollowUpsTab` in the chart |
+| `apps/clinician/src/features/telehealth/` | Telehealth agent (F2) | `/telehealth`, `/telehealth/:visitId` |
+| `apps/patient/src/features/home/` + `visits/` | Patient visits agent (F2) | `/`, `/visits`, `/visits/:visitId` |
+| `apps/patient/src/features/health/` | Patient health agent (F2) | `/medications`, `/results`, `/care-plan`, `/readings` |
+| `apps/patient/src/features/messages/` + `settings/` | Patient messages agent (F2) | `/messages`, `/support`, `/settings` |
+| `apps/console/src/features/overview/` + `access/` | Console access agent (F2) | `/`, `/identity`, `/break-glass`, `/consent`, `/audit` |
+| `apps/console/src/features/models/` + `evidence/` + `readiness/` | Console governance agent (F2) | `/models`, `/evidence`, `/readiness` |
 
-A feature agent edits **only** its own folder and its own `e2e/clinician-<feature>.spec.ts`.
+A feature agent edits **only** its own folder(s) and its own `e2e/<app>-<feature>.spec.ts`.
 It must not edit: `App.tsx`, `features/registry.ts`, `features/types.ts`, anything under `packages/`, the shared locale files, other features' folders, CI, or `openapi/`. Keep each feature's `index.tsx` export name and signature as they are (other folders import them).
 If a shared component would help, build it inside the feature folder first; promotion to `packages/` happens in a later consolidation step.
 
@@ -24,6 +31,14 @@ If a shared component would help, build it inside the feature folder first; prom
 - Mutations: `useMutation` + `unwrap(api.POST(...))`, then invalidate the affected queries. The client already sends cookies and the CSRF header.
 - Response shapes: if a response type in `packages/api-client/src/schema.d.ts` is loose (`Record<string, unknown>` or `unknown`), read the handler in S3M-Core (public: github.com/Abraxas-S3M/S3M-Core, `src/api/*_routes.py`) and write a narrow TypeScript type plus a runtime guard in the feature folder. Do not edit S3M-Core.
 - All data in this repo is synthetic. No real patient data, credentials or keys, ever.
+
+## Platform hooks (from `@medx/app-kit`)
+
+- `useSession()` — the signed-in user (`GET /api/medical/identity/session`), or `null` in the demo when nobody is signed in. Never read a patient id from the URL for the patient app's own data when the session provides it.
+- `useHasCapability('…')` — capability check for showing actions; the server still enforces.
+- `useRegulatoryClass(module)` — the module's regulatory class for `RegulatoryGate` (unknown modules stay gated).
+- `@medx/video` — `DeviceCheck` and `VideoRoom` for telehealth. Do not add another video library.
+- Playwright `mockApi()` answers the session (401, demo persona) and regulatory list (empty) by default; pass the same keys to override.
 
 ## Strings
 
