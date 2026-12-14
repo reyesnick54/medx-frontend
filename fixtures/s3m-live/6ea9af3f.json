@@ -1,0 +1,157 @@
+{
+  "me": {
+    "synthetic": true,
+    "execution_enabled": false,
+    "draft_notice": "DRAFT — not a clinical decision; clinician review required",
+    "binding_id": "medx-companion-demo-binding-v1",
+    "actor_id": "synthetic-patient-demo",
+    "tenant_id": "synthetic-tenant-a",
+    "patient": {
+      "id": "synthetic-73475cb40a56",
+      "display_name": "SYNTHETIC Demo b40a56",
+      "mrn": "MRN b40a56",
+      "age": null,
+      "sex": "U"
+    },
+    "language_preference": "en",
+    "layout_direction": "ltr"
+  },
+  "appointmentsUpcoming": {
+    "synthetic": true,
+    "when": "upcoming",
+    "draft_notice": "DRAFT — not a clinical decision; clinician review required",
+    "items": [
+      {
+        "appointment_id": "appt-me-demo-c546c6ed",
+        "start": "2026-12-14T20:07:26.530139+03:00",
+        "end": "2026-12-14T20:37:26.530139+03:00",
+        "channel": "telehealth",
+        "reason": "Synthetic telehealth diabetes check-in",
+        "status": "telehealth_waiting",
+        "practitioner": {
+          "id": "demo-clinician",
+          "display_name": "Dr. Demo Clinician",
+          "specialty": "Family medicine"
+        },
+        "visit_id": "visit-5dbcb57c-4b5c-4f5d-a581-0d0039c945d2",
+        "can_join": true,
+        "join_window_notice": null
+      },
+      {
+        "appointment_id": "appt-me-demo-b7628508",
+        "start": "2026-12-14T20:11:10.646008+03:00",
+        "end": "2026-12-14T20:41:10.646008+03:00",
+        "channel": "telehealth",
+        "reason": "Synthetic telehealth diabetes check-in",
+        "status": "telehealth_waiting",
+        "practitioner": {
+          "id": "demo-clinician",
+          "display_name": "Dr. Demo Clinician",
+          "specialty": "Family medicine"
+        },
+        "visit_id": "visit-ea4a85fd-5bc9-4012-babd-223fb0658a96",
+        "can_join": true,
+        "join_window_notice": null
+      }
+    ]
+  },
+  "released": {
+    "synthetic": true,
+    "items": [
+      {
+        "item_id": "me-rel-report-5cb40a56",
+        "kind": "health_report",
+        "title": "SYNTHETIC CT chest follow-up summary",
+        "released_at": "2026-12-07T16:47:19+00:00",
+        "locale": "en",
+        "label": "RELEASED — clinician approved for patient view",
+        "summary": "Released imaging summary for synthetic rehearsal only."
+      },
+      {
+        "item_id": "me-rel-avs-5cb40a56",
+        "kind": "after_visit_summary",
+        "title": "After-visit instructions (synthetic)",
+        "released_at": "2026-12-07T16:47:19+00:00",
+        "locale": "en",
+        "label": "RELEASED — clinician approved for patient view",
+        "summary": "Continue surveillance per clinician plan — not a decision."
+      }
+    ],
+    "excluded_sources": [
+      {
+        "source": "workflow_finding_draft",
+        "reason": "Clinician imaging workflow drafts are not patient-released."
+      },
+      {
+        "source": "precision_unapproved",
+        "reason": "Precision summaries require explicit clinician patient release."
+      },
+      {
+        "source": "med_rec_unreconciled",
+        "reason": "Medication reconciliation drafts are not patient decisions."
+      },
+      {
+        "source": "ambient_visit_note",
+        "reason": "Ambient SOAP drafts remain clinician-owned until sign-off."
+      }
+    ]
+  },
+  "medications": {
+    "synthetic": true,
+    "draft_notice": "DRAFT — not a clinical decision; clinician review required",
+    "items": [
+      {
+        "line_id": "med-me-metformin-5cb40a56",
+        "display_name": "Metformin 500 MG Oral Tablet",
+        "dose_text": "500 mg twice daily",
+        "status": "active",
+        "source": "ehr",
+        "is_clinical_decision": false
+      }
+    ],
+    "unreconciled_draft_count": 1
+  },
+  "audit": {
+    "items": [
+      {
+        "seq": 1,
+        "recorded_at": "2026-12-14T16:37:26.518743+00:00",
+        "domain": "scheduling",
+        "event": "schedule_created",
+        "actor_id": null,
+        "patient_ref": null,
+        "summary": "scheduling:schedule_created",
+        "entry_hash": "63a8526f29f5a40a0665c0e5cae6c15bed07b360dcdbf3590c5914682a62f970",
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "seq": 2,
+        "recorded_at": "2026-12-14T16:37:26.523046+00:00",
+        "domain": "scheduling",
+        "event": "availability_template_saved",
+        "actor_id": null,
+        "patient_ref": null,
+        "summary": "scheduling:availability_template_saved",
+        "entry_hash": "d960279879be196b1536268eadb805d8eae6295ed5aa079956a7328cbc69e45f",
+        "prev_hash": "63a8526f29f5a40a0665c0e5cae6c15bed07b360dcdbf3590c5914682a62f970"
+      },
+      {
+        "seq": 3,
+        "recorded_at": "2026-12-14T16:37:26.528470+00:00",
+        "domain": "scheduling",
+        "event": "slots_materialized",
+        "actor_id": null,
+        "patient_ref": null,
+        "summary": "scheduling:slots_materialized",
+        "entry_hash": "4d5e2bca0812565019e0ac4f966d5b73a2f85fdb4034daa9bad64bd64ff76592",
+        "prev_hash": "d960279879be196b1536268eadb805d8eae6295ed5aa079956a7328cbc69e45f"
+      }
+    ],
+    "next_cursor": "eyJhZnRlcl9zZXEiOjV9",
+    "chain": {
+      "verified": true,
+      "verified_through_seq": 5,
+      "break_at_seq": null
+    }
+  }
+}

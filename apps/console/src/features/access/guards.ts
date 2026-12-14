@@ -260,7 +260,7 @@ export function parseAuditEventsPage(raw: unknown): AuditEventsPage {
         typeof r.recorded_at !== 'string' ||
         typeof r.domain !== 'string' ||
         typeof r.event !== 'string' ||
-        typeof r.actor_id !== 'string' ||
+        (r.actor_id !== null && r.actor_id !== undefined && typeof r.actor_id !== 'string') ||
         typeof r.summary !== 'string' ||
         typeof r.entry_hash !== 'string' ||
         typeof r.prev_hash !== 'string'
@@ -272,7 +272,8 @@ export function parseAuditEventsPage(raw: unknown): AuditEventsPage {
         recorded_at: r.recorded_at,
         domain: r.domain,
         event: r.event,
-        actor_id: r.actor_id,
+        // System events (scheduling, seeding) have no human actor in S3M-Core's audit chain.
+        actor_id: typeof r.actor_id === 'string' ? r.actor_id : 'system',
         patient_ref: r.patient_ref === null || typeof r.patient_ref === 'string' ? (r.patient_ref as string | null) : null,
         summary: r.summary,
         entry_hash: r.entry_hash,

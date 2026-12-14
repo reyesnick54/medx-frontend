@@ -1,3 +1,4 @@
+import { normaliseReleasedRaw } from '../visits/guards';
 import type {
   MedicationItem,
   MyMedicationsResponse,
@@ -8,6 +9,23 @@ import type {
   ReleasedResult,
 } from './types';
 
+/** MX-54 ships {display_name, dose_text}; the contract named them {name, dose, route, frequency, instructions}. */
+function normaliseMed(v: unknown): unknown {
+  if (!v || typeof v !== 'object') return v;
+  const o = v as Record<string, unknown>;
+  if (typeof o.name === 'string') return v;
+  if (typeof o.display_name !== 'string') return v;
+  return {
+    name: o.display_name,
+    dose: typeof o.dose_text === 'string' ? o.dose_text : typeof o.dose === 'string' ? o.dose : '',
+    route: typeof o.route === 'string' ? o.route : '',
+    frequency: typeof o.frequency === 'string' ? o.frequency : '',
+    instructions: typeof o.instructions === 'string' ? o.instructions : '',
+    since: typeof o.since === 'string' ? o.since : null,
+    codes: Array.isArray(o.codes) ? o.codes : [],
+  };
+}
+
 function isMedItem(v: unknown): v is MedicationItem {
   if (!v || typeof v !== 'object') return false;
   const o = v as MedicationItem;
@@ -17,7 +35,7 @@ function isMedItem(v: unknown): v is MedicationItem {
 export function parseMedications(raw: unknown): MyMedicationsResponse {
   if (!raw || typeof raw !== 'object') throw new Error('invalid_medications');
   const o = raw as MyMedicationsResponse;
-  const items = Array.isArray(o.items) ? o.items.filter(isMedItem) : [];
+  const items = Array.isArray(o.items) ? (o.items as unknown[]).map(normaliseMed).filter(isMedItem) : [];
   return {
     synthetic: o.synthetic !== false,
     last_reconciled_at: typeof o.last_reconciled_at === 'string' ? o.last_reconciled_at : o.last_reconciled_at === null ? null : null,
@@ -41,7 +59,7 @@ export function parseReleased(raw: unknown): MyReleasedResponse {
   if (!raw || typeof raw !== 'object') throw new Error('invalid_released');
   const o = raw as MyReleasedResponse;
   const items = Array.isArray(o.items)
-    ? o.items.filter(isReleasedItem).map((item) => ({
+    ? (o.items as unknown[]).map(normaliseReleasedRaw).filter(isReleasedItem).map((item) => ({
         ...item,
         sections: Array.isArray(item.sections)
           ? item.sections.filter((s) => s && typeof s.heading === 'string' && typeof s.body === 'string')

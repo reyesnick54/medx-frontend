@@ -2,6 +2,8 @@ import { unwrap, useApp } from '@medx/app-kit';
 
 type MedxApi = ReturnType<typeof useApp>['api'];
 import { parseMedications, parseReleased, parseTimeline } from './guards';
+import { apiReleasedKind } from '../visits/guards';
+import type { ReleasedKind } from './types';
 import type { MyMedicationsResponse, MyReleasedResponse, PatientTimelineResponse } from './types';
 
 
@@ -17,7 +19,8 @@ export function usingDemoMedications(): boolean {
 
 /** Clinician-released content of the signed-in patient (MX-54). Never drafts. */
 export async function fetchMyReleased(api: MedxApi, kind?: string): Promise<MyReleasedResponse> {
-  const parsed = parseReleased(await unwrap(api.GET('/api/medx/me/released', { params: { query: kind ? { kind } : {} } })));
+  const apiKind = apiReleasedKind(kind as ReleasedKind | undefined);
+  const parsed = parseReleased(await unwrap(api.GET('/api/medx/me/released', { params: { query: apiKind ? { kind: apiKind } : {} } })));
   return kind ? { ...parsed, items: parsed.items.filter((i) => i.kind === kind) } : parsed;
 }
 

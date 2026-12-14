@@ -1,6 +1,6 @@
 import { unwrap, type useApp } from '@medx/app-kit';
 import type { MeAppointmentsList, MeReleasedList, ReleasedKind } from './guards';
-import { parseMeAppointments, parseMeReleased } from './guards';
+import { apiReleasedKind, parseMeAppointments, parseMeReleased } from './guards';
 
 type MedxApi = ReturnType<typeof useApp>['api'];
 
@@ -16,7 +16,9 @@ export async function fetchMeAppointments(api: MedxApi, when: AppointmentsWhen):
 
 /** Clinician-released content for the signed-in patient (MX-54). Never drafts. */
 export async function fetchMeReleased(api: MedxApi, kind?: ReleasedKind): Promise<MeReleasedList> {
-  return parseMeReleased(await unwrap(api.GET('/api/medx/me/released', { params: { query: kind ? { kind } : {} } })), kind);
+  // Screen kinds the API has no filter for (education) are fetched unfiltered and filtered here.
+  const apiKind = apiReleasedKind(kind);
+  return parseMeReleased(await unwrap(api.GET('/api/medx/me/released', { params: { query: apiKind ? { kind: apiKind } : {} } })), kind);
 }
 
 /** Live since MX-54; kept so screens that show the "Demo data" badge compile unchanged. */
