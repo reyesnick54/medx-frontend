@@ -1,6 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
 import { ApiError, unwrap, useApp } from '@medx/app-kit';
-import worklistFixture from './__fixtures__/worklist.json';
 
 /** MX-53 scheduling worklist contract (narrow). */
 export type WorklistChannel = 'clinic' | 'telehealth';
@@ -155,20 +154,18 @@ export function parseWorklist(raw: unknown): Worklist {
   };
 }
 
-/** Returns true once GET /api/medx/scheduling/worklist is in the committed OpenAPI spec. */
+/** GET /api/medx/scheduling/worklist is live since S3M-Core MX-53 (in the committed OpenAPI spec). */
 export function worklistEndpointInOpenApi(): boolean {
-  return false;
+  return true;
 }
 
-// TODO(MX-53): switch useWorklist to call fetchWorklist(api, date) when worklistEndpointInOpenApi() is true.
 export async function fetchWorklist(
   api: ReturnType<typeof useApp>['api'],
   date: string,
   clinicianId?: string,
 ): Promise<Worklist> {
-  const query: Record<string, string> = { date };
+  const query: { date: string; clinician_id?: string } = { date };
   if (clinicianId) query.clinician_id = clinicianId;
-  // @ts-expect-error — GET /api/medx/scheduling/worklist ships in MX-53; regenerate api types then remove.
   const raw = await unwrap(api.GET('/api/medx/scheduling/worklist', { params: { query } }));
   return parseWorklist(raw);
 }
@@ -179,7 +176,7 @@ function todayIsoDate(): string {
 
 export interface WorklistQueryData {
   worklist: Worklist;
-  /** True while the MX-53 fixture is used instead of the live endpoint. */
+  /** Kept for the screen's badge; false now that the live MX-53 endpoint is used. */
   demoSchedule: boolean;
 }
 
@@ -188,15 +185,8 @@ export function useWorklist(date: string = todayIsoDate()) {
   return useQuery({
     queryKey: ['worklist', date],
     queryFn: async (): Promise<WorklistQueryData> => {
-      if (worklistEndpointInOpenApi()) {
-        const worklist = await fetchWorklist(api, date);
-        return { worklist, demoSchedule: false };
-      }
-      const worklist = parseWorklist(worklistFixture);
-      if (date && worklist.date !== date) {
-        return { worklist: { ...worklist, date }, demoSchedule: true };
-      }
-      return { worklist, demoSchedule: true };
+      const worklist = await fetchWorklist(api, date);
+      return { worklist, demoSchedule: false };
     },
   });
 }

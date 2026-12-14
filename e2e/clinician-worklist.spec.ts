@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import reviewQueueFixture from '../apps/clinician/src/features/worklist/__fixtures__/review-queue.json';
+import worklistFixture from '../apps/clinician/src/features/worklist/__fixtures__/worklist.json';
 import { expectAccessible, mockApi, setLocale } from './helpers';
 
 const emptyQueue = { tenant_id: 'tenant-synthetic', queue: [], synthetic_only: true, human_review_required: true };
@@ -9,13 +10,15 @@ test.describe('clinician worklist', () => {
     await setLocale(page, 'en');
     await mockApi(page, {
       'GET /api/medx/workflow/review/queue': { json: emptyQueue },
+      // Live endpoint since S3M-Core MX-53; the fixture follows its contract.
+      'GET /api/medx/scheduling/worklist': { json: worklistFixture },
     });
   });
 
   test('worklist renders, filters, and is accessible', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Good morning, Dr. Haddad');
-    await expect(page.getByText('Demo schedule')).toBeVisible();
+    await expect(page.getByText('Demo schedule')).toHaveCount(0);
     const table = page.getByRole('table');
     await expect(table.getByRole('row')).toHaveCount(7);
     await page.getByRole('tab', { name: /Telehealth/ }).click();

@@ -2,10 +2,12 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test } from '@playwright/test';
 import { expectAccessible, mockApi, setLocale } from './helpers';
+import { CHART_PATIENT_ID, chartHandlers } from './mocks/chart';
 
 const fx = (name: string) => JSON.parse(readFileSync(join(process.cwd(), 'apps/clinician/src/features/medications/__fixtures__', name), 'utf8'));
 
-const patientId = 'syn-patient-001';
+// The chart only opens patients it can load, so use the chart's synthetic patient and its mocks.
+const patientId = CHART_PATIENT_ID;
 
 test.describe('clinician medications tab', () => {
   test.beforeEach(async ({ page }) => setLocale(page, 'en'));
@@ -18,6 +20,7 @@ test.describe('clinician medications tab', () => {
     const integrative = fx('integrative.json');
 
     const { unmatched } = await mockApi(page, {
+      ...chartHandlers(),
       'GET /api/medical/med_rec/patients/:patientId/reconciliation': { json: reconciliation },
       'GET /api/medical/pgx/patients/:patientRef/interaction-phenotypes': { json: pgxPhenotypes },
       'POST /api/medical/interactions/screen': { json: interactions },
@@ -56,6 +59,7 @@ test.describe('clinician medications tab', () => {
     const integrative = fx('integrative.json');
 
     const { unmatched } = await mockApi(page, {
+      ...chartHandlers(),
       'GET /api/medical/med_rec/patients/:patientId/reconciliation': { json: reconciliation },
       'GET /api/medical/pgx/patients/:patientRef/interaction-phenotypes': { json: pgxPhenotypes },
       'POST /api/medical/interactions/screen': { json: interactions },
@@ -80,6 +84,7 @@ test.describe('clinician medications tab', () => {
     const integrative = fx('integrative.json');
 
     const { unmatched } = await mockApi(page, {
+      ...chartHandlers(),
       'GET /api/medical/med_rec/patients/:patientId/reconciliation': { json: reconciliation },
       'GET /api/medical/pgx/patients/:patientRef/interaction-phenotypes': { json: pgxPhenotypes },
       'POST /api/medical/interactions/screen': { json: interactions },
@@ -87,8 +92,9 @@ test.describe('clinician medications tab', () => {
       'GET /api/medical/integrative/assessments/:patientRef': { json: integrative },
     });
 
-    await page.goto(`/patients/${patientId}`);
-    await page.getByRole('tab', { name: 'Medications' }).click();
+    // The chart translates its tab labels, so open the tab by deep link rather than by its English name.
+    await page.goto(`/patients/${patientId}?tab=medications`);
+    await expect(page.getByRole('tab', { name: 'الأدوية', selected: true })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'مطابقة الأدوية' })).toBeVisible();
     await expectAccessible(page);
     expect(unmatched).toEqual([]);
