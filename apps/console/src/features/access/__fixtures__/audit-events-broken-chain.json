@@ -1,0 +1,21 @@
+{
+  "items": [
+    {
+      "seq": 99,
+      "recorded_at": "2026-12-01T10:00:00.000Z",
+      "domain": "identity",
+      "event": "login_complete",
+      "actor_id": "admin@synthetic",
+      "patient_ref": null,
+      "summary": "Sign-in completed",
+      "entry_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "prev_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ],
+  "next_cursor": null,
+  "chain": {
+    "verified": false,
+    "verified_through_seq": 98,
+    "break_at_seq": 99
+  }
+}

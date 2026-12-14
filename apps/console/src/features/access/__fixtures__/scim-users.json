@@ -1,0 +1,33 @@
+{
+  "schemas": ["urn:ietf:params:scim:api:messages:2.0:ListResponse"],
+  "totalResults": 3,
+  "Resources": [
+    {
+      "schemas": ["urn:ietf:params:scim:schemas:core:2.0:User"],
+      "id": "u-1",
+      "externalId": "ext-ahmed",
+      "userName": "dr.ahmed@synthetic",
+      "active": true,
+      "urn:medx:tenantId": "synthetic-tenant-a",
+      "groups": ["clinicians", "ed"]
+    },
+    {
+      "schemas": ["urn:ietf:params:scim:schemas:core:2.0:User"],
+      "id": "u-2",
+      "externalId": "ext-nurse",
+      "userName": "nurse.ibrahim@synthetic",
+      "active": true,
+      "urn:medx:tenantId": "synthetic-tenant-a",
+      "groups": ["nursing"]
+    },
+    {
+      "schemas": ["urn:ietf:params:scim:schemas:core:2.0:User"],
+      "id": "u-3",
+      "externalId": "ext-former",
+      "userName": "former.clinician@synthetic",
+      "active": false,
+      "urn:medx:tenantId": "synthetic-tenant-a",
+      "groups": ["clinicians"]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "items": [
+    {
+      "seq": 1042,
+      "recorded_at": "2026-12-14T09:52:00.000Z",
+      "domain": "approvals",
+      "event": "visit_summary_signed",
+      "actor_id": "dr.haddad@synthetic",
+      "patient_ref": "Patient/syn-0051177",
+      "summary": "Visit summary signed (synthetic)",
+      "entry_hash": "e1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f81",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "seq": 1041,
+      "recorded_at": "2026-12-14T09:31:00.000Z",
+      "domain": "consent",
+      "event": "research_opt_out",
+      "actor_id": "patient-portal@synthetic",
+      "patient_ref": "Patient/syn-0027716",
+      "summary": "Research opt-out recorded",
+      "entry_hash": "f2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8092",
+      "prev_hash": "e1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f81"
+    },
+    {
+      "seq": 1040,
+      "recorded_at": "2026-12-14T08:47:00.000Z",
+      "domain": "gateway",
+      "event": "citation_mismatch_blocked",
+      "actor_id": "medx-gateway@synthetic",
+      "patient_ref": null,
+      "summary": "Citation mismatch blocked before release",
+      "entry_hash": "a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4",
+      "prev_hash": "f2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8092"
+    }
+  ],
+  "next_cursor": "page-2",
+  "chain": {
+    "verified": true,
+    "verified_through_seq": 1042,
+    "break_at_seq": null
+  }
+}
