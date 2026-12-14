@@ -2,6 +2,8 @@
 
 The demo runs synthetic data only. It sits behind Cloudflare Access, so only invited people can open it.
 
+For the quicker single-service hosting on Render with an access code, see [deploy-render.md](deploy-render.md).
+
 ```
 Browser ──HTTPS──> Cloudflare (DNS, Access login, WAF, rate limits)
                        │ Cloudflare Tunnel (outbound from the host; no inbound web ports)

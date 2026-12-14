@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>MEDX · Secure access</title>
+  <link rel="stylesheet" href="/__gate/gate.css">
+</head>
+<body>
+  <main class="gate-shell">
+    <section class="gate-card" aria-labelledby="gate-title">
+      <img class="gate-logo" src="/__gate/medx-logo.png" alt="MEDX" width="148" height="40">
+      <p class="gate-eyebrow">Abraxas Systems</p>
+      <h1 id="gate-title">MEDX secure portal</h1>
+      <p class="gate-lede">Enter the access code you were given to open the MEDX demonstration.</p>
+      <p class="gate-lede gate-ar" lang="ar" dir="rtl">أدخل رمز الوصول لفتح العرض التجريبي لمنصة MEDX.</p>
+      {{ERROR}}
+      <form class="gate-form" method="post" action="/__gate" autocomplete="off">
+        <input type="hidden" name="next" value="{{NEXT}}">
+        <label for="code">Access code</label>
+        <input id="code" name="code" type="password" required autofocus autocomplete="current-password"
+               spellcheck="false" autocapitalize="off" maxlength="128" {{DISABLED}}>
+        <button type="submit" {{DISABLED}}>Continue</button>
+      </form>
+      <p class="gate-note"><span class="gate-chip">Synthetic data only</span> Demonstration environment. Not for clinical use and holds no real patient information.</p>
+    </section>
+    <p class="gate-foot">&copy; Abraxas Systems I.K.E. · medx.abraxas-eu.com</p>
+  </main>
+</body>
+</html>
