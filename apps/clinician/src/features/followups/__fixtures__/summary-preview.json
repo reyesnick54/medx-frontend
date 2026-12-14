@@ -1,0 +1,9 @@
+{
+  "receiver_payload": {
+    "synthetic_label": "SYNTHETIC — NOT FOR CLINICAL USE",
+    "reviewed_finding_summary": "Stable lung nodule — continue surveillance",
+    "patient_id": "synthetic-73475cb40a56"
+  },
+  "receiver_payload_digest": "digest-synthetic-001",
+  "matches_draft_digest": true
+}

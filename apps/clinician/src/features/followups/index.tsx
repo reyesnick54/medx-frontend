@@ -1,18 +1,18 @@
 import type { ClinicianFeature } from '../types';
-import { Planned } from '../Planned';
+import { FollowUpsInbox } from './FollowUpsInbox';
+import { FollowUpsTabView } from './FollowUpsTab';
+import { ObligationDetailPage } from './ObligationDetail';
+import './strings';
 
 /** Owner: F1 follow-ups agent. Routes: /follow-ups. Also renders the chart's Follow-ups tab. */
 export function FollowUpsTab({ patientId }: { patientId: string }) {
-  return (
-    <section className="mx-card mx-card--dense" aria-label="Follow-ups and imaging" data-patient={patientId}>
-      <p className="mx-muted" style={{ margin: 0 }}>
-        Follow-ups and imaging: built in Wave F1.
-      </p>
-    </section>
-  );
+  return <FollowUpsTabView patientId={patientId} />;
 }
 
 export const followupsFeature: ClinicianFeature = {
   id: 'followups',
-  routes: [{ path: 'follow-ups', element: <Planned title="Follow-ups" /> }],
+  routes: [
+    { path: 'follow-ups', element: <FollowUpsInbox /> },
+    { path: 'follow-ups/:obligationId', element: <ObligationDetailPage /> },
+  ],
 };

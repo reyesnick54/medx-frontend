@@ -1,0 +1,13 @@
+{
+  "draft": {
+    "draft_id": "draft-synth-001",
+    "draft_version": 1,
+    "obligation_id": "obl-synth-001",
+    "case_id": "case-synthetic-demo",
+    "state": "pending_approval"
+  },
+  "preview": {
+    "receiver_payload": { "synthetic_label": "SYNTHETIC — NOT FOR CLINICAL USE" },
+    "receiver_payload_digest": "abc123"
+  }
+}
