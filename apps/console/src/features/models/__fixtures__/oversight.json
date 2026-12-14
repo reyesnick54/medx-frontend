@@ -1,0 +1,12 @@
+[
+  {
+    "oversight_id": "ov-001",
+    "request_id": "req-syn-1001",
+    "patient_ref": "Patient/synthetic-73475cb40a56",
+    "model_id": "synthetic-clinical-llm",
+    "model_version_id": "lock-v3",
+    "gateway_decision": "allow",
+    "clinician_action": "accept",
+    "recorded_at": "2026-12-13T09:00:00Z"
+  }
+]

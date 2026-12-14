@@ -1,0 +1,14 @@
+{
+  "unit_id": "unit-charlie",
+  "headcount": 1,
+  "k_anonymity_min": 11,
+  "k_anonymity_met": false,
+  "counts": {
+    "overdue_screenings": null,
+    "profile_limited": null,
+    "immunization_overdue": null,
+    "dental_overdue": null
+  },
+  "suppressed_reason": "unit_headcount_below_k:1<11",
+  "draft_notice": "DRAFT — clinician review required"
+}

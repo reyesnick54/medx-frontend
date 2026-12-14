@@ -1,0 +1,15 @@
+{
+  "packet_id": "board-syn-alpha",
+  "patient_ref": "syn-member-alpha",
+  "timeline": [
+    {
+      "entry_id": "tl-001",
+      "kind": "deployment",
+      "occurred_at": "2021-03-01",
+      "summary": "Synthetic deployment window (no PHI)."
+    }
+  ],
+  "exposure_count": 1,
+  "functional_limit_count": 1,
+  "draft_notice": "DRAFT — clinician review required"
+}

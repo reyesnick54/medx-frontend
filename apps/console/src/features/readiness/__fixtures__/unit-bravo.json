@@ -1,0 +1,13 @@
+{
+  "unit_id": "unit-bravo",
+  "headcount": 15,
+  "k_anonymity_min": 11,
+  "k_anonymity_met": true,
+  "counts": {
+    "overdue_screenings": 5,
+    "profile_limited": 3,
+    "immunization_overdue": 4,
+    "dental_overdue": 3
+  },
+  "draft_notice": "DRAFT — clinician review required"
+}

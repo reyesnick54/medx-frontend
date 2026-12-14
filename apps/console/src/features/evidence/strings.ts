@@ -1,0 +1,56 @@
+import { registerStrings } from '@medx/i18n';
+
+export const NS = 'console-evidence';
+
+export const strings = {
+  en: {
+    title: 'Evidence packs',
+    overline: 'Operations console',
+    demoData: 'Demo data',
+    capabilityRequired: 'Compliance evidence requires the compliance capability.',
+    generatedAt: 'Generated',
+    framework: 'Framework',
+    buildPack: 'Build pack',
+    colControl: 'Control',
+    colStatus: 'Status',
+    colEvidence: 'Evidence files',
+    colUpdated: 'Updated',
+    packsTitle: 'Exported packs',
+    colPack: 'Pack id',
+    colSize: 'Size',
+    colCreated: 'Created',
+    download: 'Download',
+    status_missing: 'Missing',
+    status_in_progress: 'In progress',
+    status_collected: 'Collected',
+    status_not_applicable: 'Not applicable',
+    loading: 'Compliance evidence',
+    building: 'Building…',
+  },
+  ar: {
+    title: 'حزم الأدلة',
+    overline: 'وحدة التحكم التشغيلية',
+    demoData: 'بيانات تجريبية',
+    capabilityRequired: 'أدلة الامتثال تتطلب صلاحية الامتثال.',
+    generatedAt: 'تاريخ الإنشاء',
+    framework: 'الإطار',
+    buildPack: 'بناء الحزمة',
+    colControl: 'الضابط',
+    colStatus: 'الحالة',
+    colEvidence: 'ملفات الأدلة',
+    colUpdated: 'آخر تحديث',
+    packsTitle: 'الحزم المُصدَّرة',
+    colPack: 'معرّف الحزمة',
+    colSize: 'الحجم',
+    colCreated: 'تاريخ الإنشاء',
+    download: 'تنزيل',
+    status_missing: 'ناقص',
+    status_in_progress: 'قيد التنفيذ',
+    status_collected: 'مُجمَّع',
+    status_not_applicable: 'غير منطبق',
+    loading: 'أدلة الامتثال',
+    building: 'جارٍ البناء…',
+  },
+};
+
+registerStrings(NS, strings);
