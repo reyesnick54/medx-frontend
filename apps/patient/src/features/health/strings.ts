@@ -31,7 +31,7 @@ export const strings = {
     flagLow: 'This result is lower than the usual range. It does not mean a diagnosis — ask your care team what it means for you.',
     flagNormal: 'This result is in the usual range for the lab reference shown.',
     flagUnknown: 'Your care team can explain what this result means for you.',
-    careTitle: 'Care plan and visit summaries',
+    careTitle: 'Care plan',
     careOverline: 'Health',
     careReleasedBy: 'Shared by {{name}}',
     careReleasedAt: 'on {{date}}',
