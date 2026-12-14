@@ -1,0 +1,42 @@
+{
+  "models": [
+    {
+      "model_id": "synthetic-clinical-llm",
+      "hub": "huggingface",
+      "upstream_repo": "abraxas/synthetic-clinical-llm",
+      "revision": "sha256:syn-clinical-01",
+      "status": "admitted",
+      "inference_enabled": true,
+      "audited": true
+    },
+    {
+      "model_id": "scoring-engine-r6",
+      "hub": "local",
+      "upstream_repo": "abraxas/scoring-r6",
+      "revision": "r6.0.0",
+      "status": "admitted",
+      "inference_enabled": true,
+      "audited": true
+    },
+    {
+      "model_id": "deepseek-hosted-eu",
+      "hub": "deepseek",
+      "upstream_repo": "deepseek/synthetic-chat",
+      "revision": "blocked",
+      "status": "blocked",
+      "inference_enabled": false,
+      "audited": false
+    }
+  ],
+  "source_adapters": [
+    {
+      "name": "synthetic-pubmed-mirror",
+      "url": "https://example.invalid/pubmed",
+      "target": "knowledge",
+      "purpose": "Literature retrieval (synthetic)",
+      "upstream_commit": "abc123",
+      "license_review": "approved"
+    }
+  ],
+  "inference_any_enabled": true
+}

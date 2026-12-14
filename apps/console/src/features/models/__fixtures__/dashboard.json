@@ -1,0 +1,40 @@
+{
+  "draft_notice": "DRAFT — clinician review required",
+  "models": [
+    {
+      "model_id": "synthetic-clinical-llm",
+      "latency_p95_ms": 1800,
+      "citation_failure_rate": 0.01,
+      "population_stability_index": 0.05,
+      "thresholds_breached": [],
+      "suspended": false
+    },
+    {
+      "model_id": "scoring-engine-r6",
+      "latency_p95_ms": 200,
+      "citation_failure_rate": 0,
+      "population_stability_index": 0.01,
+      "thresholds_breached": [],
+      "suspended": false
+    },
+    {
+      "model_id": "hosted-education-llm",
+      "latency_p95_ms": 3100,
+      "citation_failure_rate": 0.03,
+      "population_stability_index": 0.22,
+      "thresholds_breached": ["tone_shift"],
+      "suspended": true
+    }
+  ],
+  "suspensions": [
+    {
+      "model_id": "hosted-education-llm",
+      "suspended": true,
+      "reason": "Citation mismatch rate exceeded synthetic threshold",
+      "suspended_at": "2026-12-13T18:00:00Z",
+      "reenabled_at": "",
+      "reenable_reason": "",
+      "reenabled_by": ""
+    }
+  ]
+}

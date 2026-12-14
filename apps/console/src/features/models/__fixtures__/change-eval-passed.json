@@ -1,0 +1,9 @@
+{
+  "change_id": "chg-syn-001",
+  "kind": "model_version",
+  "target_ref": "synthetic-clinical-llm",
+  "description": "Bump synthetic manifest lock for rehearsal",
+  "status": "eval_passed",
+  "evaluation_ref": "eval-syn-2026-12-14",
+  "approval_record": {}
+}

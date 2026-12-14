@@ -1,0 +1,58 @@
+import { registerStrings } from '@medx/i18n';
+
+export const NS = 'console-readiness';
+
+export const strings = {
+  en: {
+    title: 'Readiness',
+    overline: 'Operations console',
+    unitLabel: 'Unit',
+    unitBravo: 'Unit Bravo (synthetic, k-met)',
+    unitCharlie: 'Unit Charlie (synthetic, below k)',
+    packetLabel: 'Medical board packet',
+    headcount: 'Headcount',
+    kAnonymity: 'k-anonymity met',
+    kYes: 'Yes',
+    kNo: 'No — counts suppressed',
+    suppressed: 'Suppressed',
+    bucketOverdue: 'Overdue screenings',
+    bucketProfile: 'Profile limited',
+    bucketImmunization: 'Immunization overdue',
+    bucketDental: 'Dental overdue',
+    boardTitle: 'Commander board summary',
+    exposures: 'Exposure events',
+    limits: 'Functional limits (count only)',
+    timeline: 'Timeline',
+    patientRef: 'Member ref',
+    loadingUnit: 'Unit readiness',
+    loadingBoard: 'Commander summary',
+    commanderOnly: 'Commander view — no diagnosis detail',
+  },
+  ar: {
+    title: 'الجاهزية',
+    overline: 'وحدة التحكم التشغيلية',
+    unitLabel: 'الوحدة',
+    unitBravo: 'الوحدة برافو (تجريبية، k محقق)',
+    unitCharlie: 'الوحدة تشارلي (تجريبية، دون k)',
+    packetLabel: 'حزمة المجلس الطبي',
+    headcount: 'عدد الأفراد',
+    kAnonymity: 'تحقق k-anonymity',
+    kYes: 'نعم',
+    kNo: 'لا — الأعداد مُخفاة',
+    suppressed: 'مُخفى',
+    bucketOverdue: 'فحوصات متأخرة',
+    bucketProfile: 'قيود الملف',
+    bucketImmunization: 'تطعيم متأخر',
+    bucketDental: 'أسنان متأخر',
+    boardTitle: 'ملخص المجلس للقائد',
+    exposures: 'أحداث التعرض',
+    limits: 'قيود وظيفية (عدد فقط)',
+    timeline: 'الخط الزمني',
+    patientRef: 'مرجع الفرد',
+    loadingUnit: 'جاهزية الوحدة',
+    loadingBoard: 'ملخص القائد',
+    commanderOnly: 'عرض القائد — بلا تفاصيل تشخيص',
+  },
+};
+
+registerStrings(NS, strings);

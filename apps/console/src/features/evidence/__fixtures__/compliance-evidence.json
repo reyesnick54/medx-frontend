@@ -1,0 +1,53 @@
+{
+  "generated_at": "2026-12-14T06:00:00Z",
+  "items": [
+    {
+      "control_id": "62304-8.1",
+      "framework": "IEC 62304",
+      "title": "Software development planning",
+      "status": "in_progress",
+      "evidence": [{ "path": "docs/qms/dev-plan.pdf", "sha256": "a1b2c3" }],
+      "updated_at": "2026-12-10T12:00:00Z"
+    },
+    {
+      "control_id": "14971-hazard-log",
+      "framework": "ISO 14971",
+      "title": "Hazard analysis log",
+      "status": "missing",
+      "evidence": [],
+      "updated_at": null
+    },
+    {
+      "control_id": "14971-risk-review",
+      "framework": "ISO 14971",
+      "title": "Residual risk review",
+      "status": "missing",
+      "evidence": [],
+      "updated_at": null
+    },
+    {
+      "control_id": "hipaa-audit",
+      "framework": "HIPAA",
+      "title": "Audit trail retention",
+      "status": "collected",
+      "evidence": [{ "path": "audit/trail-export.json", "sha256": "deadbeef" }],
+      "updated_at": "2026-12-12T08:00:00Z"
+    },
+    {
+      "control_id": "pdpl-residency",
+      "framework": "PDPL",
+      "title": "KSA data residency attestation",
+      "status": "missing",
+      "evidence": [],
+      "updated_at": null
+    }
+  ],
+  "packs": [
+    {
+      "pack_id": "pack-hipaa-2026-12-01",
+      "framework": "HIPAA",
+      "created_at": "2026-12-01T10:00:00Z",
+      "size_bytes": 12034
+    }
+  ]
+}
