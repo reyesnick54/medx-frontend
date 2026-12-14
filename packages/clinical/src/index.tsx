@@ -278,9 +278,11 @@ export function DifferentialChart({ items, otherLabel = 'Other / not listed' }: 
 /* RegulatoryGate: hides device-candidate features in clinical mode.    */
 /* ------------------------------------------------------------------ */
 
-export type RegulatoryClass = 'non_device_cds' | 'wellness' | 'administrative' | 'device_candidate';
+/** Values used in S3M-Core's intended-use docs (docs/medical/intended_use/*.yaml). */
+export type RegulatoryClass = 'non_device_cds' | 'general_wellness' | 'administrative' | 'research_only' | 'device_candidate';
 
 export function RegulatoryGate({ regulatoryClass, mode, children, fallback = null }: { regulatoryClass: RegulatoryClass; mode: 'clinical' | 'demo' | 'research'; children: ReactNode; fallback?: ReactNode }) {
-  if (regulatoryClass === 'device_candidate' && mode === 'clinical') return <>{fallback}</>;
+  // Device candidates and research-only functions never appear in clinical mode.
+  if ((regulatoryClass === 'device_candidate' || regulatoryClass === 'research_only') && mode === 'clinical') return <>{fallback}</>;
   return <>{children}</>;
 }

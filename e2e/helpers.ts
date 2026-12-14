@@ -21,7 +21,14 @@ type Handler = { status?: number; json: unknown } | ((url: URL, request: import(
  */
 export async function mockApi(page: Page, handlers: Record<string, Handler>): Promise<{ unmatched: string[] }> {
   const unmatched: string[] = [];
-  const compiled = Object.entries(handlers).map(([key, h]) => {
+  // Platform calls every page makes. Defaults: not signed in (demo persona) and no regulatory list;
+  // a spec overrides them by passing the same keys.
+  const withDefaults: Record<string, Handler> = {
+    'GET /api/medical/identity/session': { status: 401, json: { detail: 'no_session' } },
+    'GET /api/medical/regulatory/functions': { json: { functions: [] } },
+    ...handlers,
+  };
+  const compiled = Object.entries(withDefaults).map(([key, h]) => {
     const [method, path] = key.split(' ');
     const re = new RegExp('^' + path!.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\\:[A-Za-z_]+|:[A-Za-z_]+/g, '[^/]+') + '$');
     return { method: method!.toUpperCase(), re, h };

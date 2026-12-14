@@ -1,0 +1,48 @@
+import { registerStrings } from '@medx/i18n';
+
+export const NS = 'video';
+export const strings = {
+  en: {
+    checkTitle: 'Check your camera and microphone',
+    allow: 'Allow camera and microphone',
+    blocked: 'Camera or microphone is blocked. Allow access in your browser settings, then try again.',
+    unavailable: 'No camera or microphone was found.',
+    ready: 'Camera and microphone are working',
+    preview: 'Your camera preview',
+    simulated: 'Simulated video (demo): no call is connected. A real call needs the video server for this deployment.',
+    connecting: 'Connecting…',
+    connected: 'Connected',
+    reconnecting: 'Reconnecting…',
+    disconnected: 'Call ended',
+    failed: "Couldn't connect to the call",
+    mute: 'Mute microphone',
+    unmute: 'Unmute microphone',
+    cameraOff: 'Turn camera off',
+    cameraOn: 'Turn camera on',
+    leave: 'Leave call',
+    waiting: 'Waiting for the other person to join',
+    you: 'You',
+  },
+  ar: {
+    checkTitle: 'تحقّق من الكاميرا والميكروفون',
+    allow: 'السماح بالكاميرا والميكروفون',
+    blocked: 'الكاميرا أو الميكروفون محظور. اسمح بالوصول من إعدادات المتصفح ثم حاول مرة أخرى.',
+    unavailable: 'لم يتم العثور على كاميرا أو ميكروفون.',
+    ready: 'الكاميرا والميكروفون يعملان',
+    preview: 'معاينة الكاميرا',
+    simulated: 'فيديو محاكى (عرض تجريبي): لا توجد مكالمة متصلة. تتطلب المكالمة الحقيقية خادم الفيديو لهذا النشر.',
+    connecting: 'جارٍ الاتصال…',
+    connected: 'متصل',
+    reconnecting: 'جارٍ إعادة الاتصال…',
+    disconnected: 'انتهت المكالمة',
+    failed: 'تعذّر الاتصال بالمكالمة',
+    mute: 'كتم الميكروفون',
+    unmute: 'إلغاء كتم الميكروفون',
+    cameraOff: 'إيقاف الكاميرا',
+    cameraOn: 'تشغيل الكاميرا',
+    leave: 'مغادرة المكالمة',
+    waiting: 'بانتظار انضمام الطرف الآخر',
+    you: 'أنت',
+  },
+};
+registerStrings(NS, strings);

@@ -1,15 +1,17 @@
 import { createBrowserRouter, NavLink, Outlet, RouterProvider, useLocation } from 'react-router-dom';
-import { logoSrc, NotFound } from '@medx/app-kit';
+import { logoSrc, NotFound, useSession } from '@medx/app-kit';
 import { useTranslation } from '@medx/i18n';
 import { AppShell, type NavEntry } from '@medx/ui';
 
 
-import { Overview, OverviewRail } from './screens/Overview';
+import { features } from './features/registry';
+import type { NavId } from './features/types';
 
 function Layout() {
   const { t } = useTranslation();
   const { pathname } = useLocation();
-  const nav: NavEntry[] = [
+  const session = useSession();
+  const nav: (NavEntry & { id: NavId })[] = [
     { id: 'overview', label: t('conav.overview'), icon: 'grid', href: '/' },
     { id: 'identity', label: t('conav.identity'), icon: 'users', href: '/identity' },
     { id: 'break-glass', label: t('conav.breakGlass'), icon: 'lock', href: '/break-glass', count: 2 },
@@ -20,20 +22,23 @@ function Layout() {
     { id: 'readiness', label: t('conav.readiness'), icon: 'radar', href: '/readiness' },
     { id: 'settings', label: t('conav.settings'), icon: 'settings', href: '/settings' },
   ];
-  const active = nav.find((n) => n.href !== '/' && pathname.startsWith(n.href))?.id ?? 'overview';
+  const active: NavId = nav.find((n) => n.href !== '/' && pathname.startsWith(n.href))?.id ?? 'overview';
+  const rail = features.map((f) => f.rails?.[active]).find(Boolean);
+  const signedIn = session.data?.user;
+  const initials = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
   return (
     <AppShell
       product={t('product.console')}
       logoSrc={logoSrc}
       nav={nav}
       activeId={active}
-      user={{ name: 'Admin (demo)', initials: 'AD', role: 'Compliance officer' }}
+      user={signedIn ? { name: signedIn.display_name, initials: initials(signedIn.display_name), role: signedIn.roles[0] ?? t('product.console') } : { name: 'Admin (demo)', initials: 'AD', role: 'Compliance officer' }}
       renderLink={(entry, children, props) => (
         <NavLink to={entry.href} end={entry.href === '/'} className={props.className}>
           {children}
         </NavLink>
       )}
-      rail={active === 'overview' ? <OverviewRail /> : undefined}
+      rail={rail}
       railLabel={t('rail')}
       skipLabel={t('skip')}
       navLabel={t('nav.main')}
@@ -49,7 +54,7 @@ const router = createBrowserRouter(
       path: '/',
       element: <Layout />,
       children: [
-        { index: true, element: <Overview /> },
+        ...features.flatMap((f) => f.routes),
         { path: '*', element: <NotFound /> },
       ],
     },
