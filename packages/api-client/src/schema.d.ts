@@ -490,6 +490,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/medical/identity/session": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Identity Session */
+        get: operations["identity_session_api_medical_identity_session_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/medical/integrative/assessments/{patient_ref}": {
         parameters: {
             query?: never;
@@ -1488,6 +1505,23 @@ export interface paths {
         };
         /** Default Case */
         get: operations["default_case_api_medical_precision_cases_default_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/medical/regulatory/functions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Regulatory Functions */
+        get: operations["list_regulatory_functions_api_medical_regulatory_functions_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3774,6 +3808,23 @@ export interface paths {
         put?: never;
         /** Accept Waitlist Offer */
         post: operations["accept_waitlist_offer_api_medx_scheduling_waitlist__entry_id__accept_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/medx/scheduling/worklist": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Scheduling Worklist */
+        get: operations["scheduling_worklist_api_medx_scheduling_worklist_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -11072,6 +11123,90 @@ export interface components {
             /** Patient Id */
             patient_id?: string | null;
         };
+        /** WorklistClinician */
+        WorklistClinician: {
+            /** Id */
+            id: string;
+            /** Display Name */
+            display_name: string;
+            /** Specialty */
+            specialty: string;
+        };
+        /** WorklistCounts */
+        WorklistCounts: {
+            /** Total */
+            total: number;
+            /** Telehealth */
+            telehealth: number;
+            /** Drafts Pending */
+            drafts_pending: number;
+            /** Critical Results */
+            critical_results: number;
+        };
+        /** WorklistFlag */
+        WorklistFlag: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "critical_result" | "abnormal_result" | "interaction" | "draft_ready" | "pregnancy" | "precision";
+            /** Label */
+            label: string;
+            /**
+             * Severity
+             * @enum {string}
+             */
+            severity: "critical" | "warning" | "info";
+        };
+        /** WorklistItem */
+        WorklistItem: {
+            /** Appointment Id */
+            appointment_id: string;
+            /** Start */
+            start: string;
+            patient: components["schemas"]["WorklistPatient"];
+            /** Reason */
+            reason: string;
+            /**
+             * Channel
+             * @enum {string}
+             */
+            channel: "clinic" | "telehealth";
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "scheduled" | "checked_in" | "in_room" | "telehealth_waiting" | "completed" | "cancelled";
+            /** Flags */
+            flags?: components["schemas"]["WorklistFlag"][];
+        };
+        /** WorklistPatient */
+        WorklistPatient: {
+            /** Id */
+            id: string;
+            /** Display Name */
+            display_name: string;
+            /** Age */
+            age: number;
+            /** Sex */
+            sex: string;
+            /** Mrn */
+            mrn: string;
+        };
+        /** WorklistResponse */
+        WorklistResponse: {
+            /** Date */
+            date: string;
+            clinician: components["schemas"]["WorklistClinician"];
+            /**
+             * Synthetic
+             * @default true
+             */
+            synthetic: boolean;
+            /** Items */
+            items: components["schemas"]["WorklistItem"][];
+            counts: components["schemas"]["WorklistCounts"];
+        };
         /** ClinicianReviewRequest */
         src__api__medical_workflow_demo_routes__ClinicianReviewRequest: {
             action: components["schemas"]["ClinicianReviewAction"];
@@ -11965,6 +12100,28 @@ export interface operations {
         };
     };
     scim_create_user_api_medical_identity_scim_v2_Users_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    identity_session_api_medical_identity_session_get: {
         parameters: {
             query?: never;
             header?: never;
@@ -13793,6 +13950,30 @@ export interface operations {
                 content: {
                     "application/json": {
                         [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    list_regulatory_functions_api_medical_regulatory_functions_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: {
+                            [key: string]: unknown;
+                        }[];
                     };
                 };
             };
@@ -17996,6 +18177,38 @@ export interface operations {
                     "application/json": {
                         [key: string]: unknown;
                     };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    scheduling_worklist_api_medx_scheduling_worklist_get: {
+        parameters: {
+            query: {
+                date: string;
+                clinician_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorklistResponse"];
                 };
             };
             /** @description Validation Error */

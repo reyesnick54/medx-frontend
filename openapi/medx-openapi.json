@@ -1239,6 +1239,30 @@
     }
    }
   },
+  "/api/medical/identity/session": {
+   "get": {
+    "tags": [
+     "MEDX Enterprise Identity",
+     "MEDX Enterprise Identity"
+    ],
+    "summary": "Identity Session",
+    "operationId": "identity_session_api_medical_identity_session_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "type": "object",
+         "title": "Response Identity Session Api Medical Identity Session Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/medical/integrative/assessments/{patient_ref}": {
    "get": {
     "tags": [
@@ -3660,6 +3684,36 @@
          "additionalProperties": true,
          "type": "object",
          "title": "Response Default Case Api Medical Precision Cases Default Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/medical/regulatory/functions": {
+   "get": {
+    "tags": [
+     "MEDX Regulatory",
+     "MEDX Regulatory"
+    ],
+    "summary": "List Regulatory Functions",
+    "operationId": "list_regulatory_functions_api_medical_regulatory_functions_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": {
+          "items": {
+           "additionalProperties": true,
+           "type": "object"
+          },
+          "type": "array"
+         },
+         "type": "object",
+         "title": "Response List Regulatory Functions Api Medical Regulatory Functions Get"
         }
        }
       }
@@ -10578,6 +10632,67 @@
          "type": "object",
          "additionalProperties": true,
          "title": "Response Accept Waitlist Offer Api Medx Scheduling Waitlist  Entry Id  Accept Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/medx/scheduling/worklist": {
+   "get": {
+    "tags": [
+     "MEDX Healthcare",
+     "MEDX Healthcare",
+     "MEDX Scheduling"
+    ],
+    "summary": "Scheduling Worklist",
+    "operationId": "scheduling_worklist_api_medx_scheduling_worklist_get",
+    "parameters": [
+     {
+      "name": "date",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "date",
+       "title": "Date"
+      }
+     },
+     {
+      "name": "clinician_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Clinician Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WorklistResponse"
         }
        }
       }
@@ -28453,6 +28568,216 @@
     },
     "type": "object",
     "title": "WorkflowPatient360Request"
+   },
+   "WorklistClinician": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "display_name": {
+      "type": "string",
+      "title": "Display Name"
+     },
+     "specialty": {
+      "type": "string",
+      "title": "Specialty"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "display_name",
+     "specialty"
+    ],
+    "title": "WorklistClinician"
+   },
+   "WorklistCounts": {
+    "properties": {
+     "total": {
+      "type": "integer",
+      "title": "Total"
+     },
+     "telehealth": {
+      "type": "integer",
+      "title": "Telehealth"
+     },
+     "drafts_pending": {
+      "type": "integer",
+      "title": "Drafts Pending"
+     },
+     "critical_results": {
+      "type": "integer",
+      "title": "Critical Results"
+     }
+    },
+    "type": "object",
+    "required": [
+     "total",
+     "telehealth",
+     "drafts_pending",
+     "critical_results"
+    ],
+    "title": "WorklistCounts"
+   },
+   "WorklistFlag": {
+    "properties": {
+     "kind": {
+      "type": "string",
+      "enum": [
+       "critical_result",
+       "abnormal_result",
+       "interaction",
+       "draft_ready",
+       "pregnancy",
+       "precision"
+      ],
+      "title": "Kind"
+     },
+     "label": {
+      "type": "string",
+      "title": "Label"
+     },
+     "severity": {
+      "type": "string",
+      "enum": [
+       "critical",
+       "warning",
+       "info"
+      ],
+      "title": "Severity"
+     }
+    },
+    "type": "object",
+    "required": [
+     "kind",
+     "label",
+     "severity"
+    ],
+    "title": "WorklistFlag"
+   },
+   "WorklistItem": {
+    "properties": {
+     "appointment_id": {
+      "type": "string",
+      "title": "Appointment Id"
+     },
+     "start": {
+      "type": "string",
+      "title": "Start"
+     },
+     "patient": {
+      "$ref": "#/components/schemas/WorklistPatient"
+     },
+     "reason": {
+      "type": "string",
+      "title": "Reason"
+     },
+     "channel": {
+      "type": "string",
+      "enum": [
+       "clinic",
+       "telehealth"
+      ],
+      "title": "Channel"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "scheduled",
+       "checked_in",
+       "in_room",
+       "telehealth_waiting",
+       "completed",
+       "cancelled"
+      ],
+      "title": "Status"
+     },
+     "flags": {
+      "items": {
+       "$ref": "#/components/schemas/WorklistFlag"
+      },
+      "type": "array",
+      "title": "Flags"
+     }
+    },
+    "type": "object",
+    "required": [
+     "appointment_id",
+     "start",
+     "patient",
+     "reason",
+     "channel",
+     "status"
+    ],
+    "title": "WorklistItem"
+   },
+   "WorklistPatient": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "display_name": {
+      "type": "string",
+      "title": "Display Name"
+     },
+     "age": {
+      "type": "integer",
+      "title": "Age"
+     },
+     "sex": {
+      "type": "string",
+      "title": "Sex"
+     },
+     "mrn": {
+      "type": "string",
+      "title": "Mrn"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "display_name",
+     "age",
+     "sex",
+     "mrn"
+    ],
+    "title": "WorklistPatient"
+   },
+   "WorklistResponse": {
+    "properties": {
+     "date": {
+      "type": "string",
+      "title": "Date"
+     },
+     "clinician": {
+      "$ref": "#/components/schemas/WorklistClinician"
+     },
+     "synthetic": {
+      "type": "boolean",
+      "title": "Synthetic",
+      "default": true
+     },
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/WorklistItem"
+      },
+      "type": "array",
+      "title": "Items"
+     },
+     "counts": {
+      "$ref": "#/components/schemas/WorklistCounts"
+     }
+    },
+    "type": "object",
+    "required": [
+     "date",
+     "clinician",
+     "items",
+     "counts"
+    ],
+    "title": "WorklistResponse"
    },
    "src__api__medical_workflow_demo_routes__ClinicianReviewRequest": {
     "properties": {
