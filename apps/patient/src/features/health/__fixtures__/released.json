@@ -1,0 +1,98 @@
+{
+  "synthetic": true,
+  "items": [
+    {
+      "id": "rel-result-hba1c",
+      "kind": "result",
+      "title": "HbA1c (glycated haemoglobin) result",
+      "released_at": "2026-12-01T14:20:00+00:00",
+      "released_by": { "id": "clin-001", "display_name": "Dr. Layla Haddad" },
+      "locale": "en",
+      "sections": [
+        {
+          "heading": "What this test is",
+          "body": "HbA1c shows your average blood sugar over the last few months."
+        }
+      ],
+      "result": {
+        "code": "4548-4",
+        "system": "LOINC",
+        "display": "HbA1c",
+        "value": "7.8",
+        "unit": "%",
+        "reference_range": "4.0–5.6",
+        "flag": "high"
+      },
+      "evidence": []
+    },
+    {
+      "id": "rel-result-vitd",
+      "kind": "result",
+      "title": "Vitamin D",
+      "released_at": "2026-11-15T09:00:00+00:00",
+      "released_by": { "id": "clin-001", "display_name": "Dr. Layla Haddad" },
+      "locale": "en",
+      "sections": [],
+      "result": {
+        "code": "1989-3",
+        "system": "LOINC",
+        "display": "Vitamin D",
+        "value": "32",
+        "unit": "ng/mL",
+        "reference_range": "30–100",
+        "flag": "normal"
+      },
+      "evidence": []
+    },
+    {
+      "id": "rel-care-plan",
+      "kind": "care_plan",
+      "title": "Diabetes and heart health plan",
+      "released_at": "2026-12-05T11:00:00+00:00",
+      "released_by": { "id": "clin-002", "display_name": "Nurse Samir Odeh" },
+      "locale": "en",
+      "sections": [
+        {
+          "heading": "Your goals",
+          "body": "Walk for 20 minutes on most days. Take medicines as listed in your medications list."
+        },
+        {
+          "heading": "When to reach out",
+          "body": "Message your care team if you feel dizzy, very thirsty, or unwell."
+        }
+      ],
+      "result": null,
+      "evidence": [
+        { "id": "ev-1", "tier": 2, "title": "Type 2 diabetes self-care (synthetic review)", "url": "https://example.org/ev/t2-self-care" },
+        { "id": "ev-5-hidden", "tier": 5, "title": "Should not appear", "url": null }
+      ]
+    },
+    {
+      "id": "rel-avs-ar",
+      "kind": "after_visit_summary",
+      "title": "ملخص زيارتك",
+      "released_at": "2026-11-20T16:30:00+00:00",
+      "released_by": { "id": "clin-001", "display_name": "د. ليلى حداد" },
+      "locale": "ar",
+      "sections": [
+        {
+          "heading": "ما ناقشناه",
+          "body": "راجعنا قراءات السكر وخطة الأدوية. استمري في تسجيل القراءات في التطبيق."
+        }
+      ],
+      "result": null,
+      "evidence": [{ "id": "ev-ar-1", "tier": 3, "title": "دليل تثقيفي تركيبي", "url": null }]
+    },
+    {
+      "id": "rel-draft-not-in-list",
+      "kind": "education",
+      "title": "Draft education — must not ship to patients",
+      "released_at": "2026-10-01T08:00:00+00:00",
+      "released_by": { "id": "clin-001", "display_name": "Dr. Layla Haddad" },
+      "locale": "en",
+      "sections": [{ "heading": "Hidden draft", "body": "This item simulates API hygiene — only released items are returned." }],
+      "result": null,
+      "evidence": []
+    }
+  ]
+}
