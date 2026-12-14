@@ -1,0 +1,41 @@
+{
+  "transcript": {
+    "visit_id": "visit-synth-th-001",
+    "full_text": "Synthetic ambient transcript for demo visit.",
+    "spans": [
+      { "span_id": "span-001", "start_ms": 0, "end_ms": 4000, "text": "Patient reports stable glycemic readings on CGM.", "speaker": "patient" },
+      { "span_id": "span-002", "start_ms": 4000, "end_ms": 8000, "text": "Assessment: gestational diabetes partially controlled.", "speaker": "clinician" },
+      { "span_id": "span-003", "start_ms": 8000, "end_ms": 12000, "text": "Plan: continue nutrition counselling.", "speaker": "clinician" }
+    ],
+    "created_at": "2026-12-13T10:20:00Z",
+    "audio_retained": false
+  },
+  "visit_note": {
+    "visit_id": "visit-synth-th-001",
+    "label": "DRAFT — clinician review required",
+    "sections": [
+      {
+        "section": "subjective",
+        "statements": [{ "text": "Patient reports stable glycemic readings on CGM with occasional post-prandial spikes.", "transcript_span_ids": ["span-001"], "evidence_fact_refs": [] }]
+      },
+      {
+        "section": "objective",
+        "statements": [{ "text": "Reviewed synthetic HbA1c trend from Evidence Twin.", "transcript_span_ids": [], "evidence_fact_refs": ["pet-fact-hba1c-synth"] }]
+      },
+      {
+        "section": "assessment",
+        "statements": [{ "text": "Gestational diabetes — partially controlled on current regimen (synthetic).", "transcript_span_ids": ["span-002"], "evidence_fact_refs": [] }]
+      },
+      {
+        "section": "plan",
+        "statements": [{ "text": "Continue nutrition counselling; schedule follow-up glucose review in two weeks.", "transcript_span_ids": ["span-003"], "evidence_fact_refs": [] }]
+      }
+    ],
+    "inference_used": false,
+    "clinician_edits": {},
+    "clinician_signed_off": false,
+    "signed_off_by": null,
+    "signed_off_at": null
+  },
+  "audio_path_deleted": true
+}
