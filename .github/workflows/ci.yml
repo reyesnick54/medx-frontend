@@ -29,6 +29,8 @@ jobs:
         run: pnpm api:check
       - run: pnpm typecheck
       - run: pnpm test
+      - name: Render access gate tests
+        run: node --test deploy/render/gate.test.mjs
 
   e2e:
     name: Build, end-to-end and accessibility (axe, WCAG 2.2 AA)
@@ -64,3 +66,10 @@ jobs:
           context: .
           push: false
           tags: medx-frontend:ci
+      - name: Render demo image builds
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/render/Dockerfile
+          push: false
+          tags: medx-render:ci

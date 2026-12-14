@@ -1,7 +1,7 @@
 import { StrictMode, createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { createMedxClient, type MedxClient } from '@medx/api-client';
+import { appFromBase, createMedxClient, type MedxClient } from '@medx/api-client';
 import { dirFor, initI18n, initialLocale, rememberLocale, useTranslation, type Locale } from '@medx/i18n';
 import { applyDocumentPrefs, Icon, loadDisplayPrefs, saveDisplayPrefs, type DisplayPrefs } from '@medx/ui';
 import '@medx/tokens/fonts.css';
@@ -43,6 +43,7 @@ function Providers({ children, initial }: { children: ReactNode; initial: Locale
   const api = useMemo(
     () =>
       createMedxClient({
+        app: appFromBase(import.meta.env.BASE_URL ?? '/'),
         onUnauthorized: () => {
           if (!DEMO) window.location.assign('/api/medical/identity/oidc/login');
         },

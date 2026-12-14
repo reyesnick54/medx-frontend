@@ -1,0 +1,15 @@
+# Minimal runtime for the S3M-Core MEDX API in the synthetic Render demo (Python 3.11).
+# Verified to import src.api.server and serve the MEDX routes used by the web apps.
+# Heavier extras in S3M-Core's requirements-api.txt (llama-cpp, spaCy, Presidio, boto3) are not needed here.
+fastapi==0.168.0
+uvicorn[standard]==0.57.0
+pydantic==2.14.4
+PyYAML==6.0.4
+requests==2.34.2
+numpy==2.4.6
+jsonschema==4.26.0
+httpx==0.29.0
+cryptography==51.0.1
+python-multipart==0.0.34
+python-dateutil==4.0.0
+PyJWT==2.15.1
