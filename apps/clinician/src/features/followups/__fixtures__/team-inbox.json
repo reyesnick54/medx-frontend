@@ -1,0 +1,19 @@
+{
+  "department_name": "Synthetic pulmonology",
+  "items": [
+    {
+      "work_item_id": "obl-synth-001:team",
+      "obligation_id": "obl-synth-001",
+      "patient_id": "synthetic-73475cb40a56",
+      "why_open": "Team coverage — lung nodule follow-up",
+      "due_at": "2025-12-01T12:00:00+00:00",
+      "accountable_owner_id": "clinician-demo-01",
+      "covering_actor_id": "clinician-cover-01",
+      "obligation_status": "open",
+      "obligation_revision": 3,
+      "pending_reasons": ["due_follow_up", "needs_acknowledgment"]
+    }
+  ],
+  "counts": { "total": 1 },
+  "viewer_id": "clinician-cover-01"
+}

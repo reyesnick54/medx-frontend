@@ -1,0 +1,15 @@
+{
+  "allowed": true,
+  "studies": [
+    {
+      "resourceType": "ImagingStudy",
+      "status": "available",
+      "uid": "1.2.840.113619.2.55.3.123456789012345678901234567890",
+      "modality": [{ "code": "CT" }],
+      "description": "Chest CT surveillance (synthetic)",
+      "started": "2025-11-20T14:30:00",
+      "episode_id": "episode-synth-ct-01"
+    }
+  ],
+  "draft_notice": "DRAFT — clinician review required"
+}

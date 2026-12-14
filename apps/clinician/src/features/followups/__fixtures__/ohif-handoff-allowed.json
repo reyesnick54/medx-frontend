@@ -1,0 +1,6 @@
+{
+  "allowed": true,
+  "viewer_url": "http://localhost:5173/viewer?StudyInstanceUIDs=1.2.840.113619.2.55.3.123456789012345678901234567890",
+  "viewer_base_url": "http://localhost:5173",
+  "allowed_viewer_hosts": ["localhost"]
+}

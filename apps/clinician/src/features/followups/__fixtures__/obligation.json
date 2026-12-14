@@ -1,0 +1,42 @@
+{
+  "ok": true,
+  "obligation": {
+    "obligation_id": "obl-synth-001",
+    "patient_id": "synthetic-73475cb40a56",
+    "finding_id": "finding-synth-001",
+    "accountable_owner_id": "clinician-demo-01",
+    "status": "open",
+    "revision": 3,
+    "due_at": "2025-12-01T12:00:00+00:00",
+    "why_open": "Follow up lung nodule recommendation",
+    "is_overdue": true,
+    "acknowledged_at": "2025-12-10T09:00:00+00:00",
+    "export_hints": {
+      "case_id": "case-synthetic-demo",
+      "case_checkpoint_id": "cp-synthetic-01",
+      "destination_id": "site-synthetic-hospital-01"
+    },
+    "closure_candidate": {
+      "result_id": "result-synth-001",
+      "result_version": 1,
+      "review_id": "review-synth-001"
+    },
+    "evidence_required_to_close": {
+      "eligible_result_kinds": ["imaging_report", "laboratory"],
+      "same_patient_result": true,
+      "review_of_exact_result_version": true
+    },
+    "history": [
+      {
+        "action": "result_review",
+        "occurred_at": "2025-12-12T10:00:00+00:00",
+        "actor_id": "clinician-demo-01",
+        "detail": {
+          "result_id": "result-synth-001",
+          "result_version": 1,
+          "review_id": "review-synth-001"
+        }
+      }
+    ]
+  }
+}

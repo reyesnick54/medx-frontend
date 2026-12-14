@@ -1,0 +1,6 @@
+{
+  "allowed": true,
+  "viewer_url": "https://evil.example/viewer?token=not-allowed",
+  "viewer_base_url": "http://localhost:5173",
+  "allowed_viewer_hosts": ["localhost"]
+}
