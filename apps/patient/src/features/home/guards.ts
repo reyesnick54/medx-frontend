@@ -62,7 +62,11 @@ export function parsePatientSessionName(raw: unknown): PatientGreeting {
     const given = (raw as { given_name?: unknown }).given_name;
     if (typeof given === 'string' && given.trim()) return { givenName: given.trim() };
     const display = (raw as { display_name?: unknown }).display_name;
-    if (typeof display === 'string' && display.trim()) return { givenName: display.trim().split(/\s+/)[0] ?? null };
+    if (typeof display === 'string' && display.trim()) {
+      // Synthetic records are labelled "SYNTHETIC …"; the label is not a name.
+      const words = display.trim().split(/\s+/).filter((w) => w.toUpperCase() !== 'SYNTHETIC');
+      return { givenName: words[0] ?? null };
+    }
   }
   return { givenName: null };
 }

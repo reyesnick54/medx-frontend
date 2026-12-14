@@ -88,22 +88,44 @@ function isRecord(v: unknown): v is Record<string, unknown> {
 
 function parseClinician(v: unknown): MeAppointment['clinician'] | null {
   if (!isRecord(v)) return null;
-  if (typeof v.id !== 'string' || typeof v.display_name !== 'string' || typeof v.specialty !== 'string') return null;
-  return { id: v.id, display_name: v.display_name, specialty: v.specialty };
+  if (typeof v.id !== 'string' || typeof v.display_name !== 'string') return null;
+  return { id: v.id, display_name: v.display_name, specialty: typeof v.specialty === 'string' ? v.specialty : '' };
+}
+
+/**
+ * S3M-Core MX-54 reports workflow states the contract did not list (for example
+ * "telehealth_waiting"). Map them onto the states the screens know.
+ */
+export function normaliseAppointmentStatus(v: unknown): AppointmentStatus | null {
+  switch (v) {
+    case 'booked':
+    case 'checked_in':
+    case 'completed':
+    case 'cancelled':
+    case 'no_show':
+      return v;
+    case 'scheduled':
+    case 'confirmed':
+    case 'pending':
+      return 'booked';
+    case 'telehealth_waiting':
+    case 'waiting':
+    case 'arrived':
+    case 'in_progress':
+      return 'checked_in';
+    case 'canceled':
+      return 'cancelled';
+    default:
+      return null;
+  }
 }
 
 function parseMeAppointment(v: unknown): MeAppointment | null {
   if (!isRecord(v)) return null;
-  const clinician = parseClinician(v.clinician);
+  // MX-54 ships the clinician as `practitioner`; the contract called it `clinician`.
+  const clinician = parseClinician(v.clinician ?? v.practitioner);
   const channel = v.channel === 'clinic' || v.channel === 'telehealth' ? v.channel : null;
-  const status =
-    v.status === 'booked' ||
-    v.status === 'checked_in' ||
-    v.status === 'completed' ||
-    v.status === 'cancelled' ||
-    v.status === 'no_show'
-      ? v.status
-      : null;
+  const status = normaliseAppointmentStatus(v.status);
   if (
     typeof v.appointment_id !== 'string' ||
     typeof v.start !== 'string' ||
@@ -111,7 +133,6 @@ function parseMeAppointment(v: unknown): MeAppointment | null {
     !clinician ||
     !channel ||
     !status ||
-    typeof v.can_cancel !== 'boolean' ||
     typeof v.can_join !== 'boolean'
   ) {
     return null;
@@ -125,7 +146,7 @@ function parseMeAppointment(v: unknown): MeAppointment | null {
     status,
     visit_id: typeof v.visit_id === 'string' ? v.visit_id : v.visit_id === null ? null : null,
     location: typeof v.location === 'string' ? v.location : v.location === null ? null : null,
-    can_cancel: v.can_cancel,
+    can_cancel: v.can_cancel === true,
     can_join: v.can_join,
   };
 }
@@ -136,7 +157,44 @@ export function parseMeAppointments(raw: unknown): MeAppointmentsList {
   return { synthetic: raw.synthetic !== false, items };
 }
 
-function parseReleasedItem(v: unknown): ReleasedItem | null {
+/** API release kinds (S3M-Core ME_RELEASE_KINDS) mapped to the kinds the screens use. */
+const API_TO_SCREEN_KIND: Record<string, ReleasedKind> = {
+  health_report: 'result',
+  precision_summary: 'precision_plan',
+  after_visit_summary: 'after_visit_summary',
+  care_plan: 'care_plan',
+};
+const SCREEN_TO_API_KIND: Partial<Record<ReleasedKind, string>> = {
+  result: 'health_report',
+  precision_plan: 'precision_summary',
+  after_visit_summary: 'after_visit_summary',
+  care_plan: 'care_plan',
+};
+
+/** The `kind` query value the API accepts for a screen kind, or undefined when the API has no such kind. */
+export function apiReleasedKind(kind: ReleasedKind | undefined): string | undefined {
+  return kind ? SCREEN_TO_API_KIND[kind] : undefined;
+}
+
+/**
+ * Bring an MX-54 released item ({item_id, kind: health_report, label, summary}) into the
+ * contract shape the screens read. Items already in contract shape pass through unchanged.
+ */
+export function normaliseReleasedRaw(v: unknown): unknown {
+  if (!isRecord(v)) return v;
+  const out: Record<string, unknown> = { ...v };
+  if (typeof out.id !== 'string' && typeof v.item_id === 'string') out.id = v.item_id;
+  if (typeof v.kind === 'string' && API_TO_SCREEN_KIND[v.kind]) out.kind = API_TO_SCREEN_KIND[v.kind];
+  if (!isRecord(out.released_by)) out.released_by = { id: 'care-team', display_name: 'Care team' };
+  if (out.locale !== 'en' && out.locale !== 'ar') out.locale = 'en';
+  if (!Array.isArray(out.sections) && typeof v.summary === 'string' && v.summary) {
+    out.sections = [{ heading: '', body: v.summary }];
+  }
+  return out;
+}
+
+function parseReleasedItem(input: unknown): ReleasedItem | null {
+  const v = normaliseReleasedRaw(input);
   if (!isRecord(v)) return null;
   const kind = v.kind;
   if (

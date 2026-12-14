@@ -112,10 +112,15 @@ export function useCurrentPatient() {
     staleTime: 5 * 60_000,
     queryFn: async (): Promise<CurrentPatient> => {
       const raw = (await unwrap(api.GET('/api/medx/me'))) as Record<string, unknown>;
-      if (typeof raw?.patient_id !== 'string') throw new ApiError(502, { detail: 'No patient binding in session' });
+      // MX-54 nests the patient as {patient: {id, display_name}}; the contract had them top level.
+      const nested = raw?.patient && typeof raw.patient === 'object' ? (raw.patient as Record<string, unknown>) : {};
+      const patientId = typeof raw?.patient_id === 'string' ? raw.patient_id : typeof nested.id === 'string' ? nested.id : null;
+      if (!patientId) throw new ApiError(502, { detail: 'No patient binding in session' });
+      const displayName =
+        typeof raw.display_name === 'string' ? raw.display_name : typeof nested.display_name === 'string' ? nested.display_name : undefined;
       return {
-        patient_id: raw.patient_id,
-        display_name: typeof raw.display_name === 'string' ? raw.display_name : undefined,
+        patient_id: patientId,
+        display_name: displayName,
         tenant_id: typeof raw.tenant_id === 'string' ? raw.tenant_id : undefined,
         language_preference: typeof raw.language_preference === 'string' ? raw.language_preference : undefined,
         layout_direction: raw.layout_direction === 'rtl' ? 'rtl' : raw.layout_direction === 'ltr' ? 'ltr' : undefined,

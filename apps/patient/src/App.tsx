@@ -1,5 +1,5 @@
 import { createBrowserRouter, NavLink, Outlet, RouterProvider, useLocation } from 'react-router-dom';
-import { logoSrc, NotFound, useApp, useSession } from '@medx/app-kit';
+import { logoSrc, NotFound, useApp, useCurrentPatient, useSession } from '@medx/app-kit';
 import { useTranslation } from '@medx/i18n';
 import { AppShell, type NavEntry } from '@medx/ui';
 import { demoPatient } from './features/home/demo';
@@ -25,6 +25,9 @@ function Layout() {
   const active: NavId = nav.find((n) => n.href !== '/' && pathname.startsWith(n.href))?.id ?? 'home';
   const rail = features.map((f) => f.rails?.[active]).find(Boolean);
   const signedIn = session.data?.user;
+  // The patient record bound to this session (MX-54 /me) names the patient when there is no SSO user.
+  const me = useCurrentPatient();
+  const patientName = signedIn?.display_name ?? me.data?.display_name;
   const initials = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
   return (
     <AppShell
@@ -33,8 +36,8 @@ function Layout() {
       nav={nav}
       activeId={active}
       user={
-        signedIn
-          ? { name: signedIn.display_name, initials: initials(signedIn.display_name), role: t('product.patient'), tone: 'accent' }
+        patientName
+          ? { name: patientName, initials: initials(patientName.replace(/^SYNTHETIC\s+/i, '')), role: t('product.patient'), tone: 'accent' }
           : { name: demoPatient.fullName[locale], initials: demoPatient.initials[locale], role: demoPatient.role[locale], tone: 'accent' }
       }
       renderLink={(entry, children, props) => (
