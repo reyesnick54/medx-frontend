@@ -1,0 +1,56 @@
+{
+  "synthetic": true,
+  "items": [
+    {
+      "id": "rel-hba1c-2026",
+      "kind": "result",
+      "title": "HbA1c result",
+      "released_at": "2026-12-12T14:00:00+03:00",
+      "released_by": { "id": "practitioner-riyadh-1", "display_name": "Dr. Layla Haddad" },
+      "locale": "en",
+      "sections": [
+        {
+          "heading": "What this means",
+          "body": "Your HbA1c (average blood sugar over about three months) is higher than the usual range. This is not a diagnosis — ask your care team what target is right for you."
+        }
+      ],
+      "result": {
+        "code": "4548-4",
+        "system": "LOINC",
+        "display": "HbA1c",
+        "value": "7.8",
+        "unit": "%",
+        "reference_range": "4.0–5.6",
+        "flag": "high"
+      },
+      "evidence": []
+    },
+    {
+      "id": "rel-avs-2026-1121",
+      "kind": "after_visit_summary",
+      "title": "After your video visit",
+      "released_at": "2026-11-21T12:00:00+03:00",
+      "released_by": { "id": "practitioner-riyadh-1", "display_name": "Dr. Layla Haddad" },
+      "locale": "en",
+      "sections": [{ "heading": "Summary", "body": "We reviewed your home readings and medicines. Keep logging blood pressure and glucose." }],
+      "result": null,
+      "evidence": []
+    },
+    {
+      "id": "rel-edu-hba1c",
+      "kind": "education",
+      "title": "Why your HbA1c matters, and three things that help",
+      "released_at": "2026-12-12T16:00:00+03:00",
+      "released_by": { "id": "practitioner-riyadh-1", "display_name": "Dr. Layla Haddad" },
+      "locale": "en",
+      "sections": [
+        {
+          "heading": "Plain-language guide",
+          "body": "Approved for you by Dr. Layla Haddad on 12 Dec. Written in plain language from current diabetes guidance."
+        }
+      ],
+      "result": null,
+      "evidence": [{ "id": "ada-2026", "tier": 1, "title": "ADA Standards of Care 2026", "url": null }]
+    }
+  ]
+}

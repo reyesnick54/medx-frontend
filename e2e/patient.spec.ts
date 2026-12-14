@@ -18,7 +18,7 @@ test.describe('patient app', () => {
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
     await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('صباح الخير، سارة');
-    await expect(page.getByText(/رجب/)).toBeVisible();
+    await expect(page.getByRole('paragraph').filter({ hasText: /رجب/ }).first()).toBeVisible();
     await expectAccessible(page);
   });
 

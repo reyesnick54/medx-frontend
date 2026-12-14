@@ -1,0 +1,8 @@
+{
+  "patient_id": "synthetic-patient-sara",
+  "tenant_id": "synthetic-tenant-a",
+  "synthetic": true,
+  "given_name": "Sara",
+  "language_preference": "en",
+  "layout_direction": "ltr"
+}

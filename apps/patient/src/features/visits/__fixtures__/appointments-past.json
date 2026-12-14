@@ -1,0 +1,21 @@
+{
+  "synthetic": true,
+  "items": [
+    {
+      "appointment_id": "appt-2026-1121-past",
+      "start": "2026-11-21T10:00:00+03:00",
+      "end": "2026-11-21T10:30:00+03:00",
+      "clinician": {
+        "id": "practitioner-riyadh-1",
+        "display_name": "Dr. Layla Haddad",
+        "specialty": "Endocrinology"
+      },
+      "channel": "telehealth",
+      "status": "completed",
+      "visit_id": "visit-synthetic-1121",
+      "location": null,
+      "can_cancel": false,
+      "can_join": false
+    }
+  ]
+}

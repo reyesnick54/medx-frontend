@@ -1,0 +1,9 @@
+{
+  "token": "synthetic-join-token",
+  "room_name": "medx-synthetic-visit-synthetic-1214",
+  "expires_at": 1797160000,
+  "ttl_seconds": 600,
+  "participant_identity": "synthetic-patient-sara",
+  "provider": "fake",
+  "media_url": null
+}

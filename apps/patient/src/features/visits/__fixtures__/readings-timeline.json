@@ -1,0 +1,21 @@
+{
+  "patient_id": "synthetic-patient-sara",
+  "events": [
+    {
+      "occurred_at": "2026-12-14T06:15:00+03:00",
+      "type": "patient_input_lifestyle",
+      "label": "vital_signs: blood_pressure 128/82 mmHg"
+    },
+    {
+      "occurred_at": "2026-12-14T07:00:00+03:00",
+      "type": "patient_input_lifestyle",
+      "label": "vital_signs: glucose 142 mg/dL fasting"
+    },
+    {
+      "occurred_at": "2026-12-13T18:30:00+03:00",
+      "type": "patient_input_lifestyle",
+      "label": "vital_signs: weight 78.4 kg"
+    }
+  ],
+  "synthetic": true
+}
