@@ -1,0 +1,35 @@
+{
+  "tenant_id": "synthetic-tenant-a",
+  "items": [
+    {
+      "grant_id": "bg-grant-1",
+      "tenant_id": "synthetic-tenant-a",
+      "actor_id": "dr.ahmed@synthetic",
+      "patient_id": "syn-0051177",
+      "reason": "Unconscious patient, no consent on file",
+      "created_at": "2026-12-12T23:14:00.000Z",
+      "expires_at": "2026-12-13T07:14:00.000Z",
+      "review_status": "pending"
+    },
+    {
+      "grant_id": "bg-grant-2",
+      "tenant_id": "synthetic-tenant-a",
+      "actor_id": "nurse.ibrahim@synthetic",
+      "patient_id": "syn-0027716",
+      "reason": "Medication history in emergency",
+      "created_at": "2026-12-11T03:40:00.000Z",
+      "expires_at": "2026-12-11T11:40:00.000Z",
+      "review_status": "pending"
+    },
+    {
+      "grant_id": "bg-grant-3",
+      "tenant_id": "synthetic-tenant-a",
+      "actor_id": "dr.layla@synthetic",
+      "patient_id": "syn-0039920",
+      "reason": "Covering colleague, urgent result",
+      "created_at": "2026-12-08T14:02:00.000Z",
+      "expires_at": "2026-12-08T22:02:00.000Z",
+      "review_status": "justified"
+    }
+  ]
+}

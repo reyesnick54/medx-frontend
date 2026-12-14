@@ -1,0 +1,12 @@
+{
+  "tenant_id": "synthetic-tenant-a",
+  "inactive_accounts": [
+    {
+      "user_name": "former.clinician@synthetic",
+      "external_id": "ext-former",
+      "tenant_id": "synthetic-tenant-a",
+      "last_active_at": "2025-06-01T12:00:00.000Z",
+      "groups": ["clinicians"]
+    }
+  ]
+}

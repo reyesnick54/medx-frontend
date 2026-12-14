@@ -1,0 +1,26 @@
+{
+  "tenant_id": "synthetic-tenant-a",
+  "active_grants": [
+    {
+      "user_name": "dr.ahmed@synthetic",
+      "external_id": "ext-ahmed",
+      "active": true,
+      "grant_count": 12,
+      "grant_ids": ["g-admin", "g-breakglass", "g-precision"]
+    },
+    {
+      "user_name": "nurse.ibrahim@synthetic",
+      "external_id": "ext-nurse",
+      "active": true,
+      "grant_count": 4,
+      "grant_ids": ["g-read", "g-chart"]
+    },
+    {
+      "user_name": "contractor.jones@synthetic",
+      "external_id": "ext-contractor",
+      "active": true,
+      "grant_count": 2,
+      "grant_ids": ["g-read"]
+    }
+  ]
+}

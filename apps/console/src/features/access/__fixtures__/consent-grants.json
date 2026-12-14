@@ -1,0 +1,20 @@
+{
+  "patient_id": "syn-0051177",
+  "synthetic_only": true,
+  "grants": [
+    {
+      "grant_id": "cg-1",
+      "category": "care_coordination",
+      "purpose": "treatment",
+      "status": "active",
+      "granted_at": "2026-11-01T09:00:00.000Z"
+    },
+    {
+      "grant_id": "cg-2",
+      "category": "research",
+      "purpose": "observational_study",
+      "status": "revoked",
+      "granted_at": "2026-08-15T14:30:00.000Z"
+    }
+  ]
+}

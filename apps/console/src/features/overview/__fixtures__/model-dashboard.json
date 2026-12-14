@@ -1,0 +1,42 @@
+{
+  "draft_notice": "DRAFT — clinician review required",
+  "models": [
+    {
+      "model_id": "local-clinical-v3",
+      "task_id": "summary",
+      "sample_count": 842,
+      "abstention_rate": 0.02,
+      "citation_failure_rate": 0.003,
+      "clinician_reject_rate": 0.01,
+      "latency_p95_ms": 1800,
+      "population_stability_index": 0.04,
+      "suspended": false,
+      "thresholds_breached": []
+    },
+    {
+      "model_id": "scoring-r1-r6",
+      "task_id": "route",
+      "sample_count": 390,
+      "abstention_rate": 0,
+      "citation_failure_rate": 0,
+      "clinician_reject_rate": 0,
+      "latency_p95_ms": 200,
+      "population_stability_index": 0,
+      "suspended": false,
+      "thresholds_breached": []
+    },
+    {
+      "model_id": "hosted-edu-eu",
+      "task_id": "education",
+      "sample_count": 52,
+      "abstention_rate": 0.05,
+      "citation_failure_rate": 0.02,
+      "clinician_reject_rate": 0.04,
+      "latency_p95_ms": 3100,
+      "population_stability_index": 0.11,
+      "suspended": false,
+      "thresholds_breached": ["tone_shift_watch"]
+    }
+  ],
+  "suspensions": []
+}

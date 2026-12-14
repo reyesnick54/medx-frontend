@@ -1,0 +1,19 @@
+{
+  "patient_id": "syn-0051177",
+  "entries": [
+    {
+      "accessed_at": "2026-12-14T08:10:00.000Z",
+      "actor_id": "dr.ahmed@synthetic",
+      "category": "care_coordination",
+      "purpose": "treatment",
+      "via_break_glass": false
+    },
+    {
+      "accessed_at": "2026-12-12T23:15:00.000Z",
+      "actor_id": "dr.ahmed@synthetic",
+      "category": "emergency",
+      "purpose": "break_glass_override",
+      "via_break_glass": true
+    }
+  ]
+}

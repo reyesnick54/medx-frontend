@@ -1,0 +1,16 @@
+{
+  "deployment_profile": "synthetic_demo",
+  "synthetic_only": true,
+  "inference": {
+    "execution_enabled": false,
+    "medx_inference_enabled": true
+  },
+  "knowledge_live": false,
+  "denylisted_providers": ["deepseek"],
+  "media_provider": "fake",
+  "build": {
+    "version": "2026.12.0-synthetic",
+    "commit": "abc1234"
+  },
+  "checked_at": "2026-12-14T06:00:00.000Z"
+}
