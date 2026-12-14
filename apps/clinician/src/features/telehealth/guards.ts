@@ -2,7 +2,6 @@ import { ApiError } from '@medx/app-kit';
 import type { Basis, EvidenceRef } from '@medx/clinical';
 import type { JoinToken } from '@medx/video';
 import type { Worklist, WorklistItem } from '../worklist/worklistSource';
-import visitIdMap from './__fixtures__/visit-id-map.json';
 
 export type TelehealthQueueStatus = 'waiting' | 'in_progress' | 'done';
 
@@ -266,24 +265,20 @@ export function parseJoinTokenMx54(raw: unknown): TelehealthJoinToken {
   return { token, room_name, expires_at, ttl_seconds, provider, media_url, participant_identity };
 }
 
-const visitMap = visitIdMap as Record<string, string>;
-
+/** Telehealth visit id from the worklist item (MX-54). No id → the appointment has no visit yet. */
 export function resolveVisitIdForAppointment(item: WorklistItem): string | null {
   const fromItem = (item as { visit_id?: unknown }).visit_id;
-  if (typeof fromItem === 'string' && fromItem) return fromItem;
-  return visitMap[item.appointment_id] ?? null;
+  return typeof fromItem === 'string' && fromItem ? fromItem : null;
 }
 
 export function attachVisitIds(worklist: Worklist): { worklist: Worklist; items: TelehealthWorklistItem[]; demoVisitIds: boolean } {
-  let demoVisitIds = false;
+  const demoVisitIds = false;
   const items: TelehealthWorklistItem[] = worklist.items.map((item) => {
     const fromApi = (item as { visit_id?: unknown }).visit_id;
     if (typeof fromApi === 'string' && fromApi) {
       return { ...item, visit_id: fromApi };
     }
-    const mapped = visitMap[item.appointment_id] ?? null;
-    if (mapped) demoVisitIds = true;
-    return { ...item, visit_id: mapped };
+    return { ...item, visit_id: null };
   });
   return { worklist, items, demoVisitIds };
 }

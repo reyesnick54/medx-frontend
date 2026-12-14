@@ -5,6 +5,275 @@
   "version": "4.0.0"
  },
  "paths": {
+  "/api/medical/audit/events": {
+   "get": {
+    "tags": [
+     "MEDX Audit",
+     "MEDX Audit"
+    ],
+    "summary": "Query Audit Events",
+    "operationId": "query_audit_events_api_medical_audit_events_get",
+    "parameters": [
+     {
+      "name": "domain",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Domain"
+      }
+     },
+     {
+      "name": "event",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Event"
+      }
+     },
+     {
+      "name": "actor_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Actor Id"
+      }
+     },
+     {
+      "name": "patient_ref",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Patient Ref"
+      }
+     },
+     {
+      "name": "from",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "From"
+      }
+     },
+     {
+      "name": "to",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "To"
+      }
+     },
+     {
+      "name": "cursor",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cursor"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 200,
+       "minimum": 1,
+       "default": 50,
+       "title": "Limit"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Query Audit Events Api Medical Audit Events Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/medical/compliance/evidence": {
+   "get": {
+    "tags": [
+     "MEDX Compliance",
+     "MEDX Compliance"
+    ],
+    "summary": "List Compliance Evidence",
+    "operationId": "list_compliance_evidence_api_medical_compliance_evidence_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "type": "object",
+         "title": "Response List Compliance Evidence Api Medical Compliance Evidence Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/medical/compliance/evidence/packs": {
+   "post": {
+    "tags": [
+     "MEDX Compliance",
+     "MEDX Compliance"
+    ],
+    "summary": "Create Evidence Pack",
+    "operationId": "create_evidence_pack_api_medical_compliance_evidence_packs_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/EvidencePackRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "202": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "type": "object",
+         "title": "Response Create Evidence Pack Api Medical Compliance Evidence Packs Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/medical/compliance/evidence/packs/{pack_id}/download": {
+   "get": {
+    "tags": [
+     "MEDX Compliance",
+     "MEDX Compliance"
+    ],
+    "summary": "Download Evidence Pack",
+    "operationId": "download_evidence_pack_api_medical_compliance_evidence_packs__pack_id__download_get",
+    "parameters": [
+     {
+      "name": "pack_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Pack Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/medical/ddil_sync/bundles/apply": {
    "post": {
     "tags": [
@@ -4756,6 +5025,30 @@
     }
    }
   },
+  "/api/medical/system/status": {
+   "get": {
+    "tags": [
+     "MEDX System",
+     "MEDX System"
+    ],
+    "summary": "System Status",
+    "operationId": "system_status_api_medical_system_status_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "type": "object",
+         "title": "Response System Status Api Medical System Status Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/medical/terminology/$lookup": {
    "post": {
     "tags": [
@@ -6874,6 +7167,205 @@
     }
    }
   },
+  "/api/medx/me": {
+   "get": {
+    "tags": [
+     "MEDX Healthcare",
+     "MEDX Healthcare",
+     "MEDX Patient Self-Service"
+    ],
+    "summary": "Me Profile",
+    "operationId": "me_profile_api_medx_me_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MeProfileResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/medx/me/appointments": {
+   "get": {
+    "tags": [
+     "MEDX Healthcare",
+     "MEDX Healthcare",
+     "MEDX Patient Self-Service"
+    ],
+    "summary": "Me Appointments",
+    "operationId": "me_appointments_api_medx_me_appointments_get",
+    "parameters": [
+     {
+      "name": "when",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "enum": [
+        "upcoming",
+        "past"
+       ],
+       "type": "string",
+       "default": "upcoming",
+       "title": "When"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MeAppointmentsResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/medx/me/demo/reset": {
+   "post": {
+    "tags": [
+     "MEDX Healthcare",
+     "MEDX Healthcare",
+     "MEDX Patient Self-Service"
+    ],
+    "summary": "Me Demo Reset",
+    "operationId": "me_demo_reset_api_medx_me_demo_reset_post",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "type": "object",
+         "title": "Response Me Demo Reset Api Medx Me Demo Reset Post"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/medx/me/demo/seed": {
+   "post": {
+    "tags": [
+     "MEDX Healthcare",
+     "MEDX Healthcare",
+     "MEDX Patient Self-Service"
+    ],
+    "summary": "Me Demo Seed",
+    "description": "Seed synthetic /me rows for the actor's verified patient (demo rehearsal).",
+    "operationId": "me_demo_seed_api_medx_me_demo_seed_post",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "type": "object",
+         "title": "Response Me Demo Seed Api Medx Me Demo Seed Post"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/medx/me/medications": {
+   "get": {
+    "tags": [
+     "MEDX Healthcare",
+     "MEDX Healthcare",
+     "MEDX Patient Self-Service"
+    ],
+    "summary": "Me Medications",
+    "operationId": "me_medications_api_medx_me_medications_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MeMedicationsResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/medx/me/released": {
+   "get": {
+    "tags": [
+     "MEDX Healthcare",
+     "MEDX Healthcare",
+     "MEDX Patient Self-Service"
+    ],
+    "summary": "Me Released",
+    "operationId": "me_released_api_medx_me_released_get",
+    "parameters": [
+     {
+      "name": "kind",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 64
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Kind"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MeReleasedResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/medx/military/exposure": {
    "post": {
     "tags": [
@@ -7744,6 +8236,65 @@
           }
          ],
          "title": "Response Medx Patient 360 Demo Api Medx Patient360 Demo Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/medx/patients": {
+   "get": {
+    "tags": [
+     "MEDX Healthcare",
+     "MEDX Healthcare",
+     "MEDX Patients"
+    ],
+    "summary": "Search Clinician Patients",
+    "operationId": "search_clinician_patients_api_medx_patients_get",
+    "parameters": [
+     {
+      "name": "query",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "minLength": 1,
+       "title": "Query"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 50,
+       "minimum": 1,
+       "default": 20,
+       "title": "Limit"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Search Clinician Patients Api Medx Patients Get"
         }
        }
       }
@@ -21735,6 +22286,23 @@
     ],
     "title": "EvidencePack"
    },
+   "EvidencePackRequest": {
+    "properties": {
+     "framework": {
+      "type": "string",
+      "minLength": 1,
+      "title": "Framework",
+      "examples": [
+       "HIPAA"
+      ]
+     }
+    },
+    "type": "object",
+    "required": [
+     "framework"
+    ],
+    "title": "EvidencePackRequest"
+   },
    "EvidenceSummary": {
     "properties": {
      "evidence_id": {
@@ -23378,12 +23946,6 @@
    },
    "JoinTokenRequest": {
     "properties": {
-     "participant_identity": {
-      "type": "string",
-      "maxLength": 128,
-      "minLength": 1,
-      "title": "Participant Identity"
-     },
      "ttl_seconds": {
       "type": "integer",
       "maximum": 3600,
@@ -23393,9 +23955,6 @@
      }
     },
     "type": "object",
-    "required": [
-     "participant_identity"
-    ],
     "title": "JoinTokenRequest"
    },
    "LaunchFromPetRequest": {
@@ -23851,6 +24410,393 @@
      "range_end"
     ],
     "title": "MaterializeRequest"
+   },
+   "MeAppointmentItem": {
+    "properties": {
+     "appointment_id": {
+      "type": "string",
+      "title": "Appointment Id"
+     },
+     "start": {
+      "type": "string",
+      "title": "Start"
+     },
+     "end": {
+      "type": "string",
+      "title": "End"
+     },
+     "channel": {
+      "type": "string",
+      "enum": [
+       "clinic",
+       "telehealth"
+      ],
+      "title": "Channel"
+     },
+     "reason": {
+      "type": "string",
+      "title": "Reason"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "practitioner": {
+      "$ref": "#/components/schemas/MePractitionerSummary"
+     },
+     "visit_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Visit Id"
+     },
+     "can_join": {
+      "type": "boolean",
+      "title": "Can Join",
+      "default": false
+     },
+     "join_window_notice": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Join Window Notice"
+     }
+    },
+    "type": "object",
+    "required": [
+     "appointment_id",
+     "start",
+     "end",
+     "channel",
+     "reason",
+     "status",
+     "practitioner"
+    ],
+    "title": "MeAppointmentItem"
+   },
+   "MeAppointmentsResponse": {
+    "properties": {
+     "synthetic": {
+      "type": "boolean",
+      "title": "Synthetic",
+      "default": true
+     },
+     "when": {
+      "type": "string",
+      "enum": [
+       "upcoming",
+       "past"
+      ],
+      "title": "When"
+     },
+     "draft_notice": {
+      "type": "string",
+      "title": "Draft Notice",
+      "default": "DRAFT — not a clinical decision; clinician review required"
+     },
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/MeAppointmentItem"
+      },
+      "type": "array",
+      "title": "Items"
+     }
+    },
+    "type": "object",
+    "required": [
+     "when"
+    ],
+    "title": "MeAppointmentsResponse"
+   },
+   "MeExcludedSource": {
+    "properties": {
+     "source": {
+      "type": "string",
+      "title": "Source"
+     },
+     "reason": {
+      "type": "string",
+      "title": "Reason"
+     }
+    },
+    "type": "object",
+    "required": [
+     "source",
+     "reason"
+    ],
+    "title": "MeExcludedSource"
+   },
+   "MeMedicationItem": {
+    "properties": {
+     "line_id": {
+      "type": "string",
+      "title": "Line Id"
+     },
+     "display_name": {
+      "type": "string",
+      "title": "Display Name"
+     },
+     "dose_text": {
+      "type": "string",
+      "title": "Dose Text",
+      "default": ""
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "active",
+       "stopped",
+       "draft"
+      ],
+      "title": "Status",
+      "default": "active"
+     },
+     "source": {
+      "type": "string",
+      "enum": [
+       "ehr",
+       "pharmacy",
+       "patient_reported"
+      ],
+      "title": "Source",
+      "default": "ehr"
+     },
+     "is_clinical_decision": {
+      "type": "boolean",
+      "title": "Is Clinical Decision",
+      "default": false
+     }
+    },
+    "type": "object",
+    "required": [
+     "line_id",
+     "display_name"
+    ],
+    "title": "MeMedicationItem"
+   },
+   "MeMedicationsResponse": {
+    "properties": {
+     "synthetic": {
+      "type": "boolean",
+      "title": "Synthetic",
+      "default": true
+     },
+     "draft_notice": {
+      "type": "string",
+      "title": "Draft Notice",
+      "default": "DRAFT — not a clinical decision; clinician review required"
+     },
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/MeMedicationItem"
+      },
+      "type": "array",
+      "title": "Items"
+     },
+     "unreconciled_draft_count": {
+      "type": "integer",
+      "title": "Unreconciled Draft Count",
+      "default": 0
+     }
+    },
+    "type": "object",
+    "title": "MeMedicationsResponse"
+   },
+   "MePatientSummary": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "display_name": {
+      "type": "string",
+      "title": "Display Name"
+     },
+     "mrn": {
+      "type": "string",
+      "title": "Mrn"
+     },
+     "age": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Age"
+     },
+     "sex": {
+      "type": "string",
+      "title": "Sex",
+      "default": "U"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "display_name",
+     "mrn"
+    ],
+    "title": "MePatientSummary"
+   },
+   "MePractitionerSummary": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "display_name": {
+      "type": "string",
+      "title": "Display Name"
+     },
+     "specialty": {
+      "type": "string",
+      "title": "Specialty",
+      "default": "General practice"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "display_name"
+    ],
+    "title": "MePractitionerSummary"
+   },
+   "MeProfileResponse": {
+    "properties": {
+     "synthetic": {
+      "type": "boolean",
+      "title": "Synthetic",
+      "default": true
+     },
+     "execution_enabled": {
+      "type": "boolean",
+      "title": "Execution Enabled",
+      "default": false
+     },
+     "draft_notice": {
+      "type": "string",
+      "title": "Draft Notice",
+      "default": "DRAFT — not a clinical decision; clinician review required"
+     },
+     "binding_id": {
+      "type": "string",
+      "title": "Binding Id"
+     },
+     "actor_id": {
+      "type": "string",
+      "title": "Actor Id"
+     },
+     "tenant_id": {
+      "type": "string",
+      "title": "Tenant Id"
+     },
+     "patient": {
+      "$ref": "#/components/schemas/MePatientSummary"
+     },
+     "language_preference": {
+      "type": "string",
+      "title": "Language Preference",
+      "default": "en"
+     },
+     "layout_direction": {
+      "type": "string",
+      "enum": [
+       "ltr",
+       "rtl"
+      ],
+      "title": "Layout Direction",
+      "default": "ltr"
+     }
+    },
+    "type": "object",
+    "required": [
+     "binding_id",
+     "actor_id",
+     "tenant_id",
+     "patient"
+    ],
+    "title": "MeProfileResponse"
+   },
+   "MeReleasedItem": {
+    "properties": {
+     "item_id": {
+      "type": "string",
+      "title": "Item Id"
+     },
+     "kind": {
+      "type": "string",
+      "title": "Kind"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "released_at": {
+      "type": "string",
+      "title": "Released At"
+     },
+     "locale": {
+      "type": "string",
+      "title": "Locale",
+      "default": "en"
+     },
+     "label": {
+      "type": "string",
+      "title": "Label",
+      "default": "RELEASED — clinician approved for patient view"
+     },
+     "summary": {
+      "type": "string",
+      "title": "Summary",
+      "default": ""
+     }
+    },
+    "type": "object",
+    "required": [
+     "item_id",
+     "kind",
+     "title",
+     "released_at"
+    ],
+    "title": "MeReleasedItem"
+   },
+   "MeReleasedResponse": {
+    "properties": {
+     "synthetic": {
+      "type": "boolean",
+      "title": "Synthetic",
+      "default": true
+     },
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/MeReleasedItem"
+      },
+      "type": "array",
+      "title": "Items"
+     },
+     "excluded_sources": {
+      "items": {
+       "$ref": "#/components/schemas/MeExcludedSource"
+      },
+      "type": "array",
+      "title": "Excluded Sources"
+     }
+    },
+    "type": "object",
+    "title": "MeReleasedResponse"
    },
    "MealJsonRequest": {
     "properties": {
@@ -28699,6 +29645,17 @@
       },
       "type": "array",
       "title": "Flags"
+     },
+     "visit_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Visit Id"
      }
     },
     "type": "object",

@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
 import culturalFoods from '../apps/patient/src/features/health/__fixtures__/cultural-foods.json';
+import medicationsFixture from '../apps/patient/src/features/health/__fixtures__/medications.json';
+import releasedFixture from '../apps/patient/src/features/health/__fixtures__/released.json';
 import timelineSeed from '../apps/patient/src/features/health/__fixtures__/timeline.json';
 import { expectAccessible, mockApi, setLocale } from './helpers';
 
@@ -12,6 +14,12 @@ function healthHandlers(opts?: { lifestyleFails?: boolean }) {
     'GET /api/medx/workflow/patient-companion/demo/session': {
       json: { patient_id: PATIENT_ID, synthetic: true, language_preference: 'en' },
     },
+    'GET /api/medx/me': {
+      json: { patient_id: PATIENT_ID, synthetic: true, language_preference: 'en' },
+    },
+    // Live since S3M-Core MX-54 (session-scoped; no patient id parameter).
+    'GET /api/medx/me/medications': { json: medicationsFixture },
+    'GET /api/medx/me/released': { json: releasedFixture },
     'GET /api/medx/patient-inputs/cultural-foods': { json: culturalFoods },
     'GET /api/medx/patient-inputs/timeline/:patientId': () => ({ json: timeline }),
     'POST /api/medx/patient-inputs/lifestyle': (_url: URL, req: import('@playwright/test').Request) => {
@@ -58,7 +66,7 @@ function healthHandlers(opts?: { lifestyleFails?: boolean }) {
 }
 
 test.describe('patient health — medications', () => {
-  test('shows reconciled medicine list and demo badge', async ({ page }) => {
+  test('shows the reconciled medicine list from the live endpoint', async ({ page }) => {
     await setLocale(page, 'en');
     const handlers = healthHandlers();
     const { unmatched } = await mockApi(page, handlers);
@@ -66,7 +74,7 @@ test.describe('patient health — medications', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Your medicines');
     await expect(page.getByText('Metformin')).toBeVisible();
     await expect(page.getByText(/Last checked by your care team/)).toBeVisible();
-    await expect(page.getByText('Demo data')).toBeVisible();
+    await expect(page.getByText('Demo data')).toHaveCount(0);
     expect(unmatched).toEqual([]);
     await expectAccessible(page);
   });

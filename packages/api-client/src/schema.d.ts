@@ -4,6 +4,74 @@
  */
 
 export interface paths {
+    "/api/medical/audit/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Query Audit Events */
+        get: operations["query_audit_events_api_medical_audit_events_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/medical/compliance/evidence": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Compliance Evidence */
+        get: operations["list_compliance_evidence_api_medical_compliance_evidence_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/medical/compliance/evidence/packs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create Evidence Pack */
+        post: operations["create_evidence_pack_api_medical_compliance_evidence_packs_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/medical/compliance/evidence/packs/{pack_id}/download": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Download Evidence Pack */
+        get: operations["download_evidence_pack_api_medical_compliance_evidence_packs__pack_id__download_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/medical/ddil_sync/bundles/apply": {
         parameters: {
             query?: never;
@@ -1880,6 +1948,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/medical/system/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** System Status */
+        get: operations["system_status_api_medical_system_status_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/medical/terminology/$lookup": {
         parameters: {
             query?: never;
@@ -2607,6 +2692,111 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/medx/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Me Profile */
+        get: operations["me_profile_api_medx_me_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/medx/me/appointments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Me Appointments */
+        get: operations["me_appointments_api_medx_me_appointments_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/medx/me/demo/reset": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Me Demo Reset */
+        post: operations["me_demo_reset_api_medx_me_demo_reset_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/medx/me/demo/seed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Me Demo Seed
+         * @description Seed synthetic /me rows for the actor's verified patient (demo rehearsal).
+         */
+        post: operations["me_demo_seed_api_medx_me_demo_seed_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/medx/me/medications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Me Medications */
+        get: operations["me_medications_api_medx_me_medications_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/medx/me/released": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Me Released */
+        get: operations["me_released_api_medx_me_released_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/medx/military/exposure": {
         parameters: {
             query?: never;
@@ -2922,6 +3112,23 @@ export interface paths {
         };
         /** Medx Patient 360 Demo */
         get: operations["medx_patient_360_demo_api_medx_patient360_demo_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/medx/patients": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search Clinician Patients */
+        get: operations["search_clinician_patients_api_medx_patients_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -7982,6 +8189,14 @@ export interface components {
              */
             draft_notice: string;
         };
+        /** EvidencePackRequest */
+        EvidencePackRequest: {
+            /**
+             * Framework
+             * @example HIPAA
+             */
+            framework: string;
+        };
         /** EvidenceSummary */
         EvidenceSummary: {
             /** Evidence Id */
@@ -8774,8 +8989,6 @@ export interface components {
         };
         /** JoinTokenRequest */
         JoinTokenRequest: {
-            /** Participant Identity */
-            participant_identity: string;
             /**
              * Ttl Seconds
              * @default 600
@@ -8977,6 +9190,212 @@ export interface components {
              * Format: date
              */
             range_end: string;
+        };
+        /** MeAppointmentItem */
+        MeAppointmentItem: {
+            /** Appointment Id */
+            appointment_id: string;
+            /** Start */
+            start: string;
+            /** End */
+            end: string;
+            /**
+             * Channel
+             * @enum {string}
+             */
+            channel: "clinic" | "telehealth";
+            /** Reason */
+            reason: string;
+            /** Status */
+            status: string;
+            practitioner: components["schemas"]["MePractitionerSummary"];
+            /** Visit Id */
+            visit_id?: string | null;
+            /**
+             * Can Join
+             * @default false
+             */
+            can_join: boolean;
+            /** Join Window Notice */
+            join_window_notice?: string | null;
+        };
+        /** MeAppointmentsResponse */
+        MeAppointmentsResponse: {
+            /**
+             * Synthetic
+             * @default true
+             */
+            synthetic: boolean;
+            /**
+             * When
+             * @enum {string}
+             */
+            when: "upcoming" | "past";
+            /**
+             * Draft Notice
+             * @default DRAFT — not a clinical decision; clinician review required
+             */
+            draft_notice: string;
+            /** Items */
+            items?: components["schemas"]["MeAppointmentItem"][];
+        };
+        /** MeExcludedSource */
+        MeExcludedSource: {
+            /** Source */
+            source: string;
+            /** Reason */
+            reason: string;
+        };
+        /** MeMedicationItem */
+        MeMedicationItem: {
+            /** Line Id */
+            line_id: string;
+            /** Display Name */
+            display_name: string;
+            /**
+             * Dose Text
+             * @default
+             */
+            dose_text: string;
+            /**
+             * Status
+             * @default active
+             * @enum {string}
+             */
+            status: "active" | "stopped" | "draft";
+            /**
+             * Source
+             * @default ehr
+             * @enum {string}
+             */
+            source: "ehr" | "pharmacy" | "patient_reported";
+            /**
+             * Is Clinical Decision
+             * @default false
+             */
+            is_clinical_decision: boolean;
+        };
+        /** MeMedicationsResponse */
+        MeMedicationsResponse: {
+            /**
+             * Synthetic
+             * @default true
+             */
+            synthetic: boolean;
+            /**
+             * Draft Notice
+             * @default DRAFT — not a clinical decision; clinician review required
+             */
+            draft_notice: string;
+            /** Items */
+            items?: components["schemas"]["MeMedicationItem"][];
+            /**
+             * Unreconciled Draft Count
+             * @default 0
+             */
+            unreconciled_draft_count: number;
+        };
+        /** MePatientSummary */
+        MePatientSummary: {
+            /** Id */
+            id: string;
+            /** Display Name */
+            display_name: string;
+            /** Mrn */
+            mrn: string;
+            /** Age */
+            age?: number | null;
+            /**
+             * Sex
+             * @default U
+             */
+            sex: string;
+        };
+        /** MePractitionerSummary */
+        MePractitionerSummary: {
+            /** Id */
+            id: string;
+            /** Display Name */
+            display_name: string;
+            /**
+             * Specialty
+             * @default General practice
+             */
+            specialty: string;
+        };
+        /** MeProfileResponse */
+        MeProfileResponse: {
+            /**
+             * Synthetic
+             * @default true
+             */
+            synthetic: boolean;
+            /**
+             * Execution Enabled
+             * @default false
+             */
+            execution_enabled: boolean;
+            /**
+             * Draft Notice
+             * @default DRAFT — not a clinical decision; clinician review required
+             */
+            draft_notice: string;
+            /** Binding Id */
+            binding_id: string;
+            /** Actor Id */
+            actor_id: string;
+            /** Tenant Id */
+            tenant_id: string;
+            patient: components["schemas"]["MePatientSummary"];
+            /**
+             * Language Preference
+             * @default en
+             */
+            language_preference: string;
+            /**
+             * Layout Direction
+             * @default ltr
+             * @enum {string}
+             */
+            layout_direction: "ltr" | "rtl";
+        };
+        /** MeReleasedItem */
+        MeReleasedItem: {
+            /** Item Id */
+            item_id: string;
+            /** Kind */
+            kind: string;
+            /** Title */
+            title: string;
+            /** Released At */
+            released_at: string;
+            /**
+             * Locale
+             * @default en
+             */
+            locale: string;
+            /**
+             * Label
+             * @default RELEASED — clinician approved for patient view
+             */
+            label: string;
+            /**
+             * Summary
+             * @default
+             */
+            summary: string;
+        };
+        /** MeReleasedResponse */
+        MeReleasedResponse: {
+            /**
+             * Synthetic
+             * @default true
+             */
+            synthetic: boolean;
+            /** Items */
+            items?: components["schemas"]["MeReleasedItem"][];
+            /** Excluded Sources */
+            excluded_sources?: components["schemas"]["MeExcludedSource"][];
         };
         /** MealJsonRequest */
         MealJsonRequest: {
@@ -11179,6 +11598,8 @@ export interface components {
             status: "scheduled" | "checked_in" | "in_room" | "telehealth_waiting" | "completed" | "cancelled";
             /** Flags */
             flags?: components["schemas"]["WorklistFlag"][];
+            /** Visit Id */
+            visit_id?: string | null;
         };
         /** WorklistPatient */
         WorklistPatient: {
@@ -11262,6 +11683,134 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    query_audit_events_api_medical_audit_events_get: {
+        parameters: {
+            query?: {
+                domain?: string | null;
+                event?: string | null;
+                actor_id?: string | null;
+                patient_ref?: string | null;
+                from?: string | null;
+                to?: string | null;
+                cursor?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_compliance_evidence_api_medical_compliance_evidence_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    create_evidence_pack_api_medical_compliance_evidence_packs_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EvidencePackRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    download_evidence_pack_api_medical_compliance_evidence_packs__pack_id__download_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pack_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     ddil_sync_apply_bundle_api_medical_ddil_sync_bundles_apply_post: {
         parameters: {
             query?: never;
@@ -14637,6 +15186,28 @@ export interface operations {
             };
         };
     };
+    system_status_api_medical_system_status_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
     terminology_lookup_api_medical_terminology__lookup_post: {
         parameters: {
             query?: never;
@@ -15898,6 +16469,152 @@ export interface operations {
             };
         };
     };
+    me_profile_api_medx_me_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MeProfileResponse"];
+                };
+            };
+        };
+    };
+    me_appointments_api_medx_me_appointments_get: {
+        parameters: {
+            query?: {
+                when?: "upcoming" | "past";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MeAppointmentsResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    me_demo_reset_api_medx_me_demo_reset_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    me_demo_seed_api_medx_me_demo_seed_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    me_medications_api_medx_me_medications_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MeMedicationsResponse"];
+                };
+            };
+        };
+    };
+    me_released_api_medx_me_released_get: {
+        parameters: {
+            query?: {
+                kind?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MeReleasedResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     military_record_exposure_api_medx_military_exposure_post: {
         parameters: {
             query?: never;
@@ -16491,6 +17208,40 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Patient360Response"] | components["schemas"]["RoleDeniedResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    search_clinician_patients_api_medx_patients_get: {
+        parameters: {
+            query: {
+                query: string;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
                 };
             };
             /** @description Validation Error */

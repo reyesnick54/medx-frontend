@@ -94,6 +94,7 @@ export function useRegulatoryClass(module: string): RegulatoryClass {
 /** The patient the patient app is acting for: always derived from the server-side session, never the URL. */
 export interface CurrentPatient {
   patient_id: string;
+  display_name?: string;
   tenant_id?: string;
   language_preference?: string;
   layout_direction?: 'ltr' | 'rtl';
@@ -101,9 +102,8 @@ export interface CurrentPatient {
 }
 
 /**
- * Current patient for the patient app. Today this reads the patient-companion session
- * (GET /api/medx/workflow/patient-companion/demo/session, verified patient binding).
- * S3M-Core MX-54 adds GET /api/medx/me; switching to it is a change to this one function.
+ * Current patient for the patient app, from GET /api/medx/me (S3M-Core MX-54): the verified patient
+ * binding of the signed-in session. 403 (not a patient) surfaces as an error state, never as a guess.
  */
 export function useCurrentPatient() {
   const { api } = useApp();
@@ -111,10 +111,11 @@ export function useCurrentPatient() {
     queryKey: ['patient', 'current'],
     staleTime: 5 * 60_000,
     queryFn: async (): Promise<CurrentPatient> => {
-      const raw = (await unwrap(api.GET('/api/medx/workflow/patient-companion/demo/session'))) as Record<string, unknown>;
+      const raw = (await unwrap(api.GET('/api/medx/me'))) as Record<string, unknown>;
       if (typeof raw?.patient_id !== 'string') throw new ApiError(502, { detail: 'No patient binding in session' });
       return {
         patient_id: raw.patient_id,
+        display_name: typeof raw.display_name === 'string' ? raw.display_name : undefined,
         tenant_id: typeof raw.tenant_id === 'string' ? raw.tenant_id : undefined,
         language_preference: typeof raw.language_preference === 'string' ? raw.language_preference : undefined,
         layout_direction: raw.layout_direction === 'rtl' ? 'rtl' : raw.layout_direction === 'ltr' ? 'ltr' : undefined,

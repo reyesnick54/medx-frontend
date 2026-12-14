@@ -99,5 +99,6 @@
   "state.retry": "Try again",
   "state.empty": "Nothing here yet",
   "feature.planned": "Built in Wave F1.",
-  "feature.plannedF2": "Built in Wave F2."
+  "feature.plannedF2": "Built in Wave F2.",
+  "patient.greetingPlain": "Good morning"
 }

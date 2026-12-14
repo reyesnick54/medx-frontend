@@ -195,20 +195,17 @@ export function useGrantTelehealthConsent() {
   });
 }
 
+/** Join token for a video visit. The server (MX-54) takes the identity from the session and checks the patient belongs to the visit. */
 export function useJoinToken(visitId: string) {
   const { api } = useApp();
   const patient = useCurrentPatient();
   return useMutation({
     mutationFn: async () => {
-      const patientId = patient.data?.patient_id;
-      if (!patientId) throw new Error('patient_required');
+      if (!patient.data?.patient_id) throw new Error('patient_required');
       const raw = await unwrap(
         api.POST('/api/medx/workflow/telehealth/visits/{visit_id}/join-token', {
           params: { path: { visit_id: visitId } },
-          body: {
-            participant_identity: patientId,
-            ttl_seconds: 600,
-          },
+          body: { ttl_seconds: 600 },
         }),
       );
       return parseJoinToken(raw);
