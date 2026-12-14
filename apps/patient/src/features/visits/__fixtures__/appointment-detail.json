@@ -1,0 +1,17 @@
+{
+  "appointment_id": "appt-2026-1214-0930",
+  "tenant_id": "synthetic-tenant-a",
+  "patient_id": "synthetic-patient-sara",
+  "practitioner_id": "practitioner-riyadh-1",
+  "schedule_id": "sched-demo-1",
+  "slot_id": "slot-demo-1",
+  "status": "booked",
+  "start": "2026-12-14T09:30:00+03:00",
+  "end": "2026-12-14T09:50:00+03:00",
+  "timezone": "Asia/Riyadh",
+  "visit_type": "follow_up",
+  "modality": "virtual",
+  "language": "en",
+  "interpreter_needed": false,
+  "telehealth_visit_id": "visit-synthetic-1214"
+}

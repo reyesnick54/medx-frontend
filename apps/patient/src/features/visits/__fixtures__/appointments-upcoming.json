@@ -1,0 +1,37 @@
+{
+  "synthetic": true,
+  "items": [
+    {
+      "appointment_id": "appt-2026-1214-0930",
+      "start": "2026-12-14T09:30:00+03:00",
+      "end": "2026-12-14T09:50:00+03:00",
+      "clinician": {
+        "id": "practitioner-riyadh-1",
+        "display_name": "Dr. Layla Haddad",
+        "specialty": "Endocrinology"
+      },
+      "channel": "telehealth",
+      "status": "booked",
+      "visit_id": "visit-synthetic-1214",
+      "location": null,
+      "can_cancel": true,
+      "can_join": true
+    },
+    {
+      "appointment_id": "appt-2026-1220-clinic",
+      "start": "2026-12-20T11:00:00+03:00",
+      "end": "2026-12-20T11:30:00+03:00",
+      "clinician": {
+        "id": "practitioner-riyadh-2",
+        "display_name": "Dr. Omar Nasser",
+        "specialty": "Primary care"
+      },
+      "channel": "clinic",
+      "status": "booked",
+      "visit_id": null,
+      "location": "Riyadh Clinic · Building A",
+      "can_cancel": true,
+      "can_join": false
+    }
+  ]
+}

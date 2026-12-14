@@ -1,0 +1,33 @@
+{
+  "patient_id": "synthetic-patient-sara",
+  "deliveries": [
+    {
+      "delivery_id": "del-met-am",
+      "title": "Metformin 500 mg",
+      "detail": "With breakfast",
+      "status": "completed",
+      "when_label": "Taken 08:04"
+    },
+    {
+      "delivery_id": "del-bp",
+      "title": "Blood pressure",
+      "detail": "128/82 mmHg · home cuff",
+      "status": "completed",
+      "when_label": "Logged"
+    },
+    {
+      "delivery_id": "del-lis",
+      "title": "Lisinopril 10 mg",
+      "detail": "Evening",
+      "status": "due",
+      "when_label": "20:00"
+    },
+    {
+      "delivery_id": "del-walk",
+      "title": "30-minute walk",
+      "detail": "From your care plan",
+      "status": "due",
+      "when_label": "Any time"
+    }
+  ]
+}
