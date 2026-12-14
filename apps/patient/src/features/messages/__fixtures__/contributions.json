@@ -1,0 +1,13 @@
+[
+  {
+    "contribution_id": "contrib-synth-001",
+    "contribution_type": "symptom_diary",
+    "occurred_at": "2026-12-10T14:00:00+00:00",
+    "status": "received",
+    "symptom_diary": {
+      "symptom_label": "General update",
+      "severity": 1,
+      "notes": "Felt tired after walking — resting helped."
+    }
+  }
+]
