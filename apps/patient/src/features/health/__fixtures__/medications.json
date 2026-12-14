@@ -1,0 +1,24 @@
+{
+  "synthetic": true,
+  "last_reconciled_at": "2026-11-28T10:15:00+00:00",
+  "items": [
+    {
+      "name": "Metformin",
+      "dose": "500 mg",
+      "route": "oral",
+      "frequency": "twice daily",
+      "instructions": "Take with meals",
+      "since": "2023-03-01",
+      "codes": [{ "system": "RxNorm", "code": "861007" }]
+    },
+    {
+      "name": "Lisinopril",
+      "dose": "10 mg",
+      "route": "oral",
+      "frequency": "once daily",
+      "instructions": "Take in the morning with water",
+      "since": "2024-06-15",
+      "codes": [{ "system": "RxNorm", "code": "29046" }]
+    }
+  ]
+}

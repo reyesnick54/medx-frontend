@@ -1,0 +1,8 @@
+{
+  "foods": [
+    { "id": "cf-maqluba", "name_en": "Maqluba", "name_ar": "مقلوبة" },
+    { "id": "cf-hummus", "name_en": "Hummus with olive oil", "name_ar": "حمص بزيت الزيتون" },
+    { "id": "cf-dal", "name_en": "Lentil dal", "name_ar": "دال عدس" }
+  ],
+  "synthetic": true
+}

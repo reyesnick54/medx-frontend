@@ -1,0 +1,34 @@
+{
+  "patient_id": "urn:medx:internal:patient:verified-001",
+  "synthetic": true,
+  "events": [
+    {
+      "occurred_at": "2026-12-13T08:30:00+00:00",
+      "type": "patient_input_lifestyle",
+      "label": "Blood pressure 128/82 mmHg",
+      "reference": "life-demo-001",
+      "measure": { "kind": "blood_pressure", "value": 128, "secondary": 82, "unit": "mmHg" }
+    },
+    {
+      "occurred_at": "2026-12-12T07:15:00+00:00",
+      "type": "patient_input_lifestyle",
+      "label": "Fasting glucose 142 mg/dL",
+      "reference": "life-demo-002",
+      "measure": { "kind": "blood_glucose", "value": 142, "unit": "mg/dL" }
+    },
+    {
+      "occurred_at": "2026-12-10T18:00:00+00:00",
+      "type": "patient_input_pro",
+      "label": "Symptom: tiredness (mild)",
+      "reference": "pro-demo-001",
+      "measure": { "kind": "symptom", "value": 2 }
+    },
+    {
+      "occurred_at": "2026-12-09T06:45:00+00:00",
+      "type": "patient_input_lifestyle",
+      "label": "Weight 74 kg",
+      "reference": "life-demo-003",
+      "measure": { "kind": "body_weight", "value": 74, "unit": "kg" }
+    }
+  ]
+}
