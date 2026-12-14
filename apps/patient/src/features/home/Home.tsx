@@ -18,7 +18,7 @@ import {
 } from '@medx/ui';
 import { DemoDataBadge } from '../visits/DemoDataBadge';
 import { formatAppointmentWhen } from '../visits/format';
-import { demoPatient, demoSpecialties, demoVisit } from './demo';
+import { demoSpecialties } from './demo';
 import {
   useHomeEducation,
   useHomeNextVisit,
@@ -40,10 +40,8 @@ export function PatientHome() {
   const education = useHomeEducation();
   const loc = locale === 'ar' ? 'ar' : 'en';
 
-  const name =
-    greeting.data?.givenName && locale === 'en'
-      ? greeting.data.givenName
-      : demoPatient.firstName[locale];
+  // Name from the signed-in patient (MX-54 /me); no name means a plain greeting, never a placeholder name.
+  const name = greeting.data?.givenName ?? null;
 
   const doneCount = today.data?.filter((i) => i.status === 'completed').length ?? 0;
   const todayTotal = today.data?.length ?? 0;
@@ -53,7 +51,7 @@ export function PatientHome() {
       <DemoBanner />
       <PageHeader
         overline={formatDate(new Date(), locale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
-        title={t('patient.greeting', { name })}
+        title={name ? t('patient.greeting', { name }) : t('patient.greetingPlain')}
         actions={
           <span className="mx-row" style={{ gap: 8, alignItems: 'center' }}>
             <DemoDataBadge />
@@ -226,7 +224,7 @@ export function PatientRail() {
     <>
       <SearchField label={t('patient.findPlaceholder')} placeholder={t('patient.findPlaceholder')} />
       <RailSection title={t('patient.findCare')} action={<a className="mx-sm" href="#all">{t('patient.all')}</a>}>
-        <TileGrid label={t('patient.findCare')} items={demoSpecialties.map((s) => ({ id: s.id, icon: s.icon, label: s.label[locale], href: `#${s.id}` }))} />
+        <TileGrid label={t('patient.findCare')} items={demoSpecialties.map((s) => ({ id: s.id, icon: s.icon, label: s.label[locale], href: 'visits/book' }))} />
       </RailSection>
       <RailSection title={t('patient.queue')}>
         <QueryState query={nextVisit} label={th('loadingNext')}>
@@ -241,8 +239,8 @@ export function PatientRail() {
                 <StatTiles
                   items={[
                     { label: t('patient.starts'), value: formatAppointmentWhen(visit.start, loc).split(',').pop()?.trim() ?? '—' },
-                    { label: th('visitId'), value: <bdi>{visit.visit_id ?? demoVisit.visitId}</bdi> },
-                    { label: t('patient.position'), value: `${n(demoVisit.queue.position)}/${n(demoVisit.queue.of)}` },
+                    // The API gives no queue position, so none is shown (never a made-up number).
+                    { label: th('visitId'), value: <bdi>{visit.visit_id ?? visit.appointment_id}</bdi> },
                   ]}
                 />
               </>

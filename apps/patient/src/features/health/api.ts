@@ -1,42 +1,29 @@
 import { unwrap, useApp } from '@medx/app-kit';
 
 type MedxApi = ReturnType<typeof useApp>['api'];
-import medicationsFixture from './__fixtures__/medications.json';
-import releasedFixture from './__fixtures__/released.json';
 import { parseMedications, parseReleased, parseTimeline } from './guards';
 import type { MyMedicationsResponse, MyReleasedResponse, PatientTimelineResponse } from './types';
 
-/** Set true when OpenAPI includes GET /api/medx/me/medications (MX-54). */
-const USE_LIVE_MEDICATIONS = false;
 
-/** Set true when OpenAPI includes GET /api/medx/me/released (MX-54). */
-const USE_LIVE_RELEASED = false;
-
+/** Clinician-reconciled medication list of the signed-in patient (S3M-Core MX-54). */
 export async function fetchMyMedications(api: MedxApi): Promise<MyMedicationsResponse> {
-  if (USE_LIVE_MEDICATIONS) {
-    // TODO(MX-54): return parseMedications(await unwrap(api.GET('/api/medx/me/medications')));
-    void api;
-  }
-  return parseMedications(medicationsFixture);
+  return parseMedications(await unwrap(api.GET('/api/medx/me/medications')));
 }
 
+/** Live since MX-54. */
 export function usingDemoMedications(): boolean {
-  return !USE_LIVE_MEDICATIONS;
+  return false;
 }
 
+/** Clinician-released content of the signed-in patient (MX-54). Never drafts. */
 export async function fetchMyReleased(api: MedxApi, kind?: string): Promise<MyReleasedResponse> {
-  if (USE_LIVE_RELEASED) {
-    // TODO(MX-54): return parseReleased(await unwrap(api.GET('/api/medx/me/released', { params: { query: { kind } } })));
-    void kind;
-    void api;
-  }
-  const parsed = parseReleased(releasedFixture);
-  if (!kind) return parsed;
-  return { ...parsed, items: parsed.items.filter((i) => i.kind === kind) };
+  const parsed = parseReleased(await unwrap(api.GET('/api/medx/me/released', { params: { query: kind ? { kind } : {} } })));
+  return kind ? { ...parsed, items: parsed.items.filter((i) => i.kind === kind) } : parsed;
 }
 
+/** Live since MX-54. */
 export function usingDemoReleased(): boolean {
-  return !USE_LIVE_RELEASED;
+  return false;
 }
 
 export async function fetchPatientTimeline(api: MedxApi, patientId: string): Promise<PatientTimelineResponse> {

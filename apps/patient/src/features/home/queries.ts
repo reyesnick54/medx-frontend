@@ -5,15 +5,10 @@ import { parseInAppReminders, parsePatientSessionName, parseTimelineEvents, pick
 
 export const homeKey = ['patient', 'home'] as const;
 
+/** Greeting name from the signed-in patient's display name (GET /api/medx/me via useCurrentPatient). */
 export function usePatientGreeting() {
-  const { api } = useApp();
-  return useQuery({
-    queryKey: [...homeKey, 'session-name'],
-    queryFn: async () => {
-      const raw = await unwrap(api.GET('/api/medx/workflow/patient-companion/demo/session'));
-      return parsePatientSessionName(raw);
-    },
-  });
+  const me = useCurrentPatient();
+  return { ...me, data: me.data ? parsePatientSessionName(me.data) : undefined };
 }
 
 export function useHomeNextVisit() {

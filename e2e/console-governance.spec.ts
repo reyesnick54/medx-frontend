@@ -112,7 +112,7 @@ test.describe('console governance', () => {
       await route.fulfill({ status: 200, contentType: 'application/zip', body: 'PK synthetic zip' });
     });
     await page.goto('/console/evidence');
-    await expect(page.getByText('Demo data')).toBeVisible();
+    await expect(page.getByText('Demo data')).toHaveCount(0);
     await page.getByRole('button', { name: 'Build pack' }).first().click();
     expect(packBody).toEqual({ framework: 'ISO 14971' });
     await page.getByRole('button', { name: 'Download' }).first().click();

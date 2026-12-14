@@ -4,6 +4,10 @@ export const NS = 'chart';
 
 export const strings = {
   en: {
+    searchResults: "Matching patients",
+    noMatches: "No patients match. Check the name or MRN.",
+    colPatient: "Patient",
+    colAgeSex: "Age, sex",
     overline: 'Patient chart',
     patientsTitle: 'Patients',
     patientsHint: 'Open a chart by synthetic patient ID. A full list API is not available in this wave.',
@@ -42,6 +46,10 @@ export const strings = {
     forbidden: 'Forbidden',
   },
   ar: {
+    searchResults: "المرضى المطابقون",
+    noMatches: "لا يوجد مرضى مطابقون. تحقّق من الاسم أو الرقم الطبي.",
+    colPatient: "المريض",
+    colAgeSex: "العمر والجنس",
     overline: 'ملف المريض',
     patientsTitle: 'المرضى',
     patientsHint: 'افتح ملفًا بمعرّف المريض الاصطناعي. واجهة قائمة المرضى غير متوفرة في هذه المرحلة.',

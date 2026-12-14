@@ -1,9 +1,7 @@
 import type { useApp } from '@medx/app-kit';
 
 type MedxApi = ReturnType<typeof useApp>['api'];
-import { ApiError, unwrap } from '@medx/app-kit';
-import systemStatusDemoFixture from './__fixtures__/system-status-safe.json';
-import systemStatusUnsafeFixture from './__fixtures__/system-status.json';
+import { unwrap } from '@medx/app-kit';
 
 export type DeploymentProfile = 'synthetic_demo' | 'clinical_pilot' | 'production' | string;
 
@@ -64,21 +62,11 @@ export interface SystemStatusResult {
   fromFixture: boolean;
 }
 
-/** TODO(MX-55): set to false once GET /api/medical/system/status is deployed on every target. */
-const SYSTEM_STATUS_FIXTURE_FALLBACK = true;
-
-// TODO(MX-55): path is already stable in S3M-Core; client types land with openapi pin bump.
+/**
+ * GET /api/medical/system/status (S3M-Core MX-55). Live only: the safety gates must reflect the server's
+ * real flags, so a failure is shown as a failure — never replaced by fixture values that could look safe.
+ */
 export async function fetchSystemStatus(api: MedxApi): Promise<SystemStatusResult> {
-  try {
-    const raw = await unwrap(
-      api.GET('/api/medical/system/status' as '/api/medical/identity/session'),
-    );
-    return { status: parseSystemStatus(raw), fromFixture: false };
-  } catch (e) {
-    if (SYSTEM_STATUS_FIXTURE_FALLBACK && e instanceof ApiError) {
-      const fixture = import.meta.env.MODE === 'test' ? systemStatusUnsafeFixture : systemStatusDemoFixture;
-      return { status: parseSystemStatus(fixture), fromFixture: true };
-    }
-    throw e;
-  }
+  const raw = await unwrap(api.GET('/api/medical/system/status'));
+  return { status: parseSystemStatus(raw), fromFixture: false };
 }

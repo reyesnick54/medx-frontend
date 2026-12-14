@@ -1,6 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ApiError, unwrap, useApp } from '@medx/app-kit';
-import demoPatient360Fixture from './__fixtures__/patient360.json';
 import { LEGACY_DEMO_PATIENT_ID, seedForPatientId, syntheticPatientIdFromSeed } from './seed';
 import {
   isRoleDenied,
@@ -30,7 +29,7 @@ export function usePatientSeed(patientId: string) {
 }
 
 export function usePatient360(patientId: string) {
-  const { api, demo } = useApp();
+  const { api } = useApp();
   const seed = seedForPatientId(patientId);
   return useQuery({
     queryKey: ['chart', 'patient360', patientId, seed],
@@ -57,9 +56,7 @@ export function usePatient360(patientId: string) {
         );
         return finish(raw);
       } catch (err) {
-        if (demo && patientId === LEGACY_DEMO_PATIENT_ID) {
-          return finish(demoPatient360Fixture);
-        }
+        // No fixture substitution: a failed load shows the error state, also in the demo.
         throw err;
       }
     },

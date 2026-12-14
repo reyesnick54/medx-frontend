@@ -41,6 +41,8 @@ export interface WorklistItem {
   channel: WorklistChannel;
   status: WorklistItemStatus;
   flags: WorklistFlag[];
+  /** Telehealth visit for this appointment (S3M-Core MX-54); null when none exists. */
+  visit_id: string | null;
 }
 
 export interface Worklist {
@@ -116,6 +118,7 @@ function parseWorklistItem(raw: unknown): WorklistItem | null {
     channel: channel as WorklistChannel,
     status: status as WorklistItemStatus,
     flags,
+    visit_id: typeof raw.visit_id === 'string' && raw.visit_id ? raw.visit_id : null,
   };
 }
 

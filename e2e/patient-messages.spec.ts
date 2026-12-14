@@ -13,6 +13,7 @@ const PATIENT_ID = 'patient-demo-alex';
 function patientHandlers(overrides: Record<string, { status?: number; json: unknown } | ((url: URL, req: import('@playwright/test').Request) => { status?: number; json: unknown })> = {}) {
   return {
     'GET /api/medx/workflow/patient-companion/demo/session': { json: sessionFixture },
+    'GET /api/medx/me': { json: sessionFixture },
     'GET /api/medx/workflow/patient-companion/demo/messages/inbox': { json: inboxFixture },
     'GET /api/medx/workflow/patient-companion/follow-up/home': { json: followUpHomeFixture },
     'GET /api/medx/workflow/patient-companion/demo/messages/:messageId/deliveries': { json: deliveriesFixture },

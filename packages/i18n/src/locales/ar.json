@@ -99,5 +99,6 @@
   "state.retry": "أعد المحاولة",
   "state.empty": "لا يوجد شيء بعد",
   "feature.planned": "يُبنى في المرحلة F1.",
-  "feature.plannedF2": "يُبنى في المرحلة F2."
+  "feature.plannedF2": "يُبنى في المرحلة F2.",
+  "patient.greetingPlain": "صباح الخير"
 }

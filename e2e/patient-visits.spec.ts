@@ -14,6 +14,7 @@ import { expectAccessible, mockApi, setLocale } from './helpers';
 test.use({
   permissions: ['camera', 'microphone'],
   launchOptions: {
+    ...(process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : {}),
     args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'],
   },
 });
@@ -23,6 +24,7 @@ const PATIENT_ID = patientSession.patient_id;
 function patientHandlers(overrides: Record<string, Parameters<typeof mockApi>[1][string]> = {}) {
   return {
     'GET /api/medx/workflow/patient-companion/demo/session': { json: patientSession },
+    'GET /api/medx/me': { json: patientSession },
     'GET /api/medx/me/appointments': (url: URL) => {
       const when = url.searchParams.get('when') ?? 'upcoming';
       return { json: when === 'past' ? pastFixture : upcomingFixture };
@@ -38,8 +40,9 @@ function patientHandlers(overrides: Record<string, Parameters<typeof mockApi>[1]
     'POST /api/medx/workflow/telehealth/visits/:visitId/previsit': { json: { visit_id: 'visit-synthetic-1214' } },
     'POST /api/medx/workflow/telehealth/consent/grant': { json: { status: 'granted' } },
     'POST /api/medx/workflow/telehealth/visits/:visitId/join-token': (url: URL, req: import('@playwright/test').Request) => {
+      // MX-54: identity comes from the session, so the client must not send one.
       const body = JSON.parse(req.postData() ?? '{}') as { participant_identity?: string };
-      expect(body.participant_identity).toBe(PATIENT_ID);
+      expect(body.participant_identity).toBeUndefined();
       return { json: joinTokenFixture };
     },
     ...overrides,
@@ -64,7 +67,7 @@ test.describe('patient home (visits feature)', () => {
     const { unmatched } = await mockApi(page, patientHandlers());
     await page.goto('/patient/');
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('صباح الخير، سارة');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('صباح الخير، Sara');
     await expect(page.getByRole('paragraph').filter({ hasText: /رجب/ }).first()).toBeVisible();
     expect(unmatched).toEqual([]);
     await expectAccessible(page);
