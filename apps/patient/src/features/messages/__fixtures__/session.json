@@ -1,0 +1,7 @@
+{
+  "patient_id": "patient-demo-alex",
+  "tenant_id": "synthetic-tenant-a",
+  "language_preference": "en",
+  "layout_direction": "ltr",
+  "synthetic": true
+}

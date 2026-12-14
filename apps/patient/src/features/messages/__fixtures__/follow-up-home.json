@@ -1,0 +1,20 @@
+{
+  "patient_id": "patient-demo-alex",
+  "information_requests": [
+    {
+      "request": {
+        "request_id": "req-synth-001",
+        "obligation_id": "obl-synth-001",
+        "patient_visible_wording": "Please send a photo of your blood sugar log for the last 7 days.",
+        "preferred_locale": "en",
+        "permitted_response_type": "text",
+        "due_at": "2026-12-15T09:00:00+00:00",
+        "status": "active",
+        "patient_phase": "received",
+        "can_respond": true
+      },
+      "responses": []
+    }
+  ],
+  "sharing_consents": []
+}

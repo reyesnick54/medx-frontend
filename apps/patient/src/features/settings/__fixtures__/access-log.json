@@ -1,0 +1,25 @@
+{
+  "patient_ref": "patient-demo-alex",
+  "entries": [
+    {
+      "entry_id": "log-synth-001",
+      "patient_ref": "patient-demo-alex",
+      "accessor_actor_id": "clinician-synth-coord",
+      "category": "clinical",
+      "purpose": "treatment",
+      "grant_id": "consent-synth-001",
+      "occurred_at": "2026-12-12T11:30:00+00:00",
+      "reason": "permitted_access"
+    },
+    {
+      "entry_id": "log-synth-002",
+      "patient_ref": "patient-demo-alex",
+      "accessor_actor_id": "clinician-synth-urgent",
+      "category": "clinical",
+      "purpose": "treatment",
+      "grant_id": null,
+      "occurred_at": "2026-12-11T02:15:00+00:00",
+      "reason": "break_glass_access"
+    }
+  ]
+}

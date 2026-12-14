@@ -1,0 +1,12 @@
+{
+  "message_id": "msg-synth-001",
+  "deliveries": [
+    {
+      "delivery_id": "del-synth-001",
+      "delivered_at": "2026-12-13T10:00:00+00:00",
+      "language_shown": "en",
+      "text_shown": "Your care team checked your latest labs. Nothing urgent — keep taking your medicines as planned.",
+      "used_fallback": false
+    }
+  ]
+}

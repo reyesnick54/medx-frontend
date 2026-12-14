@@ -1,0 +1,18 @@
+{
+  "patient_ref": "patient-demo-alex",
+  "synthetic_label": "SYNTHETIC — NOT FOR CLINICAL USE",
+  "grants": [
+    {
+      "grant_id": "consent-synth-001",
+      "patient_ref": "patient-demo-alex",
+      "grantee": { "type": "person", "ref": "Dr. Rivera (synthetic)" },
+      "categories": ["clinical", "labs"],
+      "purposes": ["treatment"],
+      "valid_from": "2026-01-01T00:00:00+00:00",
+      "valid_to": null,
+      "status": "active",
+      "revoked_at": null,
+      "recorded_at": "2026-01-01T00:00:00+00:00"
+    }
+  ]
+}
