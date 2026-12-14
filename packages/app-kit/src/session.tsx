@@ -90,3 +90,36 @@ export function useRegulatoryClass(module: string): RegulatoryClass {
   if (c === 'non_device_cds' || c === 'general_wellness' || c === 'administrative' || c === 'research_only') return c;
   return 'device_candidate';
 }
+
+/** The patient the patient app is acting for: always derived from the server-side session, never the URL. */
+export interface CurrentPatient {
+  patient_id: string;
+  tenant_id?: string;
+  language_preference?: string;
+  layout_direction?: 'ltr' | 'rtl';
+  synthetic: boolean;
+}
+
+/**
+ * Current patient for the patient app. Today this reads the patient-companion session
+ * (GET /api/medx/workflow/patient-companion/demo/session, verified patient binding).
+ * S3M-Core MX-54 adds GET /api/medx/me; switching to it is a change to this one function.
+ */
+export function useCurrentPatient() {
+  const { api } = useApp();
+  return useQuery({
+    queryKey: ['patient', 'current'],
+    staleTime: 5 * 60_000,
+    queryFn: async (): Promise<CurrentPatient> => {
+      const raw = (await unwrap(api.GET('/api/medx/workflow/patient-companion/demo/session'))) as Record<string, unknown>;
+      if (typeof raw?.patient_id !== 'string') throw new ApiError(502, { detail: 'No patient binding in session' });
+      return {
+        patient_id: raw.patient_id,
+        tenant_id: typeof raw.tenant_id === 'string' ? raw.tenant_id : undefined,
+        language_preference: typeof raw.language_preference === 'string' ? raw.language_preference : undefined,
+        layout_direction: raw.layout_direction === 'rtl' ? 'rtl' : raw.layout_direction === 'ltr' ? 'ltr' : undefined,
+        synthetic: raw.synthetic !== false,
+      };
+    },
+  });
+}

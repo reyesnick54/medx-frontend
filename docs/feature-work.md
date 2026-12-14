@@ -35,6 +35,7 @@ If a shared component would help, build it inside the feature folder first; prom
 ## Platform hooks (from `@medx/app-kit`)
 
 - `useSession()` — the signed-in user (`GET /api/medical/identity/session`), or `null` in the demo when nobody is signed in. Never read a patient id from the URL for the patient app's own data when the session provides it.
+- `useCurrentPatient()` — the patient the patient app acts for (`patient_id` from the server-side session binding). Patient screens use this id for every call; never take a patient id from the URL or user input.
 - `useHasCapability('…')` — capability check for showing actions; the server still enforces.
 - `useRegulatoryClass(module)` — the module's regulatory class for `RegulatoryGate` (unknown modules stay gated).
 - `@medx/video` — `DeviceCheck` and `VideoRoom` for telehealth. Do not add another video library.
