@@ -1,0 +1,9 @@
+{
+  "token": "synthetic-medx-join-token",
+  "room_name": "tenant-alpha-synthetic-visit-synth-th-001",
+  "expires_at": 1797160000,
+  "ttl_seconds": 600,
+  "participant_identity": "clin-lh-001",
+  "provider": "fake",
+  "media_url": null
+}

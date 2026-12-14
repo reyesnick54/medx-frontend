@@ -1,0 +1,20 @@
+{
+  "visit_id": "visit-synth-th-001",
+  "tenant_id": "tenant-alpha-synthetic",
+  "patient_id": "p3",
+  "clinician_id": "clin-lh-001",
+  "visit_type": "video",
+  "status": "scheduled",
+  "scheduled_at": "2026-12-13T09:10:00+03:00",
+  "evidence_twin_patient_id": "p3",
+  "pet_fact_refs": ["pet-fact-hba1c-synth", "pet-fact-ogtt-synth"],
+  "participants": [
+    { "participant_id": "clin-lh-001", "role": "clinician", "display_name": "Dr. Layla Haddad" },
+    { "participant_id": "p3", "role": "patient", "display_name": "Noura Rahman" }
+  ],
+  "room_name": "tenant-alpha-synthetic-visit-synth-th-001",
+  "recording_enabled": false,
+  "consents": { "recording_treatment": true },
+  "created_at": "2026-12-12T12:00:00Z",
+  "updated_at": "2026-12-13T08:00:00Z"
+}

@@ -1,0 +1,51 @@
+{
+  "visit_id": "visit-synth-th-001",
+  "label": "DRAFT — clinician review required",
+  "sections": [
+    {
+      "section": "subjective",
+      "statements": [
+        {
+          "text": "Patient reports stable glycemic readings on CGM with occasional post-prandial spikes.",
+          "transcript_span_ids": ["span-001"],
+          "evidence_fact_refs": []
+        }
+      ]
+    },
+    {
+      "section": "objective",
+      "statements": [
+        {
+          "text": "Reviewed synthetic HbA1c trend from Evidence Twin.",
+          "transcript_span_ids": [],
+          "evidence_fact_refs": ["pet-fact-hba1c-synth"]
+        }
+      ]
+    },
+    {
+      "section": "assessment",
+      "statements": [
+        {
+          "text": "Gestational diabetes — partially controlled on current regimen (synthetic).",
+          "transcript_span_ids": ["span-002"],
+          "evidence_fact_refs": []
+        }
+      ]
+    },
+    {
+      "section": "plan",
+      "statements": [
+        {
+          "text": "Continue nutrition counselling; schedule follow-up glucose review in two weeks.",
+          "transcript_span_ids": ["span-003"],
+          "evidence_fact_refs": []
+        }
+      ]
+    }
+  ],
+  "inference_used": false,
+  "clinician_edits": {},
+  "clinician_signed_off": false,
+  "signed_off_by": null,
+  "signed_off_at": null
+}

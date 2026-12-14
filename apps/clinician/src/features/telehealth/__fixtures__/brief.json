@@ -1,0 +1,7 @@
+{
+  "visit_id": "visit-synth-th-001",
+  "label": "DRAFT — clinician review required",
+  "summary": "34-year-old with gestational diabetes on synthetic demo profile. Review recent HbA1c trend and CGM adherence before titrating insulin.",
+  "citations": ["pet-fact-hba1c-synth"],
+  "inference_used": false
+}

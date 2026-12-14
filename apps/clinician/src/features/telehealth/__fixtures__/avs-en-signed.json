@@ -1,0 +1,10 @@
+{
+  "visit_id": "visit-synth-th-001",
+  "locale": "en",
+  "label": "DRAFT — clinician review required",
+  "summary": "After your telehealth visit\nThank you for attending today. Your clinician reviewed glucose trends and adjusted counselling goals. Contact the clinic if readings stay above target for three days.",
+  "clinician_signed_off": true,
+  "signed_off_by": "clin-lh-001",
+  "signed_off_at": "2026-12-13T10:35:00Z",
+  "released_at": null
+}
