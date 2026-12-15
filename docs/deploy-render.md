@@ -17,6 +17,22 @@ Browser ──HTTPS──> Render (TLS, medx.abraxas-eu.com)
 - **Personas.** After the access code, each app's API calls carry a synthetic fixture persona chosen from the `X-Medx-App` header: clinician → `demo-clinician`, patient → `synthetic-patient-demo`, console → `site-policy-operator`. Client-sent fixture headers are stripped. Turn this off with `MEDX_DEMO_PERSONAS=0`.
 - **API pin.** The image downloads S3M-Core at the commit in `S3M_CORE_REF` (Dockerfile build arg). Bump it to pick up API changes.
 
+## Synthetic demo cohort (services/demo-api)
+
+The gate also serves a fictional cohort so every screen is populated: four patients (Tariq Al-Hamdan, Eleni Papadaki, Robert Hale, Noura Al-Harbi) and one clinician (Dr. Adel Mansour). All are invented.
+
+| Path | What it serves |
+|---|---|
+| `/api/demo/v1/cohort`, `/patients/:id` | Patient list and full records: blood work, DNA, medicines, nutrition, lifestyle, work, sleep, fitness, wellness |
+| `/api/demo/v1/patients/:id/reported` | User-reported data (14 days) plus anything the patient app has logged since the last restart |
+| `/api/demo/v1/patients/:id/precision` | Ranked routes with weighted dimensions, patient-specific rationale, literature, synthesis picture |
+| `/api/demo/v1/interactions/*` | Drug–drug, drug–nutraceutical and drug–food checker with gene/lab alerts |
+| `/api/demo/v1/vera/*` | Vera: built-in retrieval over the record, with sources; no external AI service |
+| `/api/demo/v1/me/reported` | The patient app's log (the patient app signs in as Tariq) |
+| `/api/medx/me*`, reminders, timeline, `/api/medx/scheduling/worklist` | Answered from the cohort so the patient app and worklist show the same people |
+
+Dates are anchored to today and patient-app entries are kept in memory, so a redeploy resets them. References are real publications cited by author, title, journal and year only. Turn the cohort off with `MEDX_DEMO_DATA=0`.
+
 ## Render service settings
 
 | Setting | Value |

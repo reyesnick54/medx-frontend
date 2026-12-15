@@ -1,5 +1,10 @@
 import AxeBuilder from '@axe-core/playwright';
+import { Readable } from 'node:stream';
 import { expect, type Page } from '@playwright/test';
+// The synthetic demo data service (plain JS) answers /api/demo/v1/* in tests, exactly as on Render.
+import { createDemoApi } from '../services/demo-api/index.mjs';
+
+const demoApi = createDemoApi();
 
 export async function setLocale(page: Page, locale: 'en' | 'ar') {
   await page.addInitScript((l) => window.localStorage.setItem('medx.locale', l), locale);
@@ -17,7 +22,8 @@ type Handler = { status?: number; json: unknown } | ((url: URL, request: import(
 /**
  * Serves fixed API responses so screens are tested without a backend. Keys are "METHOD /path" with
  * optional ":param" segments, e.g. "GET /api/medical/precision/cases/:caseId/clinician".
- * Any unmatched /api call returns 501 and is recorded, so a test can assert none happened.
+ * /api/demo/v1/* falls through to the real synthetic demo service. Any other unmatched /api call
+ * returns 501 and is recorded, so a test can assert none happened.
  */
 export async function mockApi(page: Page, handlers: Record<string, Handler>): Promise<{ unmatched: string[] }> {
   const unmatched: string[] = [];
@@ -37,6 +43,17 @@ export async function mockApi(page: Page, handlers: Record<string, Handler>): Pr
     const req = route.request();
     const url = new URL(req.url());
     const hit = compiled.find((c) => c.method === req.method() && c.re.test(url.pathname));
+    if (!hit && url.pathname.startsWith('/api/demo/v1/')) {
+      const body = req.postData();
+      const fake = Object.assign(Readable.from(body ? [Buffer.from(body)] : []), { method: req.method() });
+      let status = 501;
+      let payload: unknown = { detail: 'not mocked' };
+      await demoApi.handle(fake, url, (s: number, b: unknown) => {
+        status = s;
+        payload = b;
+      });
+      return route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(payload) });
+    }
     if (!hit) {
       unmatched.push(`${req.method()} ${url.pathname}`);
       return route.fulfill({ status: 501, contentType: 'application/json', body: JSON.stringify({ detail: 'not mocked' }) });

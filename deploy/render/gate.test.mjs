@@ -5,7 +5,7 @@ import { createServer } from 'node:http';
 import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { COOKIE, codeMatches, createGate, issueToken, loadConfig, personaFor, safeNext, verifyToken } from './gate.mjs';
+import { COOKIE, codeMatches, createGate, issueToken, loadConfig, loadDemoApi, personaFor, safeNext, verifyToken } from './gate.mjs';
 
 const CODE = 'test-code-not-real';
 let api;
@@ -40,7 +40,7 @@ before(async () => {
     MEDX_GATE_MAX_FAILURES: '3',
     MEDX_GATE_FAILURE_DELAY_MS: '0',
   });
-  gate = createGate(cfg);
+  gate = createGate(cfg, { demoApi: await loadDemoApi(cfg) });
   await new Promise((r) => gate.listen(0, '127.0.0.1', r));
   base = `http://127.0.0.1:${gate.address().port}`;
 });
@@ -131,7 +131,7 @@ test('API proxy injects persona by app, strips client fixture headers and the ga
     [{}, 'demo-clinician'],
   ];
   for (const [extra, persona] of cases) {
-    const res = await fetch(`${base}/api/medx/me?x=1`, {
+    const res = await fetch(`${base}/api/medx/patients?x=1`, {
       headers: {
         cookie: `${cookie}; medx_session=abc`,
         ...extra,
@@ -142,7 +142,7 @@ test('API proxy injects persona by app, strips client fixture headers and the ga
     assert.equal(res.status, 200);
     assert.equal(res.headers.get('x-powered-by'), null);
     const hit = seen.at(-1);
-    assert.equal(hit.url, '/api/medx/me?x=1');
+    assert.equal(hit.url, '/api/medx/patients?x=1');
     assert.equal(hit.headers['x-medx-fixture-actor'], persona);
     assert.equal(hit.headers['x-medx-fixture-token'], 'medx-synthetic-fixture-v1');
     assert.equal(hit.headers.cookie, 'medx_session=abc');
@@ -195,4 +195,20 @@ test('gate fails closed when the access code is not configured', async () => {
   assert.equal(res.status, 401);
   assert.equal((await fetch(`${b}/api/x`)).status, 401);
   g.close();
+});
+
+test('synthetic cohort paths are served by the demo service behind the gate', async () => {
+  assert.equal((await fetch(`${base}/api/demo/v1/cohort`)).status, 401, 'needs the access code');
+  const cookie = await sessionCookie();
+  seen = [];
+  const res = await fetch(`${base}/api/demo/v1/cohort`, { headers: { cookie } });
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.equal(body.patients.length, 4);
+  const wl = await fetch(`${base}/api/medx/scheduling/worklist`, { headers: { cookie } });
+  assert.equal((await wl.json()).clinician.display_name, 'Dr. Adel Mansour');
+  assert.equal(seen.length, 0, 'demo paths never reach the S3M-Core upstream');
+  const other = await fetch(`${base}/api/medical/system/status`, { headers: { cookie } });
+  assert.equal(other.status, 200);
+  assert.equal(seen.at(-1).url, '/api/medical/system/status', 'other API paths still proxy');
 });

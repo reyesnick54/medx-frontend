@@ -37,7 +37,7 @@ test.describe('clinician precision engine', () => {
       },
     });
 
-    await page.goto('/precision');
+    await page.goto('/precision/engine');
     await expect(page).toHaveURL(`/precision/${CASE_ID}`);
     await expect(page.getByRole('button', { name: 'Rosuvastatin 5 mg + enhanced monitoring' })).toBeVisible();
     await expect(page.getByText('DO NOT USE')).toBeVisible();

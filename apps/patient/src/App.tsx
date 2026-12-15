@@ -19,6 +19,7 @@ function Layout() {
     { id: 'results', label: t('pnav.results'), icon: 'flask', href: '/results' },
     { id: 'care-plan', label: t('pnav.carePlan'), icon: 'file', href: '/care-plan' },
     { id: 'readings', label: t('pnav.readings'), icon: 'activity', href: '/readings' },
+    { id: 'log', label: t('pnav.log'), icon: 'book', href: '/log' },
     { id: 'support', label: t('pnav.support'), icon: 'help', href: '/support' },
     { id: 'settings', label: t('pnav.settings'), icon: 'settings', href: '/settings' },
   ];

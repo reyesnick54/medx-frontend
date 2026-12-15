@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useParams, useSearchParams } from 'react-router-dom';
+import { isCohortPatientId } from '@medx/cohort';
 import { QueryState } from '@medx/app-kit';
 import { useTranslation } from '@medx/i18n';
 import { Tabs } from '@medx/ui';
@@ -10,6 +11,7 @@ import { ChartErrorState, ForbiddenState } from './ChartStates';
 import { PatientHero } from './PatientHero';
 import { PatientsPage } from './PatientsPage';
 import { SummaryTab } from './SummaryTab';
+import { CohortChart, CohortPatientsPage } from '../cohort';
 import { PatientMismatchError, RoleDeniedError, usePatient360, usePatientSeed } from './hooks';
 import { NS } from './strings';
 import './strings';
@@ -21,7 +23,7 @@ function isTabId(v: string | null): v is TabId {
   return TAB_IDS.includes(v as TabId);
 }
 
-/** Owner: F1 chart agent. Routes: /patients and /patients/:patientId. */
+/** Live S3M-Core chart for seed patients. Routes: /patients (cohort), /patients/search, /patients/:patientId. */
 function ChartPage() {
   const { patientId = '' } = useParams();
   const { t } = useTranslation(NS);
@@ -85,10 +87,17 @@ function ChartPage() {
   );
 }
 
+/** Synthetic-cohort patients get the full demo record; S3M-Core seed patients keep the live chart. */
+function PatientRoute() {
+  const { patientId } = useParams();
+  return isCohortPatientId(patientId) ? <CohortChart /> : <ChartPage />;
+}
+
 export const chartFeature: ClinicianFeature = {
   id: 'chart',
   routes: [
-    { path: 'patients', element: <PatientsPage /> },
-    { path: 'patients/:patientId', element: <ChartPage /> },
+    { path: 'patients', element: <CohortPatientsPage /> },
+    { path: 'patients/search', element: <PatientsPage /> },
+    { path: 'patients/:patientId', element: <PatientRoute /> },
   ],
 };

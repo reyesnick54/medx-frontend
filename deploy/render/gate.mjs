@@ -6,6 +6,7 @@
 //   - proxies /api/ to the S3M-Core API, which listens on localhost only
 //   - in synthetic demo mode, attaches a synthetic fixture persona to each API call,
 //     chosen from the X-Medx-App header the web apps send (falls back to Referer)
+//   - serves the synthetic demo cohort (services/demo-api) for the paths it owns
 //
 // No dependencies beyond Node 22. The access code is read from the environment
 // (MEDX_ACCESS_CODE) and is never stored in this repository.
@@ -37,6 +38,8 @@ export function loadConfig(env = process.env) {
       patient: env.MEDX_PERSONA_PATIENT || 'synthetic-patient-demo',
       console: env.MEDX_PERSONA_CONSOLE || 'site-policy-operator',
     },
+    demoData: !['0', 'false', 'no'].includes(String(env.MEDX_DEMO_DATA || '1').toLowerCase()),
+    demoApiModule: env.MEDX_DEMO_API_MODULE || new URL('../../services/demo-api/index.mjs', import.meta.url).href,
     maxFailures: Number(env.MEDX_GATE_MAX_FAILURES || 10),
     failureWindowMs: Number(env.MEDX_GATE_FAILURE_WINDOW_MIN || 15) * 60_000,
     failureDelayMs: Number(env.MEDX_GATE_FAILURE_DELAY_MS ?? 400),
@@ -225,7 +228,19 @@ function readBody(req, limit = 4096) {
 
 // ---------- server ----------
 
-export function createGate(cfg = loadConfig()) {
+/** Loads the synthetic demo data service when enabled (fails soft: the gate still serves without it). */
+export async function loadDemoApi(cfg) {
+  if (!cfg.demoData) return null;
+  try {
+    const mod = await import(cfg.demoApiModule);
+    return mod.createDemoApi();
+  } catch (err) {
+    console.error('[gate] demo data service unavailable:', err && err.message);
+    return null;
+  }
+}
+
+export function createGate(cfg = loadConfig(), { demoApi = null } = {}) {
   const templates = loadTemplates(cfg);
   const limiter = createLimiter(cfg);
   const base = securityHeaders(cfg);
@@ -420,6 +435,10 @@ export function createGate(cfg = loadConfig()) {
         return send(res, 200, templates.portal, { 'Content-Type': MIME['.html'] });
       }
 
+      if (demoApi && demoApi.owns(p)) {
+        await demoApi.handle(req, url, (status, body) => send(res, status, JSON.stringify(body), { 'Content-Type': MIME['.json'] }));
+        return;
+      }
       if (p.startsWith('/api/') || p === '/api') return proxyApi(req, res, url);
 
       if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, '');
@@ -451,7 +470,9 @@ export function createGate(cfg = loadConfig()) {
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const cfg = loadConfig();
-  const server = createGate(cfg);
+  const demoApi = await loadDemoApi(cfg);
+  if (demoApi) console.log('[gate] synthetic demo cohort enabled');
+  const server = createGate(cfg, { demoApi });
   server.headersTimeout = 30_000;
   server.requestTimeout = 130_000;
   server.listen(cfg.port, cfg.host, () => {

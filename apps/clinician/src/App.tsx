@@ -4,12 +4,15 @@ import { useTranslation } from '@medx/i18n';
 import { AppShell, type NavEntry } from '@medx/ui';
 import { demoClinician } from './features/worklist/demo';
 import { features } from './features/registry';
+import { useClinicianSettings } from './features/settings';
+import { VeraDock } from './features/vera';
 import type { NavId } from './features/types';
 
 function Layout() {
   const { t } = useTranslation();
   const { pathname } = useLocation();
   const session = useSession();
+  const settings = useClinicianSettings();
   const signedIn = session.data?.user;
   const initials = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
   const nav: (NavEntry & { id: NavId })[] = [
@@ -17,6 +20,7 @@ function Layout() {
     { id: 'patients', label: t('cnav.patients'), icon: 'users', href: '/patients' },
     { id: 'approvals', label: t('cnav.approvals'), icon: 'inbox', href: '/approvals', count: 5 },
     { id: 'precision', label: t('cnav.precision'), icon: 'dna', href: '/precision' },
+    { id: 'vera', label: t('cnav.vera'), icon: 'sparkle', href: '/vera' },
     { id: 'orders', label: t('cnav.orders'), icon: 'file', href: '/orders' },
     { id: 'telehealth', label: t('cnav.telehealth'), icon: 'video', href: '/telehealth' },
     { id: 'messages', label: t('cnav.messages'), icon: 'message', href: '/messages', count: 3 },
@@ -43,6 +47,7 @@ function Layout() {
       navLabel={t('nav.main')}
     >
       <Outlet />
+      {settings.veraDock ? <VeraDock /> : null}
     </AppShell>
   );
 }

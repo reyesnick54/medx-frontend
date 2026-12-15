@@ -30,7 +30,7 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - name: Render access gate tests
-        run: node --test deploy/render/gate.test.mjs
+        run: node --test deploy/render/gate.test.mjs services/demo-api/demo-api.test.mjs
 
   e2e:
     name: Build, end-to-end and accessibility (axe, WCAG 2.2 AA)
