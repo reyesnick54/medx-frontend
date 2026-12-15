@@ -1,2 +1,2 @@
-// Synthetic clinician shell user (App.tsx still imports this for nav avatar until identity API is wired).
-export const demoClinician = { name: 'Dr. Layla Haddad', short: 'Dr. Haddad', initials: 'LH', role: 'Endocrinology' };
+// Synthetic clinician shell user (fictional). Used for the nav avatar until the identity API is wired.
+export const demoClinician = { name: 'Dr. Adel Mansour', short: 'Dr. Mansour', initials: 'AM', role: 'Internal Medicine · Precision Health' };

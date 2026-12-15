@@ -3,6 +3,7 @@
 #   - the three web apps, built from this repo
 #   - the S3M-Core MEDX API (pinned commit), on localhost only
 #   - deploy/render/gate.mjs in front: access code, static files, /api proxy
+#   - services/demo-api: the synthetic demo cohort (fictional patients), served by the gate
 # The access code is supplied at runtime as MEDX_ACCESS_CODE (Render secret). Never bake it in.
 
 ARG S3M_CORE_REF=6ea9af3fa4d360cdfd251fcf8ce21c17736c89df
@@ -23,6 +24,7 @@ COPY packages/api-client/package.json packages/api-client/
 COPY packages/i18n/package.json packages/i18n/
 COPY packages/app-kit/package.json packages/app-kit/
 COPY packages/video/package.json packages/video/
+COPY packages/cohort/package.json packages/cohort/
 RUN pnpm install --frozen-lockfile
 COPY . .
 ENV VITE_MEDX_DEMO=true
@@ -51,6 +53,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PORT=10000 \
     MEDX_STATIC_DIR=/opt/medx/dist \
     MEDX_GATE_PUBLIC_DIR=/opt/medx/gate/public \
+    MEDX_DEMO_API_MODULE=/opt/medx/services/demo-api/index.mjs \
     S3M_MEDX_DEPLOYMENT_PROFILE=synthetic_demo
 COPY --from=node /usr/local/bin/node /usr/local/bin/node
 COPY deploy/render/requirements-api.txt /tmp/requirements-api.txt
@@ -61,6 +64,7 @@ COPY --from=core --chown=10001:10001 /src/ /opt/s3m/
 COPY --from=web /app/dist/ /opt/medx/dist/
 COPY deploy/render/gate.mjs /opt/medx/gate/gate.mjs
 COPY deploy/render/public/ /opt/medx/gate/public/
+COPY services/demo-api/ /opt/medx/services/demo-api/
 COPY --chmod=0755 deploy/render/start.sh /opt/medx/start.sh
 USER medx
 WORKDIR /opt/s3m

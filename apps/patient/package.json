@@ -12,6 +12,7 @@
   "dependencies": {
     "@medx/app-kit": "workspace:*",
     "@medx/clinical": "workspace:*",
+    "@medx/cohort": "workspace:*",
     "@medx/i18n": "workspace:*",
     "@medx/ui": "workspace:*",
     "@medx/video": "workspace:*",

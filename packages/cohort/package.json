@@ -1,0 +1,15 @@
+{
+  "name": "@medx/cohort",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "typecheck": "tsc --noEmit -p ." },
+  "dependencies": {
+    "@medx/api-client": "workspace:*",
+    "@medx/app-kit": "workspace:*",
+    "@tanstack/react-query": "^5.80.0"
+  },
+  "peerDependencies": { "react": "^18.3.1" },
+  "devDependencies": { "react": "^18.3.1" }
+}
