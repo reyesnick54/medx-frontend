@@ -2,7 +2,7 @@
 //
 // Serves the fictional demo cohort to the web apps behind the access gate:
 //   /api/demo/v1/*                     cohort, patient records, user-reported data, precision engine,
-//                                      interaction checker, Vera, and the patient app's own log
+//                                      interaction checker, Cindy, and the patient app's own log
 //   /api/medx/me, /me/*, reminders, timeline, scheduling worklist
 //                                      answered from the cohort so every screen shows the same people
 // Patient-app submissions are kept in memory and reset when the service restarts.
@@ -11,7 +11,7 @@
 import { CLINICIAN, PATIENT_APP_PATIENT_ID, buildCohort, patientSummary } from './cohort/index.mjs';
 import { agentCatalog, checkInteractions } from './interactions.mjs';
 import { references, resolveReferences } from './references.mjs';
-import { askVera, suggestionsFor } from './vera.mjs';
+import { askCindy, suggestionsFor } from './cindy.mjs';
 
 export const REPORT_CATEGORIES = ['food', 'sleep', 'fitness', 'wellness', 'lifestyle', 'work', 'symptom', 'vitals'];
 const MAX_SUBMISSIONS_PER_PATIENT = 300;
@@ -158,14 +158,14 @@ export function createDemoApi({ now = () => new Date() } = {}) {
       return checkInteractions(p, { add: list(body.add), exclude: list(body.exclude) });
     }],
     ['GET', /^\/api\/demo\/v1\/references$/, () => ({ references: Object.values(references) })],
-    ['POST', /^\/api\/demo\/v1\/vera\/ask$/, async (_m, { req }) => {
+    ['POST', /^\/api\/demo\/v1\/cindy\/ask$/, async (_m, { req }) => {
       const body = await readJson(req);
       const pid = typeof body.patient_id === 'string' && current().byId.has(body.patient_id) ? body.patient_id : null;
       const c = current();
       const view = { ...c, patients: c.patients.map(withLive), byId: new Map(c.patients.map((p) => [p.id, withLive(p)])) };
-      return { reply: askVera(view, { message: String(body.message ?? ''), patient_id: pid }), synthetic: true };
+      return { reply: askCindy(view, { message: String(body.message ?? ''), patient_id: pid }), synthetic: true };
     }],
-    ['GET', /^\/api\/demo\/v1\/vera\/suggestions$/, (_m, { url }) => {
+    ['GET', /^\/api\/demo\/v1\/cindy\/suggestions$/, (_m, { url }) => {
       const pid = url.searchParams.get('patient_id');
       return { suggestions: suggestionsFor(pid ? current().byId.get(pid) ?? null : null) };
     }],

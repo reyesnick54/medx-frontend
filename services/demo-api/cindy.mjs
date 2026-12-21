@@ -1,4 +1,4 @@
-// Vera — the MEDX clinician assistant (demo). Built-in retrieval: answers are assembled from the
+// Cindy — the MEDX clinician assistant (demo). Built-in retrieval: answers are assembled from the
 // synthetic patient record with sources, never generated freely. No external AI service is called.
 
 import { agentCatalog, agents, checkInteractions, patientAgentIds } from './interactions.mjs';
@@ -301,7 +301,7 @@ export function suggestionsFor(patient) {
  * @param {{ patients: any[], byId: Map<string, any> }} cohort
  * @param {{ message: string, patient_id?: string|null }} input
  */
-export function askVera(cohort, { message, patient_id = null }) {
+export function askCindy(cohort, { message, patient_id = null }) {
   const text = String(message ?? '').slice(0, 1000).trim();
   if (!text) return { text: 'Ask me about a patient, their plan, results or interactions.', sources: [], suggestions: suggestionsFor(null), patient_id, intents: [], disclaimer: DISCLAIMER };
   const named = findPatient(cohort, text);

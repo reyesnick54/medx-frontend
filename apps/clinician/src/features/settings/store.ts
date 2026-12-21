@@ -15,10 +15,10 @@ export interface ClinicianSettings {
   ixThreshold: 'major' | 'moderate' | 'minor';
   ixFoods: boolean;
   ixPatientReported: boolean;
-  veraDetail: 'brief' | 'standard' | 'detailed';
-  veraSources: boolean;
-  veraDock: boolean;
-  veraContext: 'follow' | 'all';
+  cindyDetail: 'brief' | 'standard' | 'detailed';
+  cindySources: boolean;
+  cindyDock: boolean;
+  cindyContext: 'follow' | 'all';
   notifyCritical: 'inapp' | 'inapp_sms';
   notifyPatientApp: 'realtime' | 'daily' | 'off';
   notifyPreClinic: boolean;
@@ -43,10 +43,10 @@ export const DEFAULT_SETTINGS: ClinicianSettings = {
   ixThreshold: 'minor',
   ixFoods: true,
   ixPatientReported: true,
-  veraDetail: 'standard',
-  veraSources: true,
-  veraDock: true,
-  veraContext: 'follow',
+  cindyDetail: 'standard',
+  cindySources: true,
+  cindyDock: true,
+  cindyContext: 'follow',
   notifyCritical: 'inapp_sms',
   notifyPatientApp: 'daily',
   notifyPreClinic: true,

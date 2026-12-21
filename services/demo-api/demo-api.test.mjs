@@ -6,7 +6,7 @@ import { createDemoApi, validateSubmission } from './index.mjs';
 import { buildCohort, scoreRoute } from './cohort/index.mjs';
 import { agents, checkInteractions } from './interactions.mjs';
 import { references } from './references.mjs';
-import { askVera } from './vera.mjs';
+import { askCindy } from './cindy.mjs';
 
 const NOW = new Date('2026-12-15T12:00:00Z');
 const cohort = buildCohort(NOW);
@@ -76,8 +76,8 @@ test('interactions: key pairs and patient-specific alerts', () => {
   assert.ok(noura.pairs.every((x, i, all) => i === 0 || ['major', 'moderate', 'minor'].indexOf(all[i - 1].severity) <= ['major', 'moderate', 'minor'].indexOf(x.severity)), 'sorted by severity');
 });
 
-test('Vera: grounded answers with sources and patient resolution', () => {
-  const ask = (message, patient_id = null) => askVera(cohort, { message, patient_id });
+test('Cindy: grounded answers with sources and patient resolution', () => {
+  const ask = (message, patient_id = null) => askCindy(cohort, { message, patient_id });
   const r1 = ask('Can Eleni take St John’s wort?');
   assert.equal(r1.patient_id, 'p-eleni');
   assert.match(r1.text, /MAJOR/);
@@ -129,8 +129,8 @@ test('service: routes, overrides, submissions and validation', async () => {
   const tl = await call(api, 'GET', '/api/medx/patient-inputs/timeline/p-tariq');
   assert.ok(tl.payload.events.some((e) => e.label === 'vital_signs: blood_pressure 132/84 mmHg'));
 
-  const vera = await call(api, 'POST', '/api/demo/v1/vera/ask', { message: 'Show the user-reported data', patient_id: 'p-tariq' });
-  assert.match(vera.payload.reply.text, /7\.5 h sleep/, 'Vera sees live patient-app entries');
+  const cindy = await call(api, 'POST', '/api/demo/v1/cindy/ask', { message: 'Show the user-reported data', patient_id: 'p-tariq' });
+  assert.match(cindy.payload.reply.text, /7\.5 h sleep/, 'Cindy sees live patient-app entries');
 });
 
 test('validateSubmission strips unknown and oversized values', () => {

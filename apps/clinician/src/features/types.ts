@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import type { RouteObject } from 'react-router-dom';
 
 /** Nav destinations of the clinician app (the nav itself lives in App.tsx). */
-export type NavId = 'worklist' | 'patients' | 'approvals' | 'precision' | 'vera' | 'orders' | 'telehealth' | 'messages' | 'followups' | 'settings';
+export type NavId = 'worklist' | 'patients' | 'approvals' | 'precision' | 'cindy' | 'orders' | 'telehealth' | 'messages' | 'followups' | 'settings';
 
 /**
  * One feature = one folder under features/. A feature owns its routes, its rail content and its strings.

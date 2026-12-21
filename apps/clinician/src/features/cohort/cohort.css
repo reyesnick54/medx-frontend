@@ -1,4 +1,4 @@
-/* Shared styles for the synthetic-cohort screens (patients, reported data, precision, Vera). Tokens from @medx/tokens. */
+/* Shared styles for the synthetic-cohort screens (patients, reported data, precision, Cindy). Tokens from @medx/tokens. */
 .cx-switcher { display: flex; gap: var(--space-2); flex-wrap: wrap; }
 .cx-switch { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 6px var(--space-3) 6px 6px; border-radius: var(--radius-full); border: 1px solid var(--line); background: var(--surface-card); color: var(--ink); font: inherit; font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer; }
 .cx-switch small { display: block; font-weight: 500; font-size: 11px; color: var(--ink-muted); line-height: 14px; }

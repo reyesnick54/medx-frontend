@@ -27,7 +27,7 @@ The gate also serves a fictional cohort so every screen is populated: four patie
 | `/api/demo/v1/patients/:id/reported` | User-reported data (14 days) plus anything the patient app has logged since the last restart |
 | `/api/demo/v1/patients/:id/precision` | Ranked routes with weighted dimensions, patient-specific rationale, literature, synthesis picture |
 | `/api/demo/v1/interactions/*` | Drug–drug, drug–nutraceutical and drug–food checker with gene/lab alerts |
-| `/api/demo/v1/vera/*` | Vera: built-in retrieval over the record, with sources; no external AI service |
+| `/api/demo/v1/cindy/*` | Cindy: built-in retrieval over the record, with sources; no external AI service |
 | `/api/demo/v1/me/reported` | The patient app's log (the patient app signs in as Tariq) |
 | `/api/medx/me*`, reminders, timeline, `/api/medx/scheduling/worklist` | Answered from the cohort so the patient app and worklist show the same people |
 
