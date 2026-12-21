@@ -125,18 +125,18 @@ export function SettingsPage() {
             {sw('ixFoods', t('ixFoods'))}
             {sw('ixPatientReported', t('ixPatientReported'))}
           </Card>
-          <Card title={t('vera')}>
-            {sel('veraDetail', t('veraDetail'), [
-              ['brief', t('veraBrief')],
-              ['standard', t('veraStandard')],
-              ['detailed', t('veraDetailed')],
+          <Card title={t('cindy')}>
+            {sel('cindyDetail', t('cindyDetail'), [
+              ['brief', t('cindyBrief')],
+              ['standard', t('cindyStandard')],
+              ['detailed', t('cindyDetailed')],
             ])}
-            {sel('veraContext', t('veraContext'), [
-              ['follow', t('veraFollow')],
-              ['all', t('veraAll')],
+            {sel('cindyContext', t('cindyContext'), [
+              ['follow', t('cindyFollow')],
+              ['all', t('cindyAll')],
             ])}
-            {sw('veraSources', t('veraSources'))}
-            {sw('veraDock', t('veraDock'))}
+            {sw('cindySources', t('cindySources'))}
+            {sw('cindyDock', t('cindyDock'))}
           </Card>
         </div>
         <div className="cx-stack">

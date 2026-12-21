@@ -193,8 +193,8 @@ function RouteDetail({ route, sources, patientName, patientId, onClose }: { rout
       </div>
 
       <div className="mx-row" style={{ flexWrap: 'wrap', gap: 8 }}>
-        <Link className="mx-btn mx-btn--sm" to={`/vera?patient=${patientId}&q=${encodeURIComponent(`Why is ${route.name.split(/[(:;]/)[0]?.trim()} ranked #${route.rank}?`)}`}>
-          <Icon name="sparkle" /> {t('askVeraRoute')}
+        <Link className="mx-btn mx-btn--sm" to={`/cindy?patient=${patientId}&q=${encodeURIComponent(`Why is ${route.name.split(/[(:;]/)[0]?.trim()} ranked #${route.rank}?`)}`}>
+          <Icon name="sparkle" /> {t('askCindyRoute')}
         </Link>
       </div>
       <p className="mx-caption mx-muted" style={{ margin: 0 }}>

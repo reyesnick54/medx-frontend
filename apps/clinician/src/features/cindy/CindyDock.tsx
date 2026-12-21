@@ -4,7 +4,7 @@ import { isCohortPatientId, useCohort } from '@medx/cohort';
 import { useTranslation } from '@medx/i18n';
 import { IconButton } from '@medx/ui';
 import { useDockOpen } from './store';
-import { VeraConversation } from './VeraConversation';
+import { CindyConversation } from './CindyConversation';
 import { NS } from './strings';
 
 /** Patient in view on the current route (chart or precision workspace), if any. */
@@ -18,7 +18,7 @@ function useRoutePatient(): string | null {
 }
 
 /** Minimisable bottom bar that opens a messaging-style window, available on every clinician page. */
-export function VeraDock() {
+export function CindyDock() {
   const { t } = useTranslation(NS);
   const { pathname } = useLocation();
   const [open, setOpen] = useDockOpen();
@@ -28,7 +28,7 @@ export function VeraDock() {
 
   useEffect(() => setContext(routePatient), [routePatient]);
 
-  if (pathname.startsWith('/vera')) return null;
+  if (pathname.startsWith('/cindy')) return null;
   const name = cohort.data?.patients.find((p) => p.id === context)?.display_name;
 
   if (!open) {
@@ -36,7 +36,7 @@ export function VeraDock() {
       <div className="vx-dock">
         <button type="button" className="vx-dock-bar" onClick={() => setOpen(true)}>
           <span className="vx-avatar vx-avatar--lg" aria-hidden="true">
-            V
+            C
           </span>
           <b>{t('name')}</b>
           <span>{name ? t('contextPatient', { name }) : t('tagline')}</span>
@@ -50,15 +50,15 @@ export function VeraDock() {
       <section className="vx-panel" aria-label={t('name')} role="dialog" aria-modal="false">
         <div className="vx-panel__head">
           <span className="vx-avatar vx-avatar--lg" aria-hidden="true">
-            V
+            C
           </span>
           <div style={{ flex: 1, minWidth: 0 }}>
             <b style={{ display: 'block', fontSize: 15 }}>{t('name')}</b>
-            <label className="mx-visually-hidden" htmlFor="vera-dock-context">
+            <label className="mx-visually-hidden" htmlFor="cindy-dock-context">
               {t('contextLabel')}
             </label>
             <select
-              id="vera-dock-context"
+              id="cindy-dock-context"
               className="cx-select"
               style={{
                 height: 28,
@@ -77,13 +77,13 @@ export function VeraDock() {
               ))}
             </select>
           </div>
-          <Link className="mx-btn mx-btn--ghost mx-btn--sm" to={`/vera${context ? `?patient=${context}` : ''}`} onClick={() => setOpen(false)}>
+          <Link className="mx-btn mx-btn--ghost mx-btn--sm" to={`/cindy${context ? `?patient=${context}` : ''}`} onClick={() => setOpen(false)}>
             {t('openFull')}
           </Link>
           <IconButton icon="chevron-down" label={t('minimize')} onClick={() => setOpen(false)} />
         </div>
         <div className="vx-panel__body">
-          <VeraConversation patientId={context} compact />
+          <CindyConversation patientId={context} compact />
         </div>
       </section>
     </div>

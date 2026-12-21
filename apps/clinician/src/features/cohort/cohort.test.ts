@@ -3,14 +3,14 @@ import { missingArabicKeys } from '@medx/i18n';
 import { clockTime, isCohortPatientId, shortDate } from '@medx/cohort';
 import { strings as cohortStrings } from './strings';
 import { strings as precisionStrings } from '../precision/cohort/strings';
-import { strings as veraStrings } from '../vera/strings';
+import { strings as cindyStrings } from '../cindy/strings';
 import { strings as settingsStrings } from '../settings/strings';
 
 describe('Wave F3 strings', () => {
   it.each([
     ['cohort', cohortStrings],
     ['pcohort', precisionStrings],
-    ['vera', veraStrings],
+    ['cindy', cindyStrings],
     ['csettings', settingsStrings],
   ])('%s has Arabic for every key', (_ns, bundle) => {
     expect(missingArabicKeys(bundle)).toEqual([]);

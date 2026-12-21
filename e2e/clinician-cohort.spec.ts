@@ -1,5 +1,5 @@
 // Wave F3: synthetic cohort — patients, user-reported data, precision workspace, interactions,
-// synthesis picture, Vera (page and dock) and settings. /api/demo/v1/* is served by the real
+// synthesis picture, Cindy (page and dock) and settings. /api/demo/v1/* is served by the real
 // synthetic demo service through mockApi.
 import { expect, test } from '@playwright/test';
 import { expectAccessible, mockApi, setLocale } from './helpers';
@@ -84,10 +84,10 @@ test.describe('synthetic cohort', () => {
     await expectAccessible(page);
   });
 
-  test('Vera page answers from the record with sources', async ({ page }) => {
+  test('Cindy page answers from the record with sources', async ({ page }) => {
     const api = await mockApi(page, {});
-    await page.goto('/vera?patient=p-eleni');
-    await page.getByLabel('Message Vera').fill('Can she take St John’s wort?');
+    await page.goto('/cindy?patient=p-eleni');
+    await page.getByLabel('Message Cindy').fill('Can she take St John’s wort?');
     await page.getByRole('button', { name: 'Send' }).click();
     const log = page.getByRole('log');
     await expect(log).toContainText('Sertraline + St John’s wort');
@@ -96,27 +96,27 @@ test.describe('synthetic cohort', () => {
     expect(api.unmatched).toEqual([]);
   });
 
-  test('Vera dock follows the patient on screen and minimises', async ({ page }) => {
+  test('Cindy dock follows the patient on screen and minimises', async ({ page }) => {
     await mockApi(page, {});
     await page.goto('/patients/p-robert');
     await page.locator('.vx-dock-bar').click();
-    const dock = page.getByRole('dialog', { name: 'Vera' });
+    const dock = page.getByRole('dialog', { name: 'Cindy' });
     await expect(dock.getByLabel('Patient context')).toHaveValue('p-robert');
     await dock.getByRole('button', { name: /Summarise Robert/ }).click();
     await expect(dock.getByRole('log')).toContainText('Robert Hale');
     await expectAccessible(page);
-    await dock.getByRole('button', { name: 'Minimise Vera' }).click();
+    await dock.getByRole('button', { name: 'Minimise Cindy' }).click();
     await expect(page.locator('.vx-dock-bar')).toBeVisible();
   });
 
-  test('settings persist and can hide the Vera bar', async ({ page }) => {
+  test('settings persist and can hide the Cindy bar', async ({ page }) => {
     await mockApi(page, {});
     await page.goto('/settings');
     await expect(page.getByText('Dr. Adel Mansour').first()).toBeVisible();
-    await page.getByRole('switch', { name: 'Show the Vera bar on every page' }).click();
+    await page.getByRole('switch', { name: 'Show the Cindy bar on every page' }).click();
     await expect(page.locator('.vx-dock-bar')).toHaveCount(0);
     await page.reload();
-    await expect(page.getByRole('switch', { name: 'Show the Vera bar on every page' })).toHaveAttribute('aria-checked', 'false');
+    await expect(page.getByRole('switch', { name: 'Show the Cindy bar on every page' })).toHaveAttribute('aria-checked', 'false');
     await expectAccessible(page);
   });
 

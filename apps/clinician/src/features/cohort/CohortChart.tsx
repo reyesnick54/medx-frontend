@@ -60,8 +60,8 @@ export function CohortChart() {
                   <Link className="mx-btn mx-btn--primary mx-btn--sm" to={`/precision?patient=${p.id}`}>
                     <Icon name="dna" /> {t('openPrecision')}
                   </Link>
-                  <Link className="mx-btn mx-btn--sm" to={`/vera?patient=${p.id}`}>
-                    <Icon name="sparkle" /> {t('askVera')}
+                  <Link className="mx-btn mx-btn--sm" to={`/cindy?patient=${p.id}`}>
+                    <Icon name="sparkle" /> {t('askCindy')}
                   </Link>
                   <RiskTag level={p.risk.level} />
                   <SyntheticTag />

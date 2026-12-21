@@ -425,14 +425,14 @@ export interface PrecisionResponse {
   disclaimer: string;
 }
 
-export interface VeraSource {
+export interface CindySource {
   label: string;
   section: string;
 }
 
-export interface VeraReply {
+export interface CindyReply {
   text: string;
-  sources: VeraSource[];
+  sources: CindySource[];
   suggestions: string[];
   patient_id: string | null;
   patient_name?: string;

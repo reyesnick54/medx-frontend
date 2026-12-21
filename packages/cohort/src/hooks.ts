@@ -10,7 +10,7 @@ import type {
   ReportedEntry,
   ReportedResponse,
   ReportSubmission,
-  VeraReply,
+  CindyReply,
 } from './types';
 
 export const cohortKeys = {
@@ -83,20 +83,20 @@ export function useInteractionCheck(patientId: string | undefined, add: string[]
   });
 }
 
-export function useAskVera() {
+export function useAskCindy() {
   return useMutation({
     mutationFn: (input: { message: string; patient_id: string | null }) =>
-      cohortFetch<{ reply: VeraReply }>(`${COHORT_BASE}/vera/ask`, {
+      cohortFetch<{ reply: CindyReply }>(`${COHORT_BASE}/cindy/ask`, {
         method: 'POST',
         body: input,
       }).then((r) => r.reply),
   });
 }
 
-export function useVeraSuggestions(patientId: string | null) {
+export function useCindySuggestions(patientId: string | null) {
   return useQuery({
-    queryKey: ['cohort', 'vera-suggestions', patientId ?? 'all'],
-    queryFn: () => cohortFetch<{ suggestions: string[] }>(`${COHORT_BASE}/vera/suggestions${patientId ? `?patient_id=${patientId}` : ''}`).then((r) => r.suggestions),
+    queryKey: ['cohort', 'cindy-suggestions', patientId ?? 'all'],
+    queryFn: () => cohortFetch<{ suggestions: string[] }>(`${COHORT_BASE}/cindy/suggestions${patientId ? `?patient_id=${patientId}` : ''}`).then((r) => r.suggestions),
     staleTime: 60_000,
   });
 }

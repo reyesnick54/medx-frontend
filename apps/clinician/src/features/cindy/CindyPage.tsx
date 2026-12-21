@@ -3,18 +3,18 @@ import { isCohortPatientId, useCohort, usePrecision } from '@medx/cohort';
 import { useTranslation } from '@medx/i18n';
 import { Avatar, Badge, Button, Card, PageHeader } from '@medx/ui';
 import { PatientSwitcher, RiskTag, SyntheticTag } from '../cohort';
-import { useVeraConversation } from './store';
-import { VeraConversation } from './VeraConversation';
+import { useCindyConversation } from './store';
+import { CindyConversation } from './CindyConversation';
 import { NS } from './strings';
 
-/** /vera — full-page assistant with a patient sub-toggle. */
-export function VeraPage() {
+/** /cindy — full-page assistant with a patient sub-toggle. */
+export function CindyPage() {
   const { t } = useTranslation(NS);
   const [search, setSearch] = useSearchParams();
   const raw = search.get('patient');
   const patientId = raw && isCohortPatientId(raw) ? raw : null;
   const question = search.get('q');
-  const { clear } = useVeraConversation(patientId);
+  const { clear } = useCindyConversation(patientId);
 
   const choose = (id: string | null) => {
     const next = new URLSearchParams();
@@ -45,7 +45,7 @@ export function VeraPage() {
         extra={
           <button type="button" className="cx-switch" aria-pressed={patientId === null} onClick={() => choose(null)}>
             <span className="vx-avatar vx-avatar--lg" aria-hidden="true" style={{ width: 32, height: 32 }}>
-              V
+              C
             </span>
             <span>
               {t('allPatients')}
@@ -56,7 +56,7 @@ export function VeraPage() {
       />
       <div className="vx-page">
         <section className="mx-card vx-page__chat" aria-label={t('name')}>
-          <VeraConversation key={patientId ?? 'all'} patientId={patientId} initialQuestion={question} />
+          <CindyConversation key={patientId ?? 'all'} patientId={patientId} initialQuestion={question} />
         </section>
         {patientId ? <PatientContext patientId={patientId} /> : <CohortContext onPick={choose} />}
       </div>
